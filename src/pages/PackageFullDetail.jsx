@@ -1824,7 +1824,10 @@ function PackageFullDetail() {
                                       key={row.variantKey}
                                       className={`package-price-table__row${isNewHotelGroup ? ' package-price-table__row--hotel-start' : ''}`}
                                     >
-                                      <td className="package-price-table__hotel">
+                                      <td
+                                        className="package-price-table__hotel"
+                                        data-label={t('package.hotel')}
+                                      >
                                         <div className="package-price-table__hotel-cell">
                                           {row.baseHotel.image ? (
                                             <img
@@ -1857,21 +1860,28 @@ function PackageFullDetail() {
                                           </div>
                                         </div>
                                       </td>
-                                      <td>
+                                      <td data-label={hotelDateLabel}>
                                         <span className="package-price-table__date">{row.stayDate || '–'}</span>
                                       </td>
-                                      <td>
+                                      <td data-label={t('package.boardBasis', { defaultValue: 'Board' })}>
                                         <span className="package-price-table__board">{board}</span>
                                       </td>
                                       {row.pricesHidden ? (
-                                        <td colSpan={anyPriced ? (4 + (showTriple ? 1 : 0) + (showQuad ? 1 : 0) + (showChild1 ? 1 : 0) + (showChild2 ? 1 : 0)) : 1}>
+                                        <td
+                                          className="package-price-table__included-cell"
+                                          colSpan={anyPriced ? (4 + (showTriple ? 1 : 0) + (showQuad ? 1 : 0) + (showChild1 ? 1 : 0) + (showChild2 ? 1 : 0)) : 1}
+                                          data-label={t('package.includedStay')}
+                                        >
                                           <span className="package-price-table__included">
                                             {t('package.includedInPrice')}
                                           </span>
                                         </td>
                                       ) : (
                                         <>
-                                          <td className="package-price-table__num">
+                                          <td
+                                            className="package-price-table__num"
+                                            data-label={t('package.double')}
+                                          >
                                             <button
                                               type="button"
                                               className={`package-price-table__rate${selectedRoom === 'double' ? ' is-selected' : ''}`}
@@ -1882,7 +1892,10 @@ function PackageFullDetail() {
                                               {formatEuro(row.variant.prices?.double)}
                                             </button>
                                           </td>
-                                          <td className="package-price-table__num">
+                                          <td
+                                            className="package-price-table__num"
+                                            data-label={t('package.single')}
+                                          >
                                             <button
                                               type="button"
                                               className={`package-price-table__rate${selectedRoom === 'single' ? ' is-selected' : ''}`}
@@ -1894,7 +1907,10 @@ function PackageFullDetail() {
                                             </button>
                                           </td>
                                           {showTriple ? (
-                                            <td className="package-price-table__num">
+                                            <td
+                                              className="package-price-table__num"
+                                              data-label={t('package.triple')}
+                                            >
                                               <button
                                                 type="button"
                                                 className={`package-price-table__rate${selectedRoom === 'triple' ? ' is-selected' : ''}`}
@@ -1907,7 +1923,10 @@ function PackageFullDetail() {
                                             </td>
                                           ) : null}
                                           {showQuad ? (
-                                            <td className="package-price-table__num">
+                                            <td
+                                              className="package-price-table__num"
+                                              data-label={t('package.quadruple')}
+                                            >
                                               <button
                                                 type="button"
                                                 className={`package-price-table__rate${selectedRoom === 'quadruple' ? ' is-selected' : ''}`}
@@ -1920,20 +1939,29 @@ function PackageFullDetail() {
                                             </td>
                                           ) : null}
                                           {showChild1 ? (
-                                            <td className="package-price-table__num">
+                                            <td
+                                              className="package-price-table__num"
+                                              data-label={t('package.child1')}
+                                            >
                                               <span className="package-price-table__rate package-price-table__rate--static">
                                                 {formatEuro(row.variant.prices?.child1)}
                                               </span>
                                             </td>
                                           ) : null}
                                           {showChild2 ? (
-                                            <td className="package-price-table__num">
+                                            <td
+                                              className="package-price-table__num"
+                                              data-label={t('package.child2')}
+                                            >
                                               <span className="package-price-table__rate package-price-table__rate--static">
                                                 {formatEuro(row.variant.prices?.child2)}
                                               </span>
                                             </td>
                                           ) : null}
-                                          <td className="package-price-table__action">
+                                          <td
+                                            className="package-price-table__action"
+                                            data-label={t('common.reserve')}
+                                          >
                                             <button
                                               type="button"
                                               className="package-price-table__reserve"

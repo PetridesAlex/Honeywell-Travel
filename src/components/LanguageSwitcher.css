@@ -29,16 +29,18 @@
   font-weight: 600;
 }
 
-/* Mobile styles */
+/* Mobile menu / tagline only — do not break the compact header utility row */
 @media (max-width: 768px) {
-  .language-switcher {
+  .mobile-menu .language-switcher,
+  .tagline-right-controls .language-switcher {
     margin-left: 0;
     margin-top: 15px;
     justify-content: center;
     width: 100%;
   }
 
-  .lang-btn {
+  .mobile-menu .lang-btn,
+  .tagline-right-controls .lang-btn {
     flex: 1;
     max-width: 80px;
   }
