@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import './ImageCarousel.css'
 
@@ -12,8 +13,10 @@ const SLIDE_META = [
 
 function ImageCarousel() {
   const { t } = useTranslation()
+  const navigate = useNavigate()
   const [currentIndex, setCurrentIndex] = useState(0)
   const [nextIndex, setNextIndex] = useState(null)
+  const isWelcomeSlide = currentIndex === 0
 
   const slides = useMemo(
     () =>
@@ -63,17 +66,24 @@ function ImageCarousel() {
         />
         <div className="hero-overlay" />
       </div>
-      {currentIndex === 0 ? (
-        <div
-          className={`hero-content hero-content--welcome${
-            nextIndex !== null ? ' hero-content--leaving' : ''
-          }`}
-        >
-          <div className="hero-text-wrap">
+      <div className={`hero-content${isWelcomeSlide ? ' hero-content--welcome' : ''}`}>
+        {isWelcomeSlide ? (
+          <div
+            className={`hero-text-wrap${
+              nextIndex !== null ? ' hero-text-wrap--leaving' : ''
+            }`}
+          >
             <h2 className="hero-title">{welcomeTitle}</h2>
           </div>
-        </div>
-      ) : null}
+        ) : null}
+        <button
+          type="button"
+          className="hero-btn"
+          onClick={() => navigate('/book-online')}
+        >
+          {t('header.bookOnline')}
+        </button>
+      </div>
     </section>
   )
 }

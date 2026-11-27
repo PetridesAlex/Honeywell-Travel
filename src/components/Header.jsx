@@ -298,9 +298,9 @@ function Header() {
       <div className="header-container">
         <div className="header-top-row">
           <Link to="/" className="logo">
-            <img 
-              src="/images/icons/honeywell-travel-logo.webp" 
-              alt="Honeywell Travel Logo" 
+            <img
+              src="/images/icons/honeywell-travel-logo.webp"
+              alt="Honeywell Travel Logo"
               className="logo-image"
             />
           </Link>
@@ -308,61 +308,61 @@ function Header() {
           <HeaderTravelQuote />
 
           <div className="header-cta-group">
-          <Link 
-            to="/build-your-trip" 
-            className="header-build-trip"
-            onClick={() => {
-              window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
-            }}
-          >
-            <span className="header-build-trip-text">{t('header.buildYourTrip')}</span>
-            <span className="header-build-trip-icon">→</span>
-          </Link>
-
-          <Link
-            to="/flight-tickets/"
-            className="header-flight-tickets"
-            onClick={() => {
-              window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
-            }}
-          >
-            <span className="header-flight-tickets-icon" aria-hidden>✈</span>
-            <span className="header-flight-tickets-text">{t('header.flightTickets')}</span>
-          </Link>
-
-          {sportsTicketsEnabled ? (
             <Link
-              to="/sports-tickets"
+              to="/build-your-trip"
+              className="header-build-trip"
+              onClick={() => {
+                window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+              }}
+            >
+              <span className="header-build-trip-text">{t('header.buildYourTrip')}</span>
+              <span className="header-build-trip-icon">→</span>
+            </Link>
+
+            <Link
+              to="/flight-tickets/"
               className="header-flight-tickets"
               onClick={() => {
                 window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
               }}
             >
-              <span className="header-flight-tickets-icon" aria-hidden>🎟</span>
-              <span className="header-flight-tickets-text">{t('header.sportsTickets')}</span>
+              <span className="header-flight-tickets-icon" aria-hidden>✈</span>
+              <span className="header-flight-tickets-text">{t('header.flightTickets')}</span>
             </Link>
-          ) : (
-            <span
-              className="header-flight-tickets header-flight-tickets--soon"
-              aria-disabled="true"
-              title={t('header.sportsTicketsMaintenanceTitle')}
-            >
-              <span className="header-flight-tickets-icon" aria-hidden>🎟</span>
-              <span className="header-flight-tickets-text">{t('header.sportsTickets')}</span>
-              <span className="header-flight-tickets-soon">{t('header.sportsTicketsSoon')}</span>
-            </span>
-          )}
 
-          <Link
-            to="/cruises/"
-            className="header-cruises-cta"
-            onClick={() => {
-              window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
-            }}
-          >
-            <span className="header-cruises-cta-icon" aria-hidden>🚢</span>
-            <span className="header-cruises-cta-text">{t('header.cruises')}</span>
-          </Link>
+            {sportsTicketsEnabled ? (
+              <Link
+                to="/sports-tickets"
+                className="header-flight-tickets"
+                onClick={() => {
+                  window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+                }}
+              >
+                <span className="header-flight-tickets-icon" aria-hidden>🎟</span>
+                <span className="header-flight-tickets-text">{t('header.sportsTickets')}</span>
+              </Link>
+            ) : (
+              <span
+                className="header-flight-tickets header-flight-tickets--soon"
+                aria-disabled="true"
+                title={t('header.sportsTicketsMaintenanceTitle')}
+              >
+                <span className="header-flight-tickets-icon" aria-hidden>🎟</span>
+                <span className="header-flight-tickets-text">{t('header.sportsTickets')}</span>
+                <span className="header-flight-tickets-soon">{t('header.sportsTicketsSoon')}</span>
+              </span>
+            )}
+
+            <Link
+              to="/cruises/"
+              className="header-cruises-cta"
+              onClick={() => {
+                window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+              }}
+            >
+              <span className="header-cruises-cta-icon" aria-hidden>🚢</span>
+              <span className="header-cruises-cta-text">{t('header.cruises')}</span>
+            </Link>
           </div>
 
           <div className="header-mobile-actions">
