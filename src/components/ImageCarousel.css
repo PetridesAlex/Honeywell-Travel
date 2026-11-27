@@ -239,6 +239,17 @@
   }
 }
 
+.hero-content--welcome.hero-content--leaving {
+  opacity: 0;
+  transform: translateY(-50%) scale(0.985);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+  pointer-events: none;
+}
+
+.hero-content--welcome.hero-content--leaving .hero-title {
+  animation: none;
+}
+
 @media (max-width: 768px) {
   .hero-content--welcome .hero-title {
     font-size: clamp(1.15rem, 5.2vw, 2.1rem);

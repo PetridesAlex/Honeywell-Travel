@@ -1,5 +1,4 @@
 import { useState, useEffect, useMemo } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import './ImageCarousel.css'
 
@@ -12,22 +11,20 @@ const SLIDE_META = [
 ]
 
 function ImageCarousel() {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const [currentIndex, setCurrentIndex] = useState(0)
   const [nextIndex, setNextIndex] = useState(null)
-  const navigate = useNavigate()
 
   const slides = useMemo(
     () =>
       SLIDE_META.map((slide) => ({
         id: slide.id,
         image: slide.image,
-        title: t(`home.heroCarousel.${slide.key}.title`),
-        subtitle: t(`home.heroCarousel.${slide.key}.subtitle`),
-        location: t(`home.heroCarousel.${slide.key}.location`),
       })),
-    [t, i18n.language],
+    [],
   )
+
+  const welcomeTitle = t('home.heroCarousel.slide1.title')
 
   const getSlideDuration = (index) => (index === 0 ? 9000 : 7000)
 
@@ -66,19 +63,17 @@ function ImageCarousel() {
         />
         <div className="hero-overlay" />
       </div>
-      <div className={`hero-content${currentIndex === 0 ? ' hero-content--welcome' : ''}`}>
-        <div className="hero-text-wrap">
-          <h2 className="hero-title">{current?.title}</h2>
-          <p className="hero-subtitle">{current?.subtitle}</p>
-        </div>
-        <button
-          type="button"
-          className="hero-btn"
-          onClick={() => navigate('/book-online')}
+      {currentIndex === 0 ? (
+        <div
+          className={`hero-content hero-content--welcome${
+            nextIndex !== null ? ' hero-content--leaving' : ''
+          }`}
         >
-          {t('header.bookOnline')}
-        </button>
-      </div>
+          <div className="hero-text-wrap">
+            <h2 className="hero-title">{welcomeTitle}</h2>
+          </div>
+        </div>
+      ) : null}
     </section>
   )
 }

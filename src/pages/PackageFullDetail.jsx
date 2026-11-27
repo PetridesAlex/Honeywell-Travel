@@ -1,7 +1,7 @@
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { useState, useEffect, useMemo, useId, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, Clock, Headphones, Mail, MapPin, Phone, Plane, PlaneLanding, PlaneTakeoff } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, Clock, Headphones, Mail, MapPin, Phone, Plane, PlaneLanding, PlaneTakeoff, X } from 'lucide-react'
 import { getPackageById } from '../data/packages'
 import { getMergedPackageById, loadMergedPackages, subscribePackagesCatalogRefresh, applyStaticScheduleOverlay } from '../lib/packagesCatalog'
 import { localizePackage } from '../utils/packageTranslations'
@@ -871,17 +871,54 @@ const PackageFlightsSection = ({ details }) => {
   )
 }
 
+const highlightCancellationTerms = (text) => {
+  if (!text || typeof text !== 'string') return text
+  const pattern =
+    /(\d+\s*%|\d+\s*(?:ημέρ(?:ες|α)|days?|day)|μη\s+εμφάνισης|no[\s-]?show)/gi
+  const parts = []
+  let lastIndex = 0
+  let match
+  let key = 0
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index))
+    }
+    parts.push(
+      <mark key={`term-${key++}`} className="cancellation-policy__term">
+        {match[0]}
+      </mark>
+    )
+    lastIndex = match.index + match[0].length
+  }
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex))
+  }
+  return parts.length > 0 ? parts : text
+}
+
 const CancellationPolicyBody = ({ policy }) => {
   if (!policy) return null
-  if (typeof policy === 'string' && policy.includes('\n')) {
-    return policy
-      .split('\n')
-      .filter(Boolean)
-      .map((paragraph, i) => (
-        <p key={i} className="section-text">{paragraph}</p>
-      ))
-  }
-  return <p className="section-text">{policy}</p>
+  const paragraphs =
+    typeof policy === 'string'
+      ? policy.split('\n').map((line) => line.trim()).filter(Boolean)
+      : [String(policy)]
+
+  if (paragraphs.length === 0) return null
+
+  return (
+    <ul className="cancellation-policy__list">
+      {paragraphs.map((paragraph, i) => (
+        <li key={i} className="cancellation-policy__item" style={{ '--item-index': i }}>
+          <span className="cancellation-policy__index" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <p className="cancellation-policy__text section-text">
+            {highlightCancellationTerms(paragraph)}
+          </p>
+        </li>
+      ))}
+    </ul>
+  )
 }
 
 const PACKAGE_CONTACT_PHONE = '+357 77771234'
@@ -970,6 +1007,7 @@ function PackageFullDetail() {
   const [selectedDepartureFilter, setSelectedDepartureFilter] = useState('')
   const [selectedHotelFilter, setSelectedHotelFilter] = useState('')
   const [relatedTours, setRelatedTours] = useState([])
+  const [galleryViewerIndex, setGalleryViewerIndex] = useState(null)
 
   const displayPkg = useMemo(() => (pkg ? localizePackage(pkg, i18n) : null), [pkg, i18n.language])
   const localizedRelatedTours = useMemo(
@@ -978,6 +1016,24 @@ function PackageFullDetail() {
   )
   const details = displayPkg?.details || {}
   const gallery = details.gallery || []
+  const heroGalleryImages = useMemo(() => {
+    const seen = new Set()
+    const images = []
+    const push = (src) => {
+      if (!src || typeof src !== 'string') return
+      if (seen.has(src)) return
+      seen.add(src)
+      images.push(src)
+    }
+    ;(Array.isArray(gallery) ? gallery : []).forEach(push)
+    push(details.coverImage)
+    push(details.thumbnailImage)
+    if (Array.isArray(details.hotels)) {
+      details.hotels.forEach((hotel) => push(hotel?.image))
+    }
+    if (images.length === 0) push('/images/destinations/riviera-hero.webp')
+    return images
+  }, [gallery, details.coverImage, details.thumbnailImage, details.hotels])
   const itineraryHotels = isItineraryStyleHotels(details)
   const hotelDateLabel = itineraryHotels ? t('package.checkIn') : t('package.departureDate')
   const displayTitle = displayPkg?.title || ''
@@ -1069,6 +1125,38 @@ function PackageFullDetail() {
       setSelectedDepartureFilter('')
     }
   }, [selectedDepartureFilter, filteredDeparturesForHotel])
+
+  const heroImage = heroGalleryImages[0] || '/images/destinations/riviera-hero.webp'
+  const mosaicImages = useMemo(() => {
+    if (heroGalleryImages.length === 0) return [heroImage]
+    return heroGalleryImages.slice(0, 5)
+  }, [heroGalleryImages, heroImage])
+  const galleryMoreCount = Math.max(0, heroGalleryImages.length - mosaicImages.length)
+  const showGalleryViewer = galleryViewerIndex != null && heroGalleryImages.length > 0
+
+  useEffect(() => {
+    if (!showGalleryViewer) return undefined
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setGalleryViewerIndex(null)
+      if (event.key === 'ArrowLeft') {
+        setGalleryViewerIndex((prev) =>
+          prev == null ? 0 : (prev - 1 + heroGalleryImages.length) % heroGalleryImages.length
+        )
+      }
+      if (event.key === 'ArrowRight') {
+        setGalleryViewerIndex((prev) =>
+          prev == null ? 0 : (prev + 1) % heroGalleryImages.length
+        )
+      }
+    }
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [showGalleryViewer, heroGalleryImages.length])
 
   if (!pkg) {
     return (
@@ -1224,9 +1312,13 @@ function PackageFullDetail() {
     }))
   }
 
-  // Hero image priority: package gallery/coverImage first, then fallbacks
-  const heroImage = gallery[0] || details.coverImage || details.thumbnailImage || '/images/destinations/riviera-hero.webp'
-  
+  const heroDestination = details.destinationFull || displayPkg?.destination || pkg.destination || ''
+  const openGalleryViewer = (index) => {
+    if (!heroGalleryImages.length) return
+    setGalleryViewerIndex(Math.max(0, Math.min(index, heroGalleryImages.length - 1)))
+  }
+  const closeGalleryViewer = () => setGalleryViewerIndex(null)
+
   // SEO data
   const packageUrl = `https://www.honeywelltravel.com.cy/packages/${pkg.id}/details`
   const packageImage = heroImage.startsWith('http') ? heroImage : `https://www.honeywelltravel.com.cy${heroImage}`
@@ -1242,41 +1334,117 @@ function PackageFullDetail() {
         url={packageUrl}
         type="product"
       />
-      <div className="package-full-hero">
-        <img
-          className="package-full-hero-image"
-          src={heroImage}
-          alt=""
-          decoding="async"
-          fetchPriority="high"
-          loading="eager"
-          referrerPolicy="no-referrer"
-          aria-hidden="true"
-        />
-        <div className="package-full-hero-overlay" aria-hidden="true" />
-        <div className="package-full-hero-favorite">
-          <FavoriteToggleButton packageId={pkg.id} className="package-favorite-btn" size={17} />
-        </div>
-        <div className="package-full-hero-content">
-          <h1>
-            {displayTitle}
-            {pkg.supplier ? (
-              <span className="hero-supplier-badge">
-                {pkg.supplier}
-              </span>
-            ) : null}
-          </h1>
-          <div className="hero-meta">
-            <span className={`hero-package-type ${(pkg.packageType || 'individual').toLowerCase()}`}>
-              {(pkg.packageType || 'individual').toLowerCase() === 'group' ? t('common.group') : t('common.individual')}
-            </span>
-            {pkg.supplier ? (
-              <span className="hero-meta-supplier">
-                {pkg.supplier}
-              </span>
-            ) : null}
-            <span>⏱️ {pkg.duration}</span>
-            <span>{formatPackagePrice()}</span>
+      <div className={`package-full-hero package-full-hero--gallery${mosaicImages.length === 1 ? ' package-full-hero--single' : ''}`}>
+        <div className="package-full-hero-inner">
+          <div
+            className={`package-hero-gallery package-hero-gallery--count-${mosaicImages.length}`}
+            role="group"
+            aria-label={t('package.photos')}
+          >
+            {mosaicImages.map((src, index) => {
+              const isMoreTile =
+                galleryMoreCount > 0 &&
+                index === mosaicImages.length - 1 &&
+                mosaicImages.length > 1
+              const openIndex = Math.min(index, heroGalleryImages.length - 1)
+              return (
+                <button
+                  key={`${src}-${index}`}
+                  type="button"
+                  className={`package-hero-gallery__cell${index === 0 ? ' package-hero-gallery__cell--main' : ''}${isMoreTile ? ' package-hero-gallery__cell--more' : ''}`}
+                  onClick={() => openGalleryViewer(openIndex)}
+                  aria-label={
+                    isMoreTile
+                      ? t('package.viewMorePhotos', { count: galleryMoreCount })
+                      : t('package.viewPhoto', { index: index + 1, total: heroGalleryImages.length })
+                  }
+                >
+                  <img
+                    src={src}
+                    alt=""
+                    decoding="async"
+                    fetchPriority={index === 0 ? 'high' : 'low'}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    referrerPolicy="no-referrer"
+                  />
+                  {isMoreTile ? (
+                    <span className="package-hero-gallery__more" aria-hidden="true">
+                      +{galleryMoreCount}
+                    </span>
+                  ) : null}
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="package-full-hero-favorite">
+            <FavoriteToggleButton packageId={pkg.id} className="package-favorite-btn" size={17} />
+          </div>
+
+          <div className="package-full-hero-content">
+            <div className="package-full-hero-copy">
+              <h1>
+                {displayTitle}
+                {pkg.supplier ? (
+                  <span className="hero-supplier-badge">
+                    {pkg.supplier}
+                  </span>
+                ) : null}
+              </h1>
+              {heroDestination ? (
+                <p className="hero-location">
+                  <MapPin size={15} strokeWidth={2} aria-hidden="true" />
+                  <span>{heroDestination}</span>
+                </p>
+              ) : null}
+              <div className="hero-meta" role="list">
+                <span
+                  className={`hero-package-type ${(pkg.packageType || 'individual').toLowerCase()}`}
+                  role="listitem"
+                >
+                  {(pkg.packageType || 'individual').toLowerCase() === 'group' ? t('common.group') : t('common.individual')}
+                </span>
+                {pkg.supplier ? (
+                  <span className="hero-meta-supplier" role="listitem">
+                    {pkg.supplier}
+                  </span>
+                ) : null}
+                <span className="hero-meta-duration" role="listitem">
+                  <span className="hero-meta-duration__icon" aria-hidden="true">
+                    <Clock size={14} strokeWidth={2.25} />
+                  </span>
+                  <span className="hero-meta-duration__text">
+                    {translatePackageDuration(pkg.duration, i18n.language) || pkg.duration}
+                  </span>
+                </span>
+                <span className="hero-meta-price" role="listitem">
+                  {(() => {
+                    const cheapest = getCheapestPriceFromPkg(pkg)
+                    const onRequest = priceOnRequest || !(cheapest > 0)
+                    return onRequest ? (
+                      <span className="hero-meta-price__value hero-meta-price__value--request">
+                        {t('package.priceOnRequest')}
+                      </span>
+                    ) : (
+                      <>
+                        <span className="hero-meta-price__label">{t('package.from')}</span>
+                        <span className="hero-meta-price__value">€{cheapest.toLocaleString()}</span>
+                      </>
+                    )
+                  })()}
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              className="package-hero-photos-btn"
+              onClick={() => openGalleryViewer(0)}
+            >
+              {t('package.photos')}
+              {heroGalleryImages.length > 1 ? (
+                <span className="package-hero-photos-btn__count">{heroGalleryImages.length}</span>
+              ) : null}
+            </button>
           </div>
         </div>
       </div>
@@ -1297,7 +1465,7 @@ function PackageFullDetail() {
           <span className="package-back-nav__label">{t('package.backToOverview')}</span>
         </button>
 
-        <div className="layout-grid">
+        <div className={`layout-grid${activeTab === 'price' ? ' layout-grid--price-wide' : ''}`}>
           <main className="layout-main">
             {/* Tabs */}
             <div className="full-tabs">
@@ -1411,19 +1579,24 @@ function PackageFullDetail() {
                         </div>
                       ) : null
                     })()}
-                  <div className="hotels-grid">
+                  <div className="hotels-grid hotels-grid--table">
                     {(() => {
-                      // Group hotels by name
+                      const formatEuro = (value) =>
+                        value != null && Number(value) > 0
+                          ? `€${Number(value).toLocaleString('en-US')}`
+                          : '–'
+
                       const groupedHotels = {}
                       details.hotels.forEach((hotel, idx) => {
-                        if (!groupedHotels[hotel.name]) {
-                          groupedHotels[hotel.name] = []
-                        }
+                        if (!groupedHotels[hotel.name]) groupedHotels[hotel.name] = []
                         groupedHotels[hotel.name].push({ ...hotel, originalIndex: idx })
                       })
+
                       const groupEntries = Object.entries(groupedHotels).filter(([hotelName, variants]) => {
                         const hotelPass = !selectedHotelFilter || hotelName === selectedHotelFilter
-                        const datePass = !selectedDepartureFilter || variants.some((variant) => variant.departureDate === selectedDepartureFilter)
+                        const datePass =
+                          !selectedDepartureFilter ||
+                          variants.some((variant) => variant.departureDate === selectedDepartureFilter)
                         return hotelPass && datePass
                       })
 
@@ -1435,11 +1608,9 @@ function PackageFullDetail() {
                         )
                       }
 
-                      // One card per hotel group; same layout for all (left = hotel info, right = variant blocks)
-                      return groupEntries.map(([, hotelVariants], groupIndex) => {
-                        // Use the first variant for common properties (image, stars, roomType)
+                      const tableRows = []
+                      groupEntries.forEach(([, hotelVariants], groupIndex) => {
                         const baseHotel = hotelVariants[0]
-                        // Remove duplicate departures for the same hotel (keep first occurrence)
                         const seenDepartureDates = new Set()
                         const uniqueHotelVariants = hotelVariants.filter((variant) => {
                           const rawDate = typeof variant.departureDate === 'string' ? variant.departureDate.trim() : ''
@@ -1449,385 +1620,338 @@ function PackageFullDetail() {
                           seenDepartureDates.add(normalizedDate)
                           return true
                         })
-                        const alignedHotelVariants = alignHotelVariantsToDepartures(uniqueHotelVariants, details, baseHotel)
+                        const alignedHotelVariants = alignHotelVariantsToDepartures(
+                          uniqueHotelVariants,
+                          details,
+                          baseHotel
+                        )
                         const displayHotelVariants = selectedDepartureFilter
-                          ? alignedHotelVariants.filter((variant) => variant?.departureDate === selectedDepartureFilter)
+                          ? alignedHotelVariants.filter(
+                              (variant) => variant?.departureDate === selectedDepartureFilter
+                            )
                           : alignedHotelVariants
-                        if (displayHotelVariants.length === 0) return null
-                        // Create a unique key for this hotel group
-                        const hotelKey = `hotel-${groupIndex}`
-                        const hotelStarCount = Math.min(5, Math.max(0, baseHotel.stars ?? 3))
+                        if (displayHotelVariants.length === 0) return
 
-                        // Same layout for all hotel cards: left = hotel info, right = one variant block per departure
+                        const hotelKey = `hotel-${groupIndex}`
+                        const pricesHidden = details.hideHotelPrices || (pkg.id === 201 && groupIndex > 0)
+
+                        displayHotelVariants.forEach((variant, variantIdx) => {
+                          const stayDate = getHotelStayDate(variant) || variant.departureDate || ''
+                          const depSlug =
+                            typeof stayDate === 'string' && stayDate.trim()
+                              ? stayDate.trim().toLowerCase().replace(/\s+/g, '').replace(/\//g, '-')
+                              : `idx-${variantIdx}`
+                          tableRows.push({
+                            hotelKey,
+                            groupIndex,
+                            baseHotel,
+                            variant,
+                            variantIdx,
+                            variantKey: `${hotelKey}-variant-${depSlug}`,
+                            pricesHidden,
+                            stayDate,
+                          })
+                        })
+                      })
+
+                      if (tableRows.length === 0) {
                         return (
-                            <div key={hotelKey} className="hotel-single-layout">
-                              <div className="hotel-single-left">
-                                <div className="hotel-image-top hotel-image-single">
-                                  {baseHotel.image ? (
-                                    <img
-                                      src={baseHotel.image}
-                                      alt=""
-                                      className="hotel-image-bg hotel-image-bg--img"
-                                      loading="lazy"
-                                      decoding="async"
-                                      referrerPolicy="no-referrer"
-                                    />
-                                  ) : (
-                                    <div className="hotel-image-placeholder"><span className="image-text">INSERT IMAGE HERE</span></div>
-                                  )}
-                                  <div
-                                    className="hotel-stars-overlay"
-                                    role="img"
-                                    aria-label={t('package.starRatingAria', { count: hotelStarCount })}
-                                  >
-                                    {Array.from({ length: hotelStarCount }, (_, i) => (
-                                      <span key={`star-filled-${i}`} className="hotel-stars-overlay__star hotel-stars-overlay__star--filled" aria-hidden="true">★</span>
-                                    ))}
-                                    {Array.from({ length: 5 - hotelStarCount }, (_, i) => (
-                                      <span key={`star-empty-${i}`} className="hotel-stars-overlay__star hotel-stars-overlay__star--empty" aria-hidden="true">☆</span>
-                                    ))}
-                                  </div>
-                                </div>
-                                {baseHotel.name ? <h3 className="hotel-single-title">{baseHotel.name}</h3> : null}
-                                {baseHotel.location && (
-                                  <p className="hotel-single-location">
-                                    <span className="hotel-single-location__label">{t('package.location')}</span>
-                                    <span className="hotel-single-location__text">{baseHotel.location}</span>
-                                  </p>
-                                )}
-                                {baseHotel.description && details.hideHotelPrices ? (
-                                  <div className="hotel-single-description hotel-single-description--premium">
-                                    <span className="hotel-single-description__eyebrow">{t('package.aboutStay')}</span>
-                                    <p className="hotel-single-description__text">{baseHotel.description}</p>
-                                  </div>
-                                ) : null}
+                          <p className="section-text muted">
+                            No hotels found for the selected filters.
+                          </p>
+                        )
+                      }
+
+                      const pricedRows = tableRows.filter((row) => !row.pricesHidden)
+                      const showTriple = pricedRows.some((row) => row.variant.prices?.triple != null)
+                      const showQuad = pricedRows.some((row) => row.variant.prices?.quadruple != null)
+                      const showChild1 = pricedRows.some((row) => row.variant.prices?.child1 != null)
+                      const showChild2 = pricedRows.some((row) => row.variant.prices?.child2 != null)
+                      const anyPriced = pricedRows.length > 0
+
+                      const selectRoomType = (row, roomType, adults) => {
+                        if (row.pricesHidden) return
+                        const price = row.variant.prices?.[roomType]
+                        if (price == null) return
+                        setHotelSelections((prev) => {
+                          const hg = prev[row.hotelKey] || {}
+                          return {
+                            ...prev,
+                            [row.variantKey]: { ...prev[row.variantKey], roomType },
+                            [row.hotelKey]: {
+                              ...hg,
+                              adults,
+                              children: hg.children ?? 0,
+                              children2: hg.children2 ?? 0,
+                            },
+                          }
+                        })
+                      }
+
+                      const openReserve = (row) => {
+                        const hotelGuestState = hotelSelections[row.hotelKey] || {}
+                        const variantRoomState = hotelSelections[row.variantKey] || {}
+                        const selectionForPrice = {
+                          roomType: variantRoomState.roomType ?? 'double',
+                          adults: hotelGuestState.adults ?? variantRoomState.adults ?? 2,
+                          children: hotelGuestState.children ?? variantRoomState.children ?? 0,
+                          children2: hotelGuestState.children2 ?? variantRoomState.children2 ?? 0,
+                        }
+                        const variantTotal = calculateRoomPrice(row.variant, selectionForPrice)
+                        updateHotelSelection(row.hotelKey, 'selectedDateIndex', row.variantIdx)
+                        setReserveFormData({
+                          name: '',
+                          email: '',
+                          phone: '',
+                          hotelKey: row.hotelKey,
+                          hotelName: row.baseHotel.name || row.baseHotel.location,
+                          departureDate: row.variant.departureDate,
+                          roomType: selectionForPrice.roomType,
+                          adults: selectionForPrice.adults,
+                          children: selectionForPrice.children,
+                          children2: selectionForPrice.children2,
+                          totalPrice: variantTotal,
+                          selectedHotel: row.variant,
+                        })
+                        setReserveToast(null)
+                        setShowReserveModal(true)
+                      }
+
+                      const uniqueHotelCount = new Set(
+                        tableRows.map((row) => row.baseHotel?.name || row.hotelKey)
+                      ).size
+                      const uniqueDateCount = new Set(
+                        tableRows
+                          .map((row) => row.stayDate || row.variant?.departureDate)
+                          .filter(Boolean)
+                      ).size
+
+                      return (
+                        <div className="package-price-table-shell">
+                          <div className="package-price-table-toolbar">
+                            <div className="package-price-table-toolbar__lead">
+                              <span className="package-price-table-toolbar__eyebrow">
+                                {t('package.priceTableEyebrow', { defaultValue: 'Live rate guide' })}
+                              </span>
+                              <p className="package-price-table-toolbar__title">
+                                {t('package.pricesAndAccommodation')}
+                              </p>
+                            </div>
+                            <div className="package-price-table-toolbar__meta">
+                              <div className="package-price-table-toolbar__stats" aria-hidden="true">
+                                <span className="package-price-table-toolbar__stat">
+                                  <strong>{uniqueHotelCount}</strong>
+                                  {t('package.priceTableHotelsStat', { count: uniqueHotelCount })}
+                                </span>
+                                <span className="package-price-table-toolbar__stat-sep" />
+                                <span className="package-price-table-toolbar__stat">
+                                  <strong>{uniqueDateCount}</strong>
+                                  {t('package.priceTableDatesStat', { count: uniqueDateCount })}
+                                </span>
+                                <span className="package-price-table-toolbar__stat-sep" />
+                                <span className="package-price-table-toolbar__stat">
+                                  <strong>{tableRows.length}</strong>
+                                  {t('package.priceTableOptionsStat', { count: tableRows.length })}
+                                </span>
                               </div>
-                              <div className="hotel-single-right">
-                                {details.hideHotelPrices ? (
-                                  displayHotelVariants.map((variant, variantIdx) => {
-                                    const stayDate = getHotelStayDate(variant)
-                                    const depSlug =
-                                      typeof stayDate === 'string' && stayDate.trim()
-                                        ? stayDate.trim().toLowerCase().replace(/\s+/g, '').replace(/\//g, '-')
-                                        : `idx-${variantIdx}`
-                                    const variantKey = `${hotelKey}-variant-${depSlug}`
-                                    return (
-                                      <div key={variantKey} className="hotel-variant-block">
-                                        <div className="hotel-variant-date-badge">
-                                          <span className="hotel-variant-date-label">{hotelDateLabel}</span>
-                                          <span className="hotel-variant-date-value">{getHotelStayDate(variant)}</span>
-                                        </div>
-                                        {variant.nights != null ? (
-                                          <div className="hotel-included-note hotel-included-note--premium">
-                                            <div className="hotel-included-note__top">
-                                              <span className="hotel-included-note__badge">{t('package.includedStay')}</span>
-                                              <span className="hotel-included-note__nights">
-                                                {variant.nights}{' '}
-                                                {variant.nights === 1 ? 'νύχτα' : 'νύχτες'}
-                                              </span>
-                                            </div>
-                                            <div className="hotel-included-note__meta">
-                                              {(variant.boardBasis || baseHotel.boardBasis) ? (
-                                                <span>{variant.boardBasis || baseHotel.boardBasis}</span>
-                                              ) : null}
-                                              {(variant.roomType || baseHotel.roomType) ? (
-                                                <span>{variant.roomType || baseHotel.roomType}</span>
-                                              ) : null}
-                                            </div>
-                                            <p className="hotel-included-note__caption">
-                                              Περιλαμβάνεται στην τιμή του πακέτου
-                                            </p>
-                                          </div>
-                                        ) : null}
-                                      </div>
-                                    )
-                                  })
-                                ) : pkg.id === 201 && groupIndex > 0 ? (
-                                  // For the Scandinavia Mary Special trip, hide prices for the 2nd/3rd hotels
-                                  <div className="hotel-variant-block">
-                                    <p className="section-text hotel-included-note">
-                                      {t('package.includedInPrice')}
-                                    </p>
-                                  </div>
-                                ) : (
-                                  displayHotelVariants.map((variant, variantIdx) => {
-                                    const depSlug =
-                                      typeof variant.departureDate === 'string' && variant.departureDate.trim()
-                                        ? variant.departureDate.trim().toLowerCase().replace(/\s+/g, '').replace(/\//g, '-')
-                                        : `idx-${variantIdx}`
-                                    const variantKey = `${hotelKey}-variant-${depSlug}`
-                                    const variantRoomState = hotelSelections[variantKey] || {}
-                                    const hotelGuestState = hotelSelections[hotelKey] || {}
-                                    const variantSelection = {
-                                      roomType: variantRoomState.roomType ?? null,
-                                      adults: hotelGuestState.adults ?? variantRoomState.adults ?? 2,
-                                      children: hotelGuestState.children ?? variantRoomState.children ?? 0,
-                                      children2: hotelGuestState.children2 ?? variantRoomState.children2 ?? 0,
-                                    }
-                                    const selectionForPrice = {
-                                      roomType: variantRoomState.roomType ?? 'double',
-                                      adults: hotelGuestState.adults ?? variantRoomState.adults ?? 2,
-                                      children: hotelGuestState.children ?? variantRoomState.children ?? 0,
-                                      children2: hotelGuestState.children2 ?? variantRoomState.children2 ?? 0,
-                                    }
-                                    const variantTotal = calculateRoomPrice(variant, selectionForPrice)
-                                    const priceBreakdown = buildPackagePriceBreakdown(variant, selectionForPrice, t)
-                                    return (
-                                      <div key={variantKey} className="hotel-variant-block">
-                                        <div className="hotel-variant-date-badge">
-                                          <span className="hotel-variant-date-label">{hotelDateLabel}</span>
-                                          <span className="hotel-variant-date-value">{getHotelStayDate(variant)}</span>
-                                        </div>
-                                        <div className="hotel-variant-body">
-                                          <div className="hotel-variant-head">
-                                            <span className="hotel-variant-room-type">{baseHotel.roomType || 'Standard Room'}</span>
-                                            <span className="hotel-variant-board">{variant.boardBasis || baseHotel.boardBasis || details.boardBasis || 'Bed & Breakfast'}</span>
-                                          </div>
-                                          <div className="hotel-variant-summary">
-                                            <span className="hotel-variant-room-label">{t('package.room')} 1</span>
-                                            <span className="hotel-variant-total">
-                                              {selectionForPrice.adults} {selectionForPrice.adults !== 1 ? t('package.adults') : t('package.adult')}
-                                              {selectionForPrice.children > 0 && `, ${selectionForPrice.children} ${t('package.child1')}`}
-                                              {selectionForPrice.children2 > 0 && `, ${selectionForPrice.children2} ${t('package.child2')}`}: <strong>€{variantTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
+                              <p className="package-price-table-toolbar__hint">
+                                {t('package.priceTableHint', {
+                                  defaultValue: 'Compare hotels, departure dates and room rates in one view.',
+                                })}
+                              </p>
+                            </div>
+                          </div>
+                          <div className="package-price-table-scroll">
+                            <table className="package-price-table">
+                              <thead>
+                                <tr>
+                                  <th scope="col">{t('package.hotel')}</th>
+                                  <th scope="col">{hotelDateLabel}</th>
+                                  <th scope="col">{t('package.boardBasis', { defaultValue: 'Board' })}</th>
+                                  {anyPriced ? (
+                                    <>
+                                      <th scope="col" className="package-price-table__num">
+                                        {t('package.double')}
+                                      </th>
+                                      <th scope="col" className="package-price-table__num">
+                                        {t('package.single')}
+                                      </th>
+                                      {showTriple ? (
+                                        <th scope="col" className="package-price-table__num">
+                                          {t('package.triple')}
+                                        </th>
+                                      ) : null}
+                                      {showQuad ? (
+                                        <th scope="col" className="package-price-table__num">
+                                          {t('package.quadruple')}
+                                        </th>
+                                      ) : null}
+                                      {showChild1 ? (
+                                        <th scope="col" className="package-price-table__num">
+                                          {t('package.child1')}
+                                        </th>
+                                      ) : null}
+                                      {showChild2 ? (
+                                        <th scope="col" className="package-price-table__num">
+                                          {t('package.child2')}
+                                        </th>
+                                      ) : null}
+                                      <th scope="col" className="package-price-table__action">
+                                        <span className="sr-only">{t('common.reserve')}</span>
+                                      </th>
+                                    </>
+                                  ) : (
+                                    <th scope="col">{t('package.includedStay')}</th>
+                                  )}
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {tableRows.map((row) => {
+                                  const starCount = Math.min(5, Math.max(0, row.baseHotel.stars ?? 3))
+                                  const board =
+                                    row.variant.boardBasis ||
+                                    row.baseHotel.boardBasis ||
+                                    details.boardBasis ||
+                                    '–'
+                                  const selectedRoom =
+                                    hotelSelections[row.variantKey]?.roomType ?? null
+                                  const prevHotelKey =
+                                    tableRows[tableRows.indexOf(row) - 1]?.hotelKey
+                                  const isNewHotelGroup = prevHotelKey !== row.hotelKey
+
+                                  return (
+                                    <tr
+                                      key={row.variantKey}
+                                      className={`package-price-table__row${isNewHotelGroup ? ' package-price-table__row--hotel-start' : ''}`}
+                                    >
+                                      <td className="package-price-table__hotel">
+                                        <div className="package-price-table__hotel-cell">
+                                          {row.baseHotel.image ? (
+                                            <img
+                                              src={row.baseHotel.image}
+                                              alt=""
+                                              className="package-price-table__thumb"
+                                              loading="lazy"
+                                              decoding="async"
+                                              referrerPolicy="no-referrer"
+                                            />
+                                          ) : (
+                                            <span className="package-price-table__thumb package-price-table__thumb--empty" />
+                                          )}
+                                          <div className="package-price-table__hotel-copy">
+                                            <strong className="package-price-table__hotel-name">
+                                              {row.baseHotel.name || row.baseHotel.location || t('package.hotel')}
+                                            </strong>
+                                            <span
+                                              className="package-price-table__stars"
+                                              aria-label={t('package.starRatingAria', { count: starCount })}
+                                            >
+                                              {'★'.repeat(starCount)}
+                                              {'☆'.repeat(5 - starCount)}
                                             </span>
-                                          </div>
-                                          <div className="hotel-variant-prices">
-                                            <div className="hotel-variant-price-grid">
-                                              <button
-                                                type="button"
-                                                className={`hotel-variant-price-cell ${variantSelection.roomType === 'double' ? 'selected' : ''}`}
-                                                onClick={() => {
-                                                  if (variant.prices?.double == null) return
-                                                  setHotelSelections((prev) => {
-                                                    const hg = prev[hotelKey] || {}
-                                                    const adults = Math.max(hg.adults ?? 2, 2)
-                                                    return {
-                                                      ...prev,
-                                                      [variantKey]: { ...prev[variantKey], roomType: 'double' },
-                                                      [hotelKey]: {
-                                                        ...hg,
-                                                        adults,
-                                                        children: hg.children ?? 0,
-                                                        children2: hg.children2 ?? 0,
-                                                      },
-                                                    }
-                                                  })
-                                                }}
-                                                disabled={variant.prices?.double == null}
-                                                title={t('package.selectDouble')}
-                                              >
-                                                <span className="hotel-variant-price-label">{t('package.double')}</span>
-                                                <span className="hotel-variant-price-value">{variant.prices?.double != null ? `€${variant.prices.double}` : '–'}</span>
-                                              </button>
-                                              <button
-                                                type="button"
-                                                className={`hotel-variant-price-cell ${variantSelection.roomType === 'single' ? 'selected' : ''}`}
-                                                onClick={() => {
-                                                  if (variant.prices?.single == null) return
-                                                  setHotelSelections((prev) => {
-                                                    const hg = prev[hotelKey] || {}
-                                                    return {
-                                                      ...prev,
-                                                      [variantKey]: { ...prev[variantKey], roomType: 'single' },
-                                                      [hotelKey]: {
-                                                        ...hg,
-                                                        adults: 1,
-                                                        children: hg.children ?? 0,
-                                                        children2: hg.children2 ?? 0,
-                                                      },
-                                                    }
-                                                  })
-                                                }}
-                                                disabled={variant.prices?.single == null}
-                                                title={t('package.selectSingle')}
-                                              >
-                                                <span className="hotel-variant-price-label">{t('package.single')}</span>
-                                                <span className="hotel-variant-price-value">{variant.prices?.single != null ? `€${variant.prices.single}` : '–'}</span>
-                                              </button>
-                                              {variant.prices?.triple != null && (
-                                                <button
-                                                  type="button"
-                                                  className={`hotel-variant-price-cell ${variantSelection.roomType === 'triple' ? 'selected' : ''}`}
-                                                  onClick={() => {
-                                                    setHotelSelections((prev) => {
-                                                      const hg = prev[hotelKey] || {}
-                                                      const adults = Math.max(hg.adults ?? 2, 3)
-                                                      return {
-                                                        ...prev,
-                                                        [variantKey]: { ...prev[variantKey], roomType: 'triple' },
-                                                        [hotelKey]: {
-                                                          ...hg,
-                                                          adults,
-                                                          children: hg.children ?? 0,
-                                                          children2: hg.children2 ?? 0,
-                                                        },
-                                                      }
-                                                    })
-                                                  }}
-                                                  title={t('package.selectTriple')}
-                                                >
-                                                  <span className="hotel-variant-price-label">{t('package.triple')}</span>
-                                                  <span className="hotel-variant-price-value">€{variant.prices.triple}</span>
-                                                </button>
-                                              )}
-                                              {variant.prices?.quadruple != null && (
-                                                <button
-                                                  type="button"
-                                                  className={`hotel-variant-price-cell ${variantSelection.roomType === 'quadruple' ? 'selected' : ''}`}
-                                                  onClick={() => {
-                                                    setHotelSelections((prev) => {
-                                                      const hg = prev[hotelKey] || {}
-                                                      const adults = Math.max(hg.adults ?? 2, 4)
-                                                      return {
-                                                        ...prev,
-                                                        [variantKey]: { ...prev[variantKey], roomType: 'quadruple' },
-                                                        [hotelKey]: {
-                                                          ...hg,
-                                                          adults,
-                                                          children: hg.children ?? 0,
-                                                          children2: hg.children2 ?? 0,
-                                                        },
-                                                      }
-                                                    })
-                                                  }}
-                                                  title={t('package.selectQuadruple')}
-                                                >
-                                                  <span className="hotel-variant-price-label">{t('package.quadruple')}</span>
-                                                  <span className="hotel-variant-price-value">€{variant.prices.quadruple}</span>
-                                                </button>
-                                              )}
-                                              {variant.prices?.child1 != null && (
-                                                <div
-                                                  className={`hotel-variant-price-cell hotel-variant-price-cell--child-stepper ${(selectionForPrice.children ?? 0) >= 1 ? 'selected' : ''}`}
-                                                  title={t('package.childPriceStepperHint')}
-                                                >
-                                                  <span className="hotel-variant-price-label">{t('package.child1')}</span>
-                                                  <span className="hotel-variant-price-value">€{variant.prices.child1}</span>
-                                                  <div className="hotel-variant-child-stepper" role="group" aria-label={t('package.child1')}>
-                                                    <button
-                                                      type="button"
-                                                      className="hotel-variant-child-stepper-btn"
-                                                      disabled={(selectionForPrice.children ?? 0) <= 0}
-                                                      aria-label={t('package.decreaseCount')}
-                                                      onClick={() => {
-                                                        setHotelSelections((prev) => {
-                                                          const hg = prev[hotelKey] || {}
-                                                          return { ...prev, [hotelKey]: { ...hg, children: 0 } }
-                                                        })
-                                                      }}
-                                                    >
-                                                      −
-                                                    </button>
-                                                    <span className="hotel-variant-child-stepper-count" aria-live="polite">{selectionForPrice.children}</span>
-                                                    <button
-                                                      type="button"
-                                                      className="hotel-variant-child-stepper-btn"
-                                                      disabled={(selectionForPrice.children ?? 0) >= 1}
-                                                      aria-label={t('package.increaseCount')}
-                                                      onClick={() => {
-                                                        setHotelSelections((prev) => {
-                                                          const hg = prev[hotelKey] || {}
-                                                          return { ...prev, [hotelKey]: { ...hg, children: 1 } }
-                                                        })
-                                                      }}
-                                                    >
-                                                      +
-                                                    </button>
-                                                  </div>
-                                                </div>
-                                              )}
-                                              {variant.prices?.child2 != null && (
-                                                <div
-                                                  className={`hotel-variant-price-cell hotel-variant-price-cell--child-stepper ${(selectionForPrice.children2 ?? 0) > 0 ? 'selected' : ''}`}
-                                                  title={t('package.childPriceStepperHint')}
-                                                >
-                                                  <span className="hotel-variant-price-label">{t('package.child2')}</span>
-                                                  <span className="hotel-variant-price-value">€{variant.prices.child2}</span>
-                                                  <div className="hotel-variant-child-stepper" role="group" aria-label={t('package.child2')}>
-                                                    <button
-                                                      type="button"
-                                                      className="hotel-variant-child-stepper-btn"
-                                                      disabled={(selectionForPrice.children2 ?? 0) <= 0}
-                                                      aria-label={t('package.decreaseCount')}
-                                                      onClick={() => {
-                                                        setHotelSelections((prev) => {
-                                                          const hg = prev[hotelKey] || {}
-                                                          const c2 = Math.max(0, (hg.children2 ?? 0) - 1)
-                                                          return { ...prev, [hotelKey]: { ...hg, children2: c2 } }
-                                                        })
-                                                      }}
-                                                    >
-                                                      −
-                                                    </button>
-                                                    <span className="hotel-variant-child-stepper-count" aria-live="polite">{selectionForPrice.children2}</span>
-                                                    <button
-                                                      type="button"
-                                                      className="hotel-variant-child-stepper-btn"
-                                                      disabled={(selectionForPrice.children2 ?? 0) >= 4}
-                                                      aria-label={t('package.increaseCount')}
-                                                      onClick={() => {
-                                                        setHotelSelections((prev) => {
-                                                          const hg = prev[hotelKey] || {}
-                                                          const c2 = Math.min(4, (hg.children2 ?? 0) + 1)
-                                                          return { ...prev, [hotelKey]: { ...hg, children2: c2 } }
-                                                        })
-                                                      }}
-                                                    >
-                                                      +
-                                                    </button>
-                                                  </div>
-                                                </div>
-                                              )}
-                                            </div>
-                                            {priceBreakdown.lines.length > 0 ? (
-                                              <div className="hotel-variant-price-breakdown" aria-live="polite">
-                                                <p className="hotel-variant-price-breakdown-title">{t('package.priceBreakdownTitle')}</p>
-                                                <ul className="hotel-variant-price-breakdown-list">
-                                                  {priceBreakdown.lines.map((row) => (
-                                                    <li key={row.key} className="hotel-variant-price-breakdown-row">
-                                                      <span>{row.label}</span>
-                                                      <span>€{row.amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-                                                    </li>
-                                                  ))}
-                                                </ul>
-                                                <div className="hotel-variant-price-breakdown-total">
-                                                  <span>{t('package.priceBreakdownTotal')}</span>
-                                                  <strong>€{priceBreakdown.total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
-                                                </div>
-                                              </div>
+                                            {row.baseHotel.location ? (
+                                              <span className="package-price-table__location">
+                                                {row.baseHotel.location}
+                                              </span>
                                             ) : null}
                                           </div>
                                         </div>
-                                        <button
-                                          type="button"
-                                          className="hotel-variant-continue"
-                                          onClick={() => {
-                                            updateHotelSelection(hotelKey, 'selectedDateIndex', variantIdx)
-                                            setReserveFormData({
-                                              name: '', email: '', phone: '',
-                                              hotelKey, hotelName: baseHotel.name || baseHotel.location,
-                                              departureDate: variant.departureDate,
-                                              roomType: selectionForPrice.roomType,
-                                              adults: selectionForPrice.adults,
-                                              children: selectionForPrice.children,
-                                              children2: selectionForPrice.children2,
-                                              totalPrice: variantTotal,
-                                              selectedHotel: variant
-                                            })
-                                            setReserveToast(null)
-                                            setShowReserveModal(true)
-                                          }}
-                                        >
-                                          {t('common.reserve')}
-                                        </button>
-                                      </div>
-                                    )
-                                  })
-                                )}
-                              </div>
-                            </div>
-                          )
-                      })
+                                      </td>
+                                      <td>
+                                        <span className="package-price-table__date">{row.stayDate || '–'}</span>
+                                      </td>
+                                      <td>
+                                        <span className="package-price-table__board">{board}</span>
+                                      </td>
+                                      {row.pricesHidden ? (
+                                        <td colSpan={anyPriced ? (4 + (showTriple ? 1 : 0) + (showQuad ? 1 : 0) + (showChild1 ? 1 : 0) + (showChild2 ? 1 : 0)) : 1}>
+                                          <span className="package-price-table__included">
+                                            {t('package.includedInPrice')}
+                                          </span>
+                                        </td>
+                                      ) : (
+                                        <>
+                                          <td className="package-price-table__num">
+                                            <button
+                                              type="button"
+                                              className={`package-price-table__rate${selectedRoom === 'double' ? ' is-selected' : ''}`}
+                                              disabled={row.variant.prices?.double == null}
+                                              onClick={() => selectRoomType(row, 'double', Math.max(hotelSelections[row.hotelKey]?.adults ?? 2, 2))}
+                                              title={t('package.selectDouble')}
+                                            >
+                                              {formatEuro(row.variant.prices?.double)}
+                                            </button>
+                                          </td>
+                                          <td className="package-price-table__num">
+                                            <button
+                                              type="button"
+                                              className={`package-price-table__rate${selectedRoom === 'single' ? ' is-selected' : ''}`}
+                                              disabled={row.variant.prices?.single == null || !(Number(row.variant.prices?.single) > 0)}
+                                              onClick={() => selectRoomType(row, 'single', 1)}
+                                              title={t('package.selectSingle')}
+                                            >
+                                              {formatEuro(row.variant.prices?.single)}
+                                            </button>
+                                          </td>
+                                          {showTriple ? (
+                                            <td className="package-price-table__num">
+                                              <button
+                                                type="button"
+                                                className={`package-price-table__rate${selectedRoom === 'triple' ? ' is-selected' : ''}`}
+                                                disabled={row.variant.prices?.triple == null}
+                                                onClick={() => selectRoomType(row, 'triple', Math.max(hotelSelections[row.hotelKey]?.adults ?? 2, 3))}
+                                                title={t('package.selectTriple')}
+                                              >
+                                                {formatEuro(row.variant.prices?.triple)}
+                                              </button>
+                                            </td>
+                                          ) : null}
+                                          {showQuad ? (
+                                            <td className="package-price-table__num">
+                                              <button
+                                                type="button"
+                                                className={`package-price-table__rate${selectedRoom === 'quadruple' ? ' is-selected' : ''}`}
+                                                disabled={row.variant.prices?.quadruple == null}
+                                                onClick={() => selectRoomType(row, 'quadruple', Math.max(hotelSelections[row.hotelKey]?.adults ?? 2, 4))}
+                                                title={t('package.selectQuadruple')}
+                                              >
+                                                {formatEuro(row.variant.prices?.quadruple)}
+                                              </button>
+                                            </td>
+                                          ) : null}
+                                          {showChild1 ? (
+                                            <td className="package-price-table__num">
+                                              <span className="package-price-table__rate package-price-table__rate--static">
+                                                {formatEuro(row.variant.prices?.child1)}
+                                              </span>
+                                            </td>
+                                          ) : null}
+                                          {showChild2 ? (
+                                            <td className="package-price-table__num">
+                                              <span className="package-price-table__rate package-price-table__rate--static">
+                                                {formatEuro(row.variant.prices?.child2)}
+                                              </span>
+                                            </td>
+                                          ) : null}
+                                          <td className="package-price-table__action">
+                                            <button
+                                              type="button"
+                                              className="package-price-table__reserve"
+                                              onClick={() => openReserve(row)}
+                                            >
+                                              {t('common.reserve')}
+                                            </button>
+                                          </td>
+                                        </>
+                                      )}
+                                    </tr>
+                                  )
+                                })}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      )
                     })()}
                   </div>
                   </>
@@ -2537,6 +2661,67 @@ function PackageFullDetail() {
           </aside>
         </div>
       </div>
+
+      {showGalleryViewer ? (
+        <div
+          className="package-gallery-viewer"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t('package.photos')}
+          onClick={closeGalleryViewer}
+        >
+          <button
+            type="button"
+            className="package-gallery-viewer__close"
+            onClick={closeGalleryViewer}
+            aria-label={t('common.close', { defaultValue: 'Close' })}
+          >
+            <X size={22} strokeWidth={2} aria-hidden="true" />
+          </button>
+          {heroGalleryImages.length > 1 ? (
+            <>
+              <button
+                type="button"
+                className="package-gallery-viewer__nav package-gallery-viewer__nav--prev"
+                onClick={(event) => {
+                  event.stopPropagation()
+                  setGalleryViewerIndex(
+                    (galleryViewerIndex - 1 + heroGalleryImages.length) % heroGalleryImages.length
+                  )
+                }}
+                aria-label={t('common.previous', { defaultValue: 'Previous' })}
+              >
+                <ChevronLeft size={28} strokeWidth={2} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="package-gallery-viewer__nav package-gallery-viewer__nav--next"
+                onClick={(event) => {
+                  event.stopPropagation()
+                  setGalleryViewerIndex((galleryViewerIndex + 1) % heroGalleryImages.length)
+                }}
+                aria-label={t('common.next', { defaultValue: 'Next' })}
+              >
+                <ChevronRight size={28} strokeWidth={2} aria-hidden="true" />
+              </button>
+            </>
+          ) : null}
+          <figure
+            className="package-gallery-viewer__figure"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <img
+              src={heroGalleryImages[galleryViewerIndex]}
+              alt={`${displayTitle} — ${galleryViewerIndex + 1}/${heroGalleryImages.length}`}
+              decoding="async"
+              referrerPolicy="no-referrer"
+            />
+            <figcaption className="package-gallery-viewer__caption">
+              {galleryViewerIndex + 1} / {heroGalleryImages.length}
+            </figcaption>
+          </figure>
+        </div>
+      ) : null}
 
       {/* Reserve Now Modal */}
       {/* Page-level toast for reserve success/error */}

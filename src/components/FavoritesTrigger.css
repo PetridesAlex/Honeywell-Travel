@@ -136,7 +136,29 @@
 
 .package-full-hero-favorite {
   position: absolute;
-  top: 1.15rem;
-  right: 1.15rem;
+  top: 1rem;
+  right: 1rem;
   z-index: 5;
+}
+
+.package-full-hero-favorite .package-favorite-btn {
+  width: 2.55rem;
+  height: 2.55rem;
+  border-radius: 999px;
+  background: rgba(12, 14, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.package-full-hero-favorite .package-favorite-btn svg {
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .package-full-hero-favorite {
+    top: 1rem;
+    right: 1rem;
+  }
 }
