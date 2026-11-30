@@ -1,6 +1,6 @@
 /**
- * Top Kinisis spring-season catalogue (Καθαρά Δευτέρα / Άνοιξη / Πάσχα) — 15 packages.
- * Mapped to Honeywell category: Spring Packages. Departures year: 2027.
+ * Top Kinisis spring-season catalogue (Καθαρά Δευτέρα / Άνοιξη / Πάσχα).
+ * Categories: Good Monday + Spring. Departures year: 2027.
  * Hotel / flight / program details can be filled package-by-package later.
  */
 
@@ -17,6 +17,25 @@ import { messiniaNafplioEasterPackage402Hotels } from './messiniaNafplioEasterPa
 import { messiniaNafplioEasterPackage402Program } from './messiniaNafplioEasterPackage402Program.js'
 import { jordanGreenMondayPackage403Hotels } from './jordanGreenMondayPackage403Hotels.js'
 import { jordanGreenMondayPackage403Program } from './jordanGreenMondayPackage403Program.js'
+import { tyrnavosCarnivalPackage412Hotels } from './tyrnavosCarnivalPackage412Hotels.js'
+import { tyrnavosCarnivalPackage412Program } from './tyrnavosCarnivalPackage412Program.js'
+import { budapestGreenMondayPackage413Hotels } from './budapestGreenMondayPackage413Hotels.js'
+import { romeGreenMondayPackage414Hotels } from './romeGreenMondayPackage414Hotels.js'
+import { barcelonaGreenMondayPackage415Hotels } from './barcelonaGreenMondayPackage415Hotels.js'
+import { pragueGreenMondayPackage416Hotels } from './pragueGreenMondayPackage416Hotels.js'
+import { athensCarnivalPackage417Hotels } from './athensCarnivalPackage417Hotels.js'
+import { veniceGreenMondayPackage418Hotels } from './veniceGreenMondayPackage418Hotels.js'
+import { gdanskGreenMondayPackage419Hotels } from './gdanskGreenMondayPackage419Hotels.js'
+import { jordanGreenMondayPackage420Hotels } from './jordanGreenMondayPackage420Hotels.js'
+import { budapestGreenMondayPackage413Program } from './budapestGreenMondayPackage413Program.js'
+import { romeGreenMondayPackage414Program } from './romeGreenMondayPackage414Program.js'
+import { barcelonaGreenMondayPackage415Program } from './barcelonaGreenMondayPackage415Program.js'
+import { pragueGreenMondayPackage416Program } from './pragueGreenMondayPackage416Program.js'
+import { athensCarnivalPackage417Program } from './athensCarnivalPackage417Program.js'
+import { veniceGreenMondayPackage418Program } from './veniceGreenMondayPackage418Program.js'
+import { gdanskGreenMondayPackage419Program } from './gdanskGreenMondayPackage419Program.js'
+import { jordanGreenMondayPackage420Program } from './jordanGreenMondayPackage420Program.js'
+
 import { londonEasterPackage404Hotels } from './londonEasterPackage404Hotels.js'
 import { londonEasterPackage404Program } from './londonEasterPackage404Program.js'
 import { volosEasterPackage405Hotels } from './volosEasterPackage405Hotels.js'
@@ -71,7 +90,7 @@ function springPkg({
     id,
     title,
     destination,
-    category: 'Spring Packages',
+    category: 'Spring',
     price,
     duration,
     description,
@@ -143,9 +162,11 @@ const athensMorningLuggage =
 export const springPackagesTopKinisis2027 = [
   {
     id: 397,
+    hidden: true,
     title: 'ΚΑΘΑΡΑ ΔΕΥΤΕΡΑ ΣΤΗΝ ΑΘΗΝΑ – Πρωινή πτήση',
     destination: 'Greece',
-    category: 'Spring Packages',
+    category: 'Spring',
+    hidden: true,
     price: 419,
     duration: '4 Μέρες / 3 Νύχτες',
     description:
@@ -156,7 +177,7 @@ export const springPackagesTopKinisis2027 = [
     featured: true,
     packageType: 'individual',
     details: {
-      codeUpdatedAt: '2026-11-09T12:40:00+02:00',
+      codeUpdatedAt: '2026-11-30T10:40:00+02:00',
       topKinisisPackageId: 2405,
       departureYear: 2027,
       departureDate: '12/03',
@@ -261,9 +282,11 @@ export const springPackagesTopKinisis2027 = [
   },
   {
     id: 398,
+    hidden: true,
     title: 'ΚΑΘΑΡΑ ΔΕΥΤΕΡΑ ΣΤΗΝ ΑΘΗΝΑ – Μεσημεριανή πτήση',
     destination: 'Greece',
-    category: 'Spring Packages',
+    category: 'Spring',
+    hidden: true,
     price: 419,
     duration: '4 Μέρες / 3 Νύχτες',
     description:
@@ -274,7 +297,7 @@ export const springPackagesTopKinisis2027 = [
     featured: true,
     packageType: 'individual',
     details: {
-      codeUpdatedAt: '2026-11-09T12:45:00+02:00',
+      codeUpdatedAt: '2026-11-30T10:40:00+02:00',
       topKinisisPackageId: 2406,
       departureYear: 2027,
       departureDate: '12/03',
@@ -379,9 +402,11 @@ export const springPackagesTopKinisis2027 = [
   },
   {
     id: 399,
+    hidden: true,
     title: 'ΚΑΘΑΡΑ ΔΕΥΤΕΡΑ ΣΤΗ ΒΑΡΣΟΒΙΑ',
     destination: 'Poland',
-    category: 'Spring Packages',
+    category: 'Spring',
+    hidden: true,
     price: 589,
     duration: '4 Μέρες / 3 Νύχτες',
     description:
@@ -392,7 +417,7 @@ export const springPackagesTopKinisis2027 = [
     featured: true,
     packageType: 'group',
     details: {
-      codeUpdatedAt: '2026-11-09T12:50:00+02:00',
+      codeUpdatedAt: '2026-11-30T10:40:00+02:00',
       topKinisisPackageId: 2409,
       departureYear: 2027,
       departureDate: '12/03',
@@ -496,9 +521,10 @@ export const springPackagesTopKinisis2027 = [
   },
   {
     id: 400,
+    hidden: true,
     title: 'ΑΡΜΕΝΙΑ – ΑΝΟΙΞΙΑΤΙΚΗ ΑΠΟΔΡΑΣΗ ΣΤΗ ΣΚΙΑ ΤΟΥ ΑΡΑΡΑΤ',
     destination: 'Armenia',
-    category: 'Spring Packages',
+    category: 'Spring',
     price: 679,
     duration: '5 Μέρες / 4 Νύχτες',
     description:
@@ -618,9 +644,10 @@ export const springPackagesTopKinisis2027 = [
   },
   {
     id: 401,
+    hidden: true,
     title: 'ΠΑΣΧΑ ΣΤΗΝ ΑΛΠΙΚΗ ΘΕΣΣΑΛΙΑ',
     destination: 'Greece',
-    category: 'Spring Packages',
+    category: 'Spring',
     price: 719,
     duration: '6 Μέρες / 5 Νύχτες',
     description:
@@ -738,9 +765,10 @@ export const springPackagesTopKinisis2027 = [
   },
   {
     id: 402,
+    hidden: true,
     title: 'ΠΑΣΧΑ ΣΤΗ ΜΑΓΕΥΤΙΚΗ ΜΕΣΣΗΝΙΑ ΚΑΙ ΣΤΟ ΡΟΜΑΝΤΙΚΟ ΝΑΥΠΛΙΟ',
     destination: 'Greece',
-    category: 'Spring Packages',
+    category: 'Spring',
     price: 759,
     duration: '6 Μέρες / 5 Νύχτες',
     description:
@@ -857,9 +885,11 @@ export const springPackagesTopKinisis2027 = [
   },
   {
     id: 403,
+    hidden: true,
     title: 'ΚΑΘΑΡΑ ΔΕΥΤΕΡΑ ΣΤΗ ΜΑΓΕΥΤΙΚΗ ΙΟΡΔΑΝΙΑ',
     destination: 'Middle East',
-    category: 'Spring Packages',
+    category: 'Spring',
+    hidden: true,
     price: 895,
     duration: '4 Μέρες / 3 Νύχτες',
     description:
@@ -870,7 +900,7 @@ export const springPackagesTopKinisis2027 = [
     featured: true,
     packageType: 'individual',
     details: {
-      codeUpdatedAt: '2026-11-09T13:15:00+02:00',
+      codeUpdatedAt: '2026-11-30T10:40:00+02:00',
       topKinisisPackageId: 2415,
       departureYear: 2027,
       departureDate: '12/03',
@@ -976,10 +1006,1130 @@ export const springPackagesTopKinisis2027 = [
     },
   },
   {
+    id: 412,
+    title: 'Αποκριάτικο ξεφάντωμα στον Τύρναβο',
+    destination: 'Greece',
+    category: 'Good Monday',
+    price: 489,
+    duration: '4 Μέρες / 3 Νύχτες',
+    description:
+      'Ζήστε τις πιο αυθεντικές και ξεσηκωτικές Απόκριες της Θεσσαλίας στον περίφημο Τύρναβο. Αναχώρηση στις 12/03/2027. Απευθείας πτήσεις από Λάρνακα με Wizz Air. Από €489.',
+    longDescription:
+      'Ζήστε τις πιο αυθεντικές και ξεσηκωτικές Απόκριες της Θεσσαλίας στον περίφημο Τύρναβο! Πολύχρωμα άρματα, ευφάνταστες μεταμφιέσεις, μουσική, χορός, παραδοσιακά έθιμα και ατελείωτο κέφι. Συνδυάστε το καρναβάλι του Τυρνάβου με τη ζωντανή ατμόσφαιρα της Λάρισας και διαμονή σε επιλεγμένα ξενοδοχεία 3 και 5 αστέρων με πρωινό.',
+    image: '🇬🇷🎭',
+    featured: true,
+    packageType: 'individual',
+    i18n: {
+      el: {
+        title: 'Αποκριάτικο ξεφάντωμα στον Τύρναβο',
+      },
+      en: {
+        title: 'Carnival celebration in Tyrnavos',
+        description:
+          'Experience the most authentic and uplifting Carnival of Thessaly in famous Tyrnavos. Departure on 12/03/2027. Direct flights from Larnaca with Wizz Air. From €489.',
+      },
+    },
+    details: {
+      codeUpdatedAt: '2026-11-30T10:55:00+02:00',
+      topKinisisPackageId: 785,
+      departureYear: 2027,
+      departureDate: '12/03',
+      departureDates: ['12/03'],
+      departureFrom: 'Larnaca',
+      destinationFull: 'Larissa, Greece',
+      monthAvailability: 'March',
+      roomType: 'Standard Room',
+      boardBasis: 'Bed and Breakfast',
+      airline: 'Wizz Air',
+      includedLuggage: 'Μία αποσκευή 10 κιλών και μία μικρή προσωπική τσάντα ανά άτομο',
+      // Remote CDN URL (no local file) — keeps the repo light
+      coverImage:
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/785/f9c030c5-b42a-446e-aa5c-b4cf136f4b15.webp',
+      thumbnailImage:
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/785/f9c030c5-b42a-446e-aa5c-b4cf136f4b15.webp',
+      note:
+        'Αναχώρηση στις 12/03/2027\nΑπευθείας πτήσεις από Λάρνακα με Wizz Air\n\nΑναχώρηση: 12/03 W64631 10:05 LCA → SKG · Επιστροφή: 15/03 W64632 12:55 SKG → LCA · Διαμονή 3 νύχτες στη Λάρισα με πρόγευμα',
+      flights: [
+        {
+          direction: 'Departure',
+          date: '12/03',
+          route: 'Larnaca (LCA) → Thessaloniki (SKG)',
+          luggage: 'Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg',
+          legs: [
+            {
+              type: 'segment',
+              fromCode: 'LCA',
+              fromName: 'Larnaca International Airport',
+              fromCity: 'Larnaca, Cyprus',
+              depart: '10:05',
+              toCode: 'SKG',
+              toName: 'Thessaloniki Macedonia International Airport',
+              toCity: 'Thessaloniki, Greece',
+              arrive: '12:20',
+              flight: 'W64631',
+              luggage: 'Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg',
+            },
+          ],
+        },
+        {
+          direction: 'Return',
+          date: '15/03',
+          route: 'Thessaloniki (SKG) → Larnaca (LCA)',
+          luggage: 'Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg',
+          legs: [
+            {
+              type: 'segment',
+              fromCode: 'SKG',
+              fromName: 'Thessaloniki Macedonia International Airport',
+              fromCity: 'Thessaloniki, Greece',
+              depart: '12:55',
+              toCode: 'LCA',
+              toName: 'Larnaca International Airport',
+              toCity: 'Larnaca, Cyprus',
+              arrive: '14:55',
+              flight: 'W64632',
+              luggage: 'Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg',
+            },
+          ],
+        },
+      ],
+      hotels: tyrnavosCarnivalPackage412Hotels,
+      included: [
+        'Αεροπορικά εισιτήρια με απευθείας πτήσεις της Wizz Air από Λάρνακα προς Θεσσαλονίκη και αντίστροφα.',
+        'Τρεις διανυκτερεύσεις στο ξενοδοχείο της επιλογής σας στη Λάρισα.',
+        'Πρόγευμα καθημερινά.',
+        'Μία αποσκευή 10 κιλών και μία μικρή προσωπική τσάντα ανά άτομο.',
+      ],
+      notIncluded: [
+        'Μεταφορές από και προς το αεροδρόμιο Θεσσαλονίκης.',
+        'Μεταφορές από και προς τον Τύρναβο.',
+        'Προαιρετικές εκδρομές και ξεναγήσεις.',
+        'Τυχόν εισιτήρια εισόδου σε αξιοθέατα και αποκριάτικες εκδηλώσεις.',
+        'Γεύματα και ποτά πέραν του προγεύματος.',
+        'Τέλος ανθεκτικότητας στην κλιματική κρίση.',
+        'Ταξιδιωτική ασφάλιση.',
+        'Προσωπικά έξοδα και οτιδήποτε δεν αναφέρεται στα περιλαμβανόμενα.',
+      ],
+      notes: [
+        'Οι επισκέψεις, οι εκδρομές και η μετάβαση στις αποκριάτικες εκδηλώσεις πραγματοποιούνται με ατομική μέριμνα.',
+        'Το πρόγραμμα των καρναβαλικών εκδηλώσεων υπόκειται στις επίσημες ανακοινώσεις των διοργανωτών.',
+      ],
+      cancellationPolicy:
+        '100 ημέρες πριν την άφιξη\n\n100% ανά κράτηση',
+      termsAndConditions: [
+        '100 ημέρες πριν την άφιξη: 100% ανά κράτηση.',
+      ],
+      itinerary: [],
+      program: tyrnavosCarnivalPackage412Program,
+      gallery: [
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/785/f9c030c5-b42a-446e-aa5c-b4cf136f4b15.webp',
+      ],
+    },
+  },
+  {
+    id: 413,
+    sortOrder: 12,
+    city: "Budapest",
+    extraCategories: ["Spring"],
+    title: 'Καθαρά Δευτέρα στη Βουδαπέστη',
+    destination: 'Hungary',
+    category: 'Good Monday',
+    price: 449,
+    duration: '4 Μέρες / 3 Νύχτες',
+    description:
+      'Καθαρά Δευτέρα στη Βουδαπέστη. Αναχώρηση 12/03/2027. Απευθείας πτήσεις από Λάρνακα. Ατομικό πακέτο από €449.',
+    longDescription:
+      "Ανακαλύψτε τη μαγευτική Βουδαπέστη, το στολίδι του Δούναβη, όπου επιβλητικά παλάτια, ιστορικές γέφυρες και αριστοκρατικές λεωφόροι συνθέτουν ένα σκηνικό μοναδικής ομορφιάς. Περιπλανηθείτε στη γραφική Βούδα, θαυμάστε το εντυπωσιακό Κοινοβούλιο, χαλαρώστε στα περίφημα θερμά λουτρά και απολαύστε μια ρομαντική βόλτα δίπλα στον Δούναβη. Παραδοσιακά cafés, αυθεντικές ουγγρικές γεύσεις, πολύχρωμες αγορές και ατμοσφαιρικά στέκια σας περιμένουν σε μια ανοιξιάτικη απόδραση γεμάτη πολιτισμό και μοναδικές εμπειρίες.",
+    image: '🇭🇺',
+    featured: true,
+    packageType: 'individual',
+    i18n: {
+      el: { title: 'Καθαρά Δευτέρα στη Βουδαπέστη' },
+      en: {
+        title: 'Clean Monday in Budapest',
+        description:
+          'Clean Monday in Budapest. Departure 12/03/2027. Direct flights from Larnaca. Individual package from €449.',
+      },
+    },
+    details: {
+      codeUpdatedAt: '2026-11-30T12:00:00+02:00',
+      topKinisisPackageId: 747,
+      departureYear: 2027,
+      departureDate: '12/03',
+      departureDates: ['12/03'],
+      departureFrom: 'Larnaca',
+      destinationFull: 'Budapest, Hungary',
+      monthAvailability: 'March',
+      roomType: 'Standard Room',
+      boardBasis: 'Bed and Breakfast',
+      coverImage:
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/747/9f61858a-7d96-4246-9d97-85f885c528b9.webp',
+      thumbnailImage:
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/747/9f61858a-7d96-4246-9d97-85f885c528b9.webp',
+      note: "Αναχώρηση: 12/03 W62452 11:55 LCA → BUD · Επιστροφή: 15/03 W62451 14:40 BUD → LCA",
+      airline: "Wizz Air",
+      includedLuggage: "Μία μικρή προσωπική τσάντα και μία αποσκευή 10 κιλών ανά άτομο",
+      flights: [
+        {
+          direction: "Departure",
+          date: "12/03",
+          route: "Larnaca (LCA) → Budapest (BUD)",
+          luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+          legs: [
+            {
+              type: "segment",
+              fromCode: "LCA",
+              fromName: "Larnaca International Airport",
+              fromCity: "Larnaca, Cyprus",
+              depart: "11:55",
+              toCode: "BUD",
+              toName: "Budapest Liszt Ferenc International Airport",
+              toCity: "Budapest, Hungary",
+              arrive: "14:05",
+              flight: "W62452",
+              luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+            },
+          ],
+        },
+        {
+          direction: "Return",
+          date: "15/03",
+          route: "Budapest (BUD) → Larnaca (LCA)",
+          luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+          legs: [
+            {
+              type: "segment",
+              fromCode: "BUD",
+              fromName: "Budapest Liszt Ferenc International Airport",
+              fromCity: "Budapest, Hungary",
+              depart: "14:40",
+              toCode: "LCA",
+              toName: "Larnaca International Airport",
+              toCity: "Larnaca, Cyprus",
+              arrive: "18:35",
+              flight: "W62451",
+              luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+            },
+          ],
+        },
+      ],
+
+      hotels: budapestGreenMondayPackage413Hotels,
+      included: [
+        "Αεροπορικά εισιτήρια με απευθείας πτήσεις της Wizz Air.",
+        "Τρεις διανυκτερεύσεις στο ξενοδοχείο της επιλογής σας.",
+        "Πρόγευμα καθημερινά.",
+        "Μία μικρή προσωπική τσάντα και μία αποσκευή 10 κιλών ανά άτομο.",
+      ],
+      notIncluded: [
+        "Μεταφορές από και προς το αεροδρόμιο.",
+        "Προαιρετικές εκδρομές, ξεναγήσεις και κρουαζιέρες.",
+        "Εισιτήρια εισόδου σε μουσεία, αξιοθέατα και θερμά λουτρά.",
+        "Γεύματα και ποτά πέραν του προγεύματος.",
+        "Τυχόν τοπικοί φόροι διαμονής.",
+        "Ταξιδιωτική ασφάλιση.",
+        "Προσωπικά έξοδα και οτιδήποτε δεν αναφέρεται στα περιλαμβανόμενα.",
+      ],
+      notes: [],
+      cancellationPolicy:
+        `100 ημέρες πριν την άφιξη
+
+100% ανά κράτηση`,
+      termsAndConditions: [
+        "100 ημέρες πριν την άφιξη: 100% ανά κράτηση.",
+      ],
+      itinerary: [],
+      program: budapestGreenMondayPackage413Program,
+      gallery: [
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/747/9f61858a-7d96-4246-9d97-85f885c528b9.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/747/a3c38af7-16b0-4be6-9467-b495f5c0d1ae.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/747/2d45b49e-9ce4-4b3e-b6c0-364c34881189.webp',
+      ],
+    },
+  },
+  {
+    id: 414,
+    title: 'Καθαρά Δευτέρα στη Ρώμη',
+    destination: 'Italy',
+    category: 'Good Monday',
+    price: 699,
+    duration: '4 Μέρες / 3 Νύχτες',
+    description:
+      'Καθαρά Δευτέρα στη Ρώμη. Αναχώρηση 13–16 Μαρτίου 2027. Απευθείας πτήσεις από Λάρνακα. Επιλεγμένα ξενοδοχεία 4★ με πρωινό. Από €699.',
+    longDescription:
+      "Ανακαλύψτε τη διαχρονική γοητεία της Ρώμης, της Αιώνιας Πόλης, όπου η ιστορία, η τέχνη και η ιταλική φινέτσα συναντιούνται σε κάθε γωνιά. Θαυμάστε το επιβλητικό Κολοσσαίο, ρίξτε ένα νόμισμα στη Φοντάνα ντι Τρέβι, περιπλανηθείτε στις ιστορικές πλατείες και ανακαλύψτε τους θησαυρούς του Βατικανού. Γραφικά σοκάκια, αυθεντικές τρατορίες, κομψές boutiques και αρωματικός ιταλικός espresso συνθέτουν το ιδανικό σκηνικό για μια ανοιξιάτικη απόδραση γεμάτη ρομαντισμό, πολιτισμό και μοναδικές εμπειρίες.",
+    image: '🇮🇹',
+    featured: true,
+    packageType: 'individual',
+    i18n: {
+      el: { title: 'Καθαρά Δευτέρα στη Ρώμη' },
+      en: {
+        title: 'Clean Monday in Rome',
+        description:
+          'Clean Monday in Rome. Departure 13–16 March 2027. Direct flights from Larnaca. Selected 4★ hotels with breakfast. From €699.',
+      },
+    },
+    details: {
+      codeUpdatedAt: '2026-11-30T12:00:00+02:00',
+      topKinisisPackageId: 745,
+      departureYear: 2027,
+      departureDate: '13/03',
+      departureDates: ['13/03'],
+      departureFrom: 'Larnaca',
+      destinationFull: 'Rome, Italy',
+      monthAvailability: 'March',
+      roomType: 'Standard Room',
+      boardBasis: 'Bed and Breakfast',
+      airline: "Wizz Air",
+      includedLuggage: "Μία μικρή προσωπική τσάντα και μία αποσκευή 10 κιλών ανά άτομο",
+      coverImage:
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/745/01408b3c-b61f-45a8-a7b3-d47404dd7c0e.webp',
+      thumbnailImage:
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/745/01408b3c-b61f-45a8-a7b3-d47404dd7c0e.webp',
+      note: "Αναχώρηση: 13/03 W46100 10:40 LCA → FCO · Επιστροφή: 16/03 W46099 05:55 FCO → LCA",
+      flights: [
+        {
+          direction: "Departure",
+          date: "13/03",
+          route: "Larnaca (LCA) → Rome (FCO)",
+          luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+          legs: [
+            {
+              type: "segment",
+              fromCode: "LCA",
+              fromName: "Larnaca International Airport",
+              fromCity: "Larnaca, Cyprus",
+              depart: "10:40",
+              toCode: "FCO",
+              toName: "Rome–Fiumicino Leonardo da Vinci International Airport",
+              toCity: "Rome, Italy",
+              arrive: "13:10",
+              flight: "W46100",
+              luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+            },
+          ],
+        },
+        {
+          direction: "Return",
+          date: "16/03",
+          route: "Rome (FCO) → Larnaca (LCA)",
+          luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+          legs: [
+            {
+              type: "segment",
+              fromCode: "FCO",
+              fromName: "Rome–Fiumicino Leonardo da Vinci International Airport",
+              fromCity: "Rome, Italy",
+              depart: "05:55",
+              toCode: "LCA",
+              toName: "Larnaca International Airport",
+              toCity: "Larnaca, Cyprus",
+              arrive: "10:05",
+              flight: "W46099",
+              luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+            },
+          ],
+        },
+      ],
+
+      hotels: romeGreenMondayPackage414Hotels,
+      included: [
+        "Αεροπορικά εισιτήρια με απευθείας πτήσεις της Wizz Air.",
+        "Τρεις διανυκτερεύσεις στο ξενοδοχείο της επιλογής σας.",
+        "Πρόγευμα καθημερινά.",
+        "Μία μικρή προσωπική τσάντα και μία αποσκευή 10 κιλών ανά άτομο.",
+      ],
+      notIncluded: [
+        "Μεταφορές από και προς το αεροδρόμιο.",
+        "Προαιρετικές εκδρομές και ξεναγήσεις.",
+        "Εισιτήρια εισόδου σε μουσεία, αρχαιολογικούς χώρους και αξιοθέατα.",
+        "Γεύματα και ποτά πέραν του προγεύματος.",
+        "Τοπικοί τουριστικοί φόροι διαμονής (πληρώνονται στο ξενοδοχείο).",
+        "Ταξιδιωτική ασφάλιση.",
+        "Προσωπικά έξοδα και οτιδήποτε δεν αναφέρεται στα περιλαμβανόμενα.",
+      ],
+      notes: [],
+      cancellationPolicy:
+        `100 ημέρες πριν την άφιξη
+
+100% ανά κράτηση`,
+      termsAndConditions: [
+        "100 ημέρες πριν την άφιξη: 100% ανά κράτηση.",
+      ],
+      itinerary: [],
+      program: romeGreenMondayPackage414Program,
+      gallery: [
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/745/01408b3c-b61f-45a8-a7b3-d47404dd7c0e.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/745/39699540-8fea-4eeb-be67-8e9c5406171a.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/745/cdfc019b-c6c3-450d-a350-1b3d252f9256.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/745/31707864-903c-4fc7-b85c-36ad6ddf9d92.webp',
+      ],
+    },
+  },
+  {
+    id: 415,
+    sortOrder: 15,
+    city: "Barcelona",
+    extraCategories: ["Spring"],
+    title: 'Καθαρά Δευτέρα στη Βαρκελώνη',
+    destination: 'Spain',
+    category: 'Good Monday',
+    price: 685,
+    duration: '4 Μέρες / 3 Νύχτες',
+    description:
+      'Καθαρά Δευτέρα στη Βαρκελώνη. Αναχώρηση 12–15 Μαρτίου 2027. Απευθείας πτήσεις από Λάρνακα. Επιλεγμένα ξενοδοχεία 4★ με πρωινό. Από €685.',
+    longDescription:
+      "Ανακαλύψτε τη μαγευτική Βαρκελώνη, μια πόλη όπου η τέχνη, η αρχιτεκτονική και το μεσογειακό ταμπεραμέντο συναντιούνται. Θαυμάστε τα εντυπωσιακά δημιουργήματα του Γκαουντί, περιπλανηθείτε στα μεσαιωνικά σοκάκια της Γοτθικής Συνοικίας, απολαύστε βόλτες στη διάσημη La Rambla και χαλαρώστε δίπλα στη Μεσόγειο. Πολύχρωμες αγορές, αυθεντικά tapas, κομψές boutiques και έντονη νυχτερινή ζωή συνθέτουν το ιδανικό σκηνικό για μια ανοιξιάτικη απόδραση γεμάτη πολιτισμό, γεύσεις και αξέχαστες εμπειρίες.",
+    image: '🇪🇸',
+    featured: true,
+    packageType: 'individual',
+    i18n: {
+      el: { title: 'Καθαρά Δευτέρα στη Βαρκελώνη' },
+      en: {
+        title: 'Clean Monday in Barcelona',
+        description:
+          'Clean Monday in Barcelona. Departure 12–15 March 2027. Direct flights from Larnaca. Selected 4★ hotels with breakfast. From €685.',
+      },
+    },
+    details: {
+      codeUpdatedAt: '2026-11-30T12:00:00+02:00',
+      topKinisisPackageId: 742,
+      departureYear: 2027,
+      departureDate: '12/03',
+      departureDates: ['12/03'],
+      departureFrom: 'Larnaca',
+      destinationFull: 'Barcelona, Spain',
+      monthAvailability: 'March',
+      roomType: 'Standard Room',
+      boardBasis: 'Bed and Breakfast',
+      airline: "Wizz Air",
+      includedLuggage: "Μία μικρή προσωπική τσάντα και μία αποσκευή 10 κιλών ανά άτομο",
+      coverImage:
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/742/7967edbd-0407-44ea-a2a7-8a26a0cf75de.webp',
+      thumbnailImage:
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/742/7967edbd-0407-44ea-a2a7-8a26a0cf75de.webp',
+      note: "Αναχώρηση: 12/03 W64665 16:00 LCA → BCN · Επιστροφή: 15/03 W64666 20:15 BCN → LCA (+1)",
+      flights: [
+        {
+          direction: "Departure",
+          date: "12/03",
+          route: "Larnaca (LCA) → Barcelona (BCN)",
+          luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+          legs: [
+            {
+              type: "segment",
+              fromCode: "LCA",
+              fromName: "Larnaca International Airport",
+              fromCity: "Larnaca, Cyprus",
+              depart: "16:00",
+              toCode: "BCN",
+              toName: "Josep Tarradellas Barcelona-El Prat Airport",
+              toCity: "Barcelona, Spain",
+              arrive: "19:30",
+              flight: "W64665",
+              luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+            },
+          ],
+        },
+        {
+          direction: "Return",
+          date: "15/03",
+          route: "Barcelona (BCN) → Larnaca (LCA)",
+          luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 20 kg",
+          legs: [
+            {
+              type: "segment",
+              fromCode: "BCN",
+              fromName: "Josep Tarradellas Barcelona-El Prat Airport",
+              fromCity: "Barcelona, Spain",
+              depart: "20:15",
+              toCode: "LCA",
+              toName: "Larnaca International Airport",
+              toCity: "Larnaca, Cyprus",
+              arrive: "01:20",
+              flight: "W64666",
+              luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 20 kg",
+              note: "Αυτή η πτήση φθάνει την επόμενη μέρα",
+            },
+          ],
+          note: "Αυτή η πτήση φθάνει την επόμενη μέρα",
+        },
+      ],
+
+      hotels: barcelonaGreenMondayPackage415Hotels,
+      included: [
+        "Αεροπορικά εισιτήρια με απευθείας πτήσεις της Wizz Air.",
+        "Τρεις διανυκτερεύσεις στο ξενοδοχείο της επιλογής σας.",
+        "Πρόγευμα καθημερινά.",
+        "Μία μικρή προσωπική τσάντα και μία αποσκευή 10 κιλών ανά άτομο.",
+      ],
+      notIncluded: [
+        "Μεταφορές από και προς το αεροδρόμιο.",
+        "Προαιρετικές εκδρομές και ξεναγήσεις.",
+        "Εισιτήρια εισόδου σε μουσεία, μνημεία και αξιοθέατα.",
+        "Γεύματα και ποτά πέραν του προγεύματος.",
+        "Τοπικοί τουριστικοί φόροι διαμονής (πληρώνονται στο ξενοδοχείο).",
+        "Ταξιδιωτική ασφάλιση.",
+        "Προσωπικά έξοδα και οτιδήποτε δεν αναφέρεται στα περιλαμβανόμενα.",
+      ],
+      notes: [],
+      cancellationPolicy:
+        `100 ημέρες πριν την άφιξη
+
+100% ανά κράτηση`,
+      termsAndConditions: [
+        "100 ημέρες πριν την άφιξη: 100% ανά κράτηση.",
+      ],
+      itinerary: [],
+      program: barcelonaGreenMondayPackage415Program,
+      gallery: [
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/742/7967edbd-0407-44ea-a2a7-8a26a0cf75de.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/742/b77f5e3e-b998-4714-b942-b1e80153f3f6.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/742/23a3b8ff-9e1c-4d94-b3d8-8800114322a0.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/742/9f89a2ff-8d6f-41eb-9e60-af0df32c2cd7.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/742/bc959773-025b-45b0-88ce-085d53746fed.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/742/822ff478-93e1-400b-871c-67bc852af008.webp',
+      ],
+    },
+  },
+  {
+    id: 416,
+    sortOrder: 16,
+    city: "Prague",
+    extraCategories: ["Spring"],
+    title: 'Καθαρά Δευτέρα στην Πράγα',
+    destination: 'Czech Republic',
+    category: 'Good Monday',
+    price: 475,
+    duration: '4 Μέρες / 3 Νύχτες',
+    description:
+      'Καθαρά Δευτέρα στην Πράγα. Αναχώρηση 12–15 Μαρτίου 2027. Απευθείας πτήσεις από Λάρνακα. Επιλεγμένα ξενοδοχεία 4★ με πρωινό. Από €475.',
+    longDescription:
+      "Ανακαλύψτε τη μαγεία της Πράγας, της παραμυθένιας πρωτεύουσας της Τσεχίας, όπου μεσαιωνικά κάστρα, γοτθικοί πύργοι και ρομαντικές γέφυρες συνθέτουν ένα σκηνικό μοναδικής ομορφιάς. Περιπλανηθείτε στην Παλιά Πόλη, διασχίστε τη θρυλική Γέφυρα του Καρόλου, θαυμάστε το επιβλητικό Κάστρο και απολαύστε βόλτες στις όχθες του Μολδάβα. Ιστορικά cafés, παραδοσιακές μπυραρίες, αυθεντικές τσέχικες γεύσεις και ατμοσφαιρικά σοκάκια σας περιμένουν σε μια ξεχωριστή ανοιξιάτικη απόδραση γεμάτη ρομαντισμό και πολιτισμό.",
+    image: '🇨🇿',
+    featured: true,
+    packageType: 'individual',
+    i18n: {
+      el: { title: 'Καθαρά Δευτέρα στην Πράγα' },
+      en: {
+        title: 'Clean Monday in Prague',
+        description:
+          'Clean Monday in Prague. Departure 12–15 March 2027. Direct flights from Larnaca. Selected 4★ hotels with breakfast. From €475.',
+      },
+    },
+    details: {
+      codeUpdatedAt: '2026-11-30T12:00:00+02:00',
+      topKinisisPackageId: 741,
+      departureYear: 2027,
+      departureDate: '12/03',
+      departureDates: ['12/03'],
+      departureFrom: 'Larnaca',
+      destinationFull: 'Prague, Czech Republic',
+      monthAvailability: 'March',
+      roomType: 'Standard Room',
+      boardBasis: 'Bed and Breakfast',
+      airline: "Wizz Air",
+      includedLuggage: "Μία μικρή προσωπική τσάντα και μία αποσκευή 10 κιλών ανά άτομο",
+      coverImage:
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/741/6c2dafd3-5799-4cff-9f3d-adad8baf3da7.webp',
+      thumbnailImage:
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/741/6c2dafd3-5799-4cff-9f3d-adad8baf3da7.webp',
+      note: "Αναχώρηση: 12/03 W64599 05:45 LCA → PRG · Επιστροφή: 15/03 W64600 09:10 PRG → LCA",
+      flights: [
+        {
+          direction: "Departure",
+          date: "12/03",
+          route: "Larnaca (LCA) → Prague (PRG)",
+          luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 20 kg",
+          legs: [
+            {
+              type: "segment",
+              fromCode: "LCA",
+              fromName: "Larnaca International Airport",
+              fromCity: "Larnaca, Cyprus",
+              depart: "05:45",
+              toCode: "PRG",
+              toName: "Václav Havel Airport Prague",
+              toCity: "Prague, Czech Republic",
+              arrive: "08:35",
+              flight: "W64599",
+              luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 20 kg",
+            },
+          ],
+        },
+        {
+          direction: "Return",
+          date: "15/03",
+          route: "Prague (PRG) → Larnaca (LCA)",
+          luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+          legs: [
+            {
+              type: "segment",
+              fromCode: "PRG",
+              fromName: "Václav Havel Airport Prague",
+              fromCity: "Prague, Czech Republic",
+              depart: "09:10",
+              toCode: "LCA",
+              toName: "Larnaca International Airport",
+              toCity: "Larnaca, Cyprus",
+              arrive: "13:35",
+              flight: "W64600",
+              luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+            },
+          ],
+        },
+      ],
+
+      hotels: pragueGreenMondayPackage416Hotels,
+      included: [
+        "Αεροπορικά εισιτήρια με απευθείας πτήσεις της Wizz Air.",
+        "Τρεις διανυκτερεύσεις στο ξενοδοχείο της επιλογής σας.",
+        "Πρόγευμα καθημερινά.",
+        "Μία μικρή προσωπική τσάντα και μία αποσκευή 10 κιλών ανά άτομο.",
+      ],
+      notIncluded: [
+        "Μεταφορές από και προς το αεροδρόμιο.",
+        "Προαιρετικές εκδρομές, ξεναγήσεις και κρουαζιέρες.",
+        "Εισιτήρια εισόδου σε μουσεία και αξιοθέατα.",
+        "Γεύματα και ποτά πέραν του προγεύματος.",
+        "Τυχόν τοπικοί φόροι διαμονής (πληρώνονται στο ξενοδοχείο).",
+        "Ταξιδιωτική ασφάλιση.",
+        "Προσωπικά έξοδα και οτιδήποτε δεν αναφέρεται στα περιλαμβανόμενα.",
+      ],
+      notes: [],
+      cancellationPolicy:
+        `100 ημέρες πριν την άφιξη
+
+100% ανά κράτηση`,
+      termsAndConditions: [
+        "100 ημέρες πριν την άφιξη: 100% ανά κράτηση.",
+      ],
+      itinerary: [],
+      program: pragueGreenMondayPackage416Program,
+      gallery: [
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/741/6c2dafd3-5799-4cff-9f3d-adad8baf3da7.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/741/9d324383-f9fb-446c-9228-588d383761f6.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/741/db40cf29-14ed-462f-9f06-18f457613799.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/741/16aae585-0af8-4386-9437-0b4b64987a88.webp',
+      ],
+    },
+  },
+  {
+    id: 417,
+    sortOrder: 18,
+    city: "Athens",
+    extraCategories: ["Spring"],
+    title: 'Αποκριάτικο ξεφάντωμα στην Αθήνα',
+    destination: 'Greece',
+    category: 'Good Monday',
+    price: 529,
+    duration: '5 Μέρες / 4 Νύχτες',
+    description:
+      'Αποκριάτικο ξεφάντωμα στην Αθήνα. Αναχώρηση 11–15 Μαρτίου 2027. Απευθείας πτήσεις από Πάφο. Επιλεγμένα ξενοδοχεία 4★ με πρωινό. Από €529.',
+    longDescription:
+      "Ζήστε τον παλμό της Αθήνας το τελευταίο Σαββατοκύριακο της Αποκριάς, σε μια πόλη που συνδυάζει την ιστορία με τη διασκέδαση. Περιπλανηθείτε στα γραφικά σοκάκια της Πλάκας, θαυμάστε την Ακρόπολη, απολαύστε τις αγορές στην Ερμού και ανακαλύψτε τις γεύσεις της ελληνικής κουζίνας. Αποκριάτικα χρώματα, μουσικές, παραδοσιακές ταβέρνες, ατμοσφαιρικά cafés και έντονη νυχτερινή ζωή συνθέτουν το ιδανικό σκηνικό για μια πενθήμερη απόδραση γεμάτη πολιτισμό, χαρά και αξέχαστες στιγμές στην αγαπημένη ελληνική πρωτεύουσα.",
+    image: '🇬🇷🎭',
+    featured: true,
+    packageType: 'individual',
+    i18n: {
+      el: { title: 'Αποκριάτικο ξεφάντωμα στην Αθήνα' },
+      en: {
+        title: 'Carnival celebration in Athens',
+        description:
+          'Carnival celebration in Athens. Departure 11–15 March 2027. Direct flights from Paphos. Selected 4★ hotels with breakfast. From €529.',
+      },
+    },
+    details: {
+      codeUpdatedAt: '2026-11-30T12:00:00+02:00',
+      topKinisisPackageId: 739,
+      departureYear: 2027,
+      departureDate: '11/03',
+      departureDates: ['11/03'],
+      departureFrom: 'Paphos',
+      destinationFull: 'Athens, Greece',
+      monthAvailability: 'March',
+      roomType: 'Standard Room',
+      boardBasis: 'Bed and Breakfast',
+      airline: "Ryanair",
+      includedLuggage: "Μία μικρή προσωπική τσάντα και μία αποσκευή 8 κιλών ανά άτομο",
+      coverImage:
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/739/848d4d3b-f7d3-41ed-89d5-fe7780c57f84.webp',
+      thumbnailImage:
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/739/848d4d3b-f7d3-41ed-89d5-fe7780c57f84.webp',
+      note: "Αναχώρηση: 11/03 FR326 12:15 PFO → ATH · Επιστροφή: 15/03 FR325 06:05 ATH → PFO",
+      flights: [
+        {
+          direction: "Departure",
+          date: "11/03",
+          route: "Paphos (PFO) → Athens (ATH)",
+          luggage: "Χειραποσκευή: 8 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+          legs: [
+            {
+              type: "segment",
+              fromCode: "PFO",
+              fromName: "Paphos International Airport",
+              fromCity: "Paphos, Cyprus",
+              depart: "12:15",
+              toCode: "ATH",
+              toName: "Athens Eleftherios Venizelos International Airport",
+              toCity: "Athens, Greece",
+              arrive: "14:00",
+              flight: "FR326",
+              luggage: "Χειραποσκευή: 8 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+            },
+          ],
+        },
+        {
+          direction: "Return",
+          date: "15/03",
+          route: "Athens (ATH) → Paphos (PFO)",
+          luggage: "Χειραποσκευή: 8 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+          legs: [
+            {
+              type: "segment",
+              fromCode: "ATH",
+              fromName: "Athens Eleftherios Venizelos International Airport",
+              fromCity: "Athens, Greece",
+              depart: "06:05",
+              toCode: "PFO",
+              toName: "Paphos International Airport",
+              toCity: "Paphos, Cyprus",
+              arrive: "07:40",
+              flight: "FR325",
+              luggage: "Χειραποσκευή: 8 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+            },
+          ],
+        },
+      ],
+
+      hotels: athensCarnivalPackage417Hotels,
+      included: [
+        "Αεροπορικά εισιτήρια με απευθείας πτήσεις της Ryanair.",
+        "Τέσσερις διανυκτερεύσεις στο ξενοδοχείο της επιλογής σας.",
+        "Διαμονή με πρόγευμα.",
+        "Μία μικρή προσωπική τσάντα και μία αποσκευή 10 κιλών ανά άτομο.",
+      ],
+      notIncluded: [
+        "Μεταφορές από και προς το αεροδρόμιο.",
+        "Προαιρετικές εκδρομές και ξεναγήσεις.",
+        "Εισιτήρια εισόδου σε μουσεία και αξιοθέατα.",
+        "Γεύματα και ποτά πέραν του προγεύματος.",
+        "Τέλος ανθεκτικότητας στην κλιματική κρίση (πληρώνεται στο ξενοδοχείο).",
+        "Ταξιδιωτική ασφάλιση.",
+        "Προσωπικά έξοδα και οτιδήποτε δεν αναφέρεται στα περιλαμβανόμενα.",
+      ],
+      notes: [],
+      cancellationPolicy:
+        `100 ημέρες πριν την άφιξη
+
+100% ανά κράτηση`,
+      termsAndConditions: [
+        "100 ημέρες πριν την άφιξη: 100% ανά κράτηση.",
+      ],
+      itinerary: [],
+      program: athensCarnivalPackage417Program,
+      gallery: [
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/739/848d4d3b-f7d3-41ed-89d5-fe7780c57f84.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/739/06072fb9-9c0e-47c7-89a4-f9ee396777d8.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/739/5fd47f84-8793-4148-bcd3-afefa1a5d571.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/739/96618cf8-2369-447d-8b0d-580739c7e869.webp',
+      ],
+    },
+  },
+  {
+    id: 418,
+    sortOrder: 19,
+    city: "Venice",
+    extraCategories: ["Spring"],
+    title: 'Καθαρά Δευτέρα στη Βενετία',
+    destination: 'Italy',
+    category: 'Good Monday',
+    price: 445,
+    duration: '4 Μέρες / 3 Νύχτες',
+    description:
+      'Καθαρά Δευτέρα στη Βενετία. Αναχώρηση 13–16 Μαρτίου 2027. Απευθείας πτήσεις από Λάρνακα. Επιλεγμένα ξενοδοχεία 4★ με πρωινό. Από €445.',
+    longDescription:
+      "Ανακαλύψτε τη μαγεία της Βενετίας, μιας πόλης που μοιάζει να επιπλέει ανάμεσα στο όνειρο και την πραγματικότητα. Ρομαντικά κανάλια, ιστορικά παλάτια, περίτεχνες γέφυρες και γραφικές πλατείες συνθέτουν ένα σκηνικό απαράμιλλης ομορφιάς. Περιπλανηθείτε στην πλατεία του Αγίου Μάρκου, διασχίστε τη γέφυρα του Ριάλτο, ανακαλύψτε τα πολύχρωμα νησιά της λιμνοθάλασσας και απολαύστε αυθεντικές ιταλικές γεύσεις. Μια ανοιξιάτικη απόδραση γεμάτη ρομαντισμό, τέχνη, ιστορία και αξέχαστες εικόνες.",
+    image: '🇮🇹',
+    featured: true,
+    packageType: 'individual',
+    i18n: {
+      el: { title: 'Καθαρά Δευτέρα στη Βενετία' },
+      en: {
+        title: 'Clean Monday in Venice',
+        description:
+          'Clean Monday in Venice. Departure 13–16 March 2027. Direct flights from Larnaca. Selected 4★ hotels with breakfast. From €445.',
+      },
+    },
+    details: {
+      codeUpdatedAt: '2026-11-30T12:00:00+02:00',
+      topKinisisPackageId: 738,
+      departureYear: 2027,
+      departureDate: '13/03',
+      departureDates: ['13/03'],
+      departureFrom: 'Larnaca',
+      destinationFull: 'Venice, Italy',
+      monthAvailability: 'March',
+      roomType: 'Standard Room',
+      boardBasis: 'Bed and Breakfast',
+      airline: "Wizz Air",
+      includedLuggage: "Μία μικρή προσωπική τσάντα και μία αποσκευή 10 κιλών ανά άτομο",
+      coverImage:
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/738/7b512c12-f7e3-49ee-bbf4-577f52d33318.webp',
+      thumbnailImage:
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/738/7b512c12-f7e3-49ee-bbf4-577f52d33318.webp',
+      note: "Αναχώρηση: 13/03 W46750 10:20 LCA → VCE · Επιστροφή: 16/03 W46749 05:30 VCE → LCA",
+      flights: [
+        {
+          direction: "Departure",
+          date: "13/03",
+          route: "Larnaca (LCA) → Venice (VCE)",
+          luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+          legs: [
+            {
+              type: "segment",
+              fromCode: "LCA",
+              fromName: "Larnaca International Airport",
+              fromCity: "Larnaca, Cyprus",
+              depart: "10:20",
+              toCode: "VCE",
+              toName: "Venice Marco Polo Airport",
+              toCity: "Venice, Italy",
+              arrive: "12:55",
+              flight: "W46750",
+              luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+            },
+          ],
+        },
+        {
+          direction: "Return",
+          date: "16/03",
+          route: "Venice (VCE) → Larnaca (LCA)",
+          luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+          legs: [
+            {
+              type: "segment",
+              fromCode: "VCE",
+              fromName: "Venice Marco Polo Airport",
+              fromCity: "Venice, Italy",
+              depart: "05:30",
+              toCode: "LCA",
+              toName: "Larnaca International Airport",
+              toCity: "Larnaca, Cyprus",
+              arrive: "09:45",
+              flight: "W46749",
+              luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+            },
+          ],
+        },
+      ],
+
+      hotels: veniceGreenMondayPackage418Hotels,
+      included: [
+        "Αεροπορικά εισιτήρια με απευθείας πτήσεις της Wizz Air.",
+        "Τρεις διανυκτερεύσεις στο ξενοδοχείο της επιλογής σας.",
+        "Πρόγευμα καθημερινά.",
+        "Μία μικρή προσωπική τσάντα και μία αποσκευή 10 κιλών ανά άτομο.",
+      ],
+      notIncluded: [
+        "Μεταφορές από και προς το αεροδρόμιο.",
+        "Μεταφορές από και προς το ιστορικό κέντρο της Βενετίας.",
+        "Προαιρετικές εκδρομές, ξεναγήσεις και βόλτες με γόνδολα.",
+        "Εισιτήρια εισόδου σε μουσεία και αξιοθέατα.",
+        "Γεύματα και ποτά πέραν του προγεύματος.",
+        "Τυχόν τοπικοί φόροι διαμονής και τέλη εισόδου στη Βενετία.",
+        "Ταξιδιωτική ασφάλιση.",
+        "Προσωπικά έξοδα και οτιδήποτε δεν αναφέρεται στα περιλαμβανόμενα.",
+      ],
+      notes: [],
+      cancellationPolicy:
+        `100 ημέρες πριν την άφιξη
+
+100% ανά κράτηση`,
+      termsAndConditions: [
+        "100 ημέρες πριν την άφιξη: 100% ανά κράτηση.",
+      ],
+      itinerary: [],
+      program: veniceGreenMondayPackage418Program,
+      gallery: [
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/738/7b512c12-f7e3-49ee-bbf4-577f52d33318.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/738/74b3f86d-995c-4d77-bbad-2272f7c37427.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/738/d74173af-5091-4295-99bd-1b011e3f6efe.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/738/abd68074-032b-40a9-9cc5-300e2421df4b.webp',
+      ],
+    },
+  },
+  {
+    id: 419,
+    sortOrder: 20,
+    city: "Gdansk",
+    extraCategories: ["Spring"],
+    title: 'Καθαρά Δευτέρα στο Γκντανσκ',
+    destination: 'Poland',
+    category: 'Good Monday',
+    price: 405,
+    duration: '4 Μέρες / 3 Νύχτες',
+    description:
+      'Καθαρά Δευτέρα στο Γκντανσκ. Αναχώρηση 12/03 – 15/03/2027. Απευθείας πτήσεις από Λάρνακα. Ξενοδοχεία 4★ με πρωινό. Από €405.',
+    longDescription:
+      "Ανακαλύψτε το Γκντανσκ, ένα από τα πιο γοητευτικά στολίδια της Βαλτικής, όπου η μεσαιωνική αρχιτεκτονική συναντά την πλούσια ναυτική παράδοση. Πολύχρωμες προσόψεις, λιθόστρωτα σοκάκια, επιβλητικές εκκλησίες και ατμοσφαιρικά cafés συνθέτουν ένα σκηνικό βγαλμένο από παραμύθι. Περιπλανηθείτε στην ιστορική πόλη, απολαύστε βόλτες δίπλα στον ποταμό Motława, ανακαλύψτε την τέχνη του κεχριμπαριού και γευτείτε αυθεντικές πολωνικές σπεσιαλιτέ. Μια ξεχωριστή απόδραση γεμάτη ιστορία, πολιτισμό και ρομαντισμό.",
+    image: '🇵🇱',
+    featured: true,
+    packageType: 'individual',
+    i18n: {
+      el: { title: 'Καθαρά Δευτέρα στο Γκντανσκ' },
+      en: {
+        title: 'Clean Monday in Gdańsk',
+        description:
+          'Clean Monday in Gdańsk. Departure 12/03 – 15/03/2027. Direct flights from Larnaca. 4★ hotels with breakfast. From €405.',
+      },
+    },
+    details: {
+      codeUpdatedAt: '2026-11-30T12:00:00+02:00',
+      topKinisisPackageId: 736,
+      departureYear: 2027,
+      departureDate: '12/03',
+      departureDates: ['12/03'],
+      departureFrom: 'Larnaca',
+      destinationFull: 'Gdansk, Poland',
+      monthAvailability: 'March',
+      roomType: 'Standard Room',
+      boardBasis: 'Bed and Breakfast',
+      airline: "Wizz Air",
+      includedLuggage: "Μία μικρή προσωπική τσάντα και μία αποσκευή 10 κιλών ανά άτομο",
+      coverImage:
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/736/0c265141-625f-418b-a79c-bc5f5f8885d6.webp',
+      thumbnailImage:
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/736/0c265141-625f-418b-a79c-bc5f5f8885d6.webp',
+      note: "Αναχώρηση: 12/03 W61792 22:55 LCA → GDN · Επιστροφή: 15/03 W61791 17:15 GDN → LCA",
+      flights: [
+        {
+          direction: "Departure",
+          date: "12/03",
+          route: "Larnaca (LCA) → Gdansk (GDN)",
+          luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+          legs: [
+            {
+              type: "segment",
+              fromCode: "LCA",
+              fromName: "Larnaca International Airport",
+              fromCity: "Larnaca, Cyprus",
+              depart: "22:55",
+              toCode: "GDN",
+              toName: "Gdańsk Lech Wałęsa Airport",
+              toCity: "Gdansk, Poland",
+              arrive: "01:55",
+              flight: "W61792",
+              luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+              note: "Αυτή η πτήση φθάνει την επόμενη μέρα",
+            },
+          ],
+          note: "Αυτή η πτήση φθάνει την επόμενη μέρα",
+        },
+        {
+          direction: "Return",
+          date: "15/03",
+          route: "Gdansk (GDN) → Larnaca (LCA)",
+          luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+          legs: [
+            {
+              type: "segment",
+              fromCode: "GDN",
+              fromName: "Gdańsk Lech Wałęsa Airport",
+              fromCity: "Gdansk, Poland",
+              depart: "17:15",
+              toCode: "LCA",
+              toName: "Larnaca International Airport",
+              toCity: "Larnaca, Cyprus",
+              arrive: "22:00",
+              flight: "W61791",
+              luggage: "Χειραποσκευή: 10 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 0 kg",
+            },
+          ],
+        },
+      ],
+
+      hotels: gdanskGreenMondayPackage419Hotels,
+      included: [
+        "Αεροπορικά εισιτήρια με απευθείας πτήσεις της Wizz Air.",
+        "Διαμονή στο ξενοδοχείο της επιλογής σας με πρόγευμα.",
+        "Μία μικρή προσωπική τσάντα και αποσκευή 10 κιλών ανά άτομο.",
+      ],
+      notIncluded: [
+        "Μεταφορές από και προς το αεροδρόμιο.",
+        "Προαιρετικές εκδρομές, ξεναγήσεις και είσοδοι σε αξιοθέατα.",
+        "Γεύματα και ποτά πέραν του προγεύματος.",
+        "Τυχόν τοπικοί φόροι διαμονής.",
+        "Ταξιδιωτική ασφάλιση και προσωπικά έξοδα.",
+      ],
+      notes: [],
+      cancellationPolicy:
+        `100 ημέρες πριν την άφιξη
+
+100% ανά κράτηση`,
+      termsAndConditions: [
+        "100 ημέρες πριν την άφιξη: 100% ανά κράτηση.",
+      ],
+      itinerary: [],
+      program: gdanskGreenMondayPackage419Program,
+      gallery: [
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/736/0c265141-625f-418b-a79c-bc5f5f8885d6.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/736/d5c32345-575d-4964-bd9f-381de3627bb7.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/736/826a4c0d-c54f-4852-b0b7-905a208c567a.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/736/b4f1f70c-7b6b-4938-bac2-1619222077bf.webp',
+      ],
+    },
+  },
+  {
+    id: 420,
+    sortOrder: 24,
+    city: "Amman",
+    extraCategories: ["Spring"],
+    title: 'Καθαρά Δευτέρα στη Μαγευτική Ιορδανία',
+    destination: 'Jordan',
+    category: 'Good Monday',
+    price: 895,
+    duration: '4 Μέρες / 3 Νύχτες',
+    description:
+      'Καθαρά Δευτέρα στη Μαγευτική Ιορδανία. Σαφάρι με οχήματα 4×4 στην έρημο. Διαδρομή με άλογο στην Πέτρα. Ομαδικό πακέτο — κράτηση με προκαταβολή 30%. Από €895.',
+    longDescription:
+      'Ομαδικό πακέτο Καθαράς Δευτέρας στην Ιορδανία: σαφάρι με οχήματα 4×4 στην έρημο και διαδρομή με άλογο στην Πέτρα. Κράτηση με προκαταβολή 30%. Το αναλυτικό πρόγραμμα θα προστεθεί σύντομα.',
+    image: '🇯🇴',
+    featured: true,
+    packageType: 'group',
+    i18n: {
+      el: { title: 'Καθαρά Δευτέρα στη Μαγευτική Ιορδανία' },
+      en: {
+        title: 'Clean Monday in Enchanting Jordan',
+        description:
+          'Clean Monday in Enchanting Jordan. 4×4 desert safari. Horse ride in Petra. Group package — book with 30% deposit. From €895.',
+      },
+    },
+    details: {
+      codeUpdatedAt: '2026-11-30T12:00:00+02:00',
+      topKinisisPackageId: 554,
+      departureYear: 2027,
+      departureDate: '12/03',
+      departureDates: ['12/03'],
+      departureFrom: 'Larnaca',
+      destinationFull: 'Amman, Jordan',
+      monthAvailability: 'March',
+      roomType: 'Standard Room',
+      boardBasis: 'Bed and Breakfast',
+      airline: "Royal Jordanian",
+      includedLuggage: "Μία παραδοτέα αποσκευή 23 κιλών και μία χειραποσκευή 8 κιλών",
+      coverImage:
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/554/ea766daf-1636-4fb7-a77a-1806af2d6829.webp',
+      thumbnailImage:
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/554/ea766daf-1636-4fb7-a77a-1806af2d6829.webp',
+      note: "Αναχώρηση: 12/03 RJ 134 10:00 LCA → AMM · Επιστροφή: 15/03 RJ 133 21:10 AMM → LCA",
+      flights: [
+        {
+          direction: "Departure",
+          date: "12/03",
+          route: "Larnaca (LCA) → Amman (AMM)",
+          luggage: "Χειραποσκευή: 8 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 23 kg περιλαμβάνεται",
+          legs: [
+            {
+              type: "segment",
+              fromCode: "LCA",
+              fromName: "Larnaca International Airport",
+              fromCity: "Larnaca, Cyprus",
+              depart: "10:00",
+              toCode: "AMM",
+              toName: "Queen Alia International Airport",
+              toCity: "Amman, Jordan",
+              arrive: "12:10",
+              flight: "RJ 134",
+              luggage: "Χειραποσκευή: 8 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 23 kg περιλαμβάνεται",
+            },
+          ],
+        },
+        {
+          direction: "Return",
+          date: "15/03",
+          route: "Amman (AMM) → Larnaca (LCA)",
+          luggage: "Χειραποσκευή: 8 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 23 kg περιλαμβάνεται",
+          legs: [
+            {
+              type: "segment",
+              fromCode: "AMM",
+              fromName: "Queen Alia International Airport",
+              fromCity: "Amman, Jordan",
+              depart: "21:10",
+              toCode: "LCA",
+              toName: "Larnaca International Airport",
+              toCity: "Larnaca, Cyprus",
+              arrive: "21:25",
+              flight: "RJ 133",
+              luggage: "Χειραποσκευή: 8 kg περιλαμβάνεται · Παραδοτέα αποσκευή: 23 kg περιλαμβάνεται",
+            },
+          ],
+        },
+      ],
+
+      hotels: jordanGreenMondayPackage420Hotels,
+      included: [
+        "Φόροι αεροδρομίων.",
+        "Υπηρεσίες των τοπικών αντιπροσώπων μας.",
+        "Μία παραδοτέα αποσκευή 23 κιλών και μία χειραποσκευή 8 κιλών.",
+        "Διαδρομή με άλογο στην Πέτρα, σύμφωνα με τις τοπικές διευθετήσεις.",
+        "Σαφάρι με οχήματα 4×4 στην έρημο Wadi Rum διάρκειας 2 ωρών.",
+        "Εισιτήρια εισόδου στους επισκέψιμους χώρους του προγράμματος.",
+        "Έμπειρος τοπικός ξεναγός / συνοδός.",
+        "Ημιδιατροφή (πρόγευμα και δείπνο) καθ' όλη τη διάρκεια της διαμονής.",
+        "Μεταφορές, εκδρομές, περιηγήσεις και ξεναγήσεις όπως αναφέρονται στο πρόγραμμα, με κλιματιζόμενο πούλμαν.",
+        "Διαμονή για 2 βράδια σε ξενοδοχείο 4* στο Αμμάν και 1 βράδυ σε οργανωμένο καταυλισμό στην έρημο Wadi Rum.",
+      ],
+      notIncluded: [
+        "Γεύματα που δεν αναφέρονται στο πρόγραμμα.",
+        "Ποτά κατά τη διάρκεια των γευμάτων.",
+        "Φιλοδωρήματα και προσωπικά έξοδα.",
+        "Οτιδήποτε δεν αναφέρεται ρητά στα περιλαμβανόμενα ή αναφέρεται ως προαιρετικό ή προτεινόμενο.",
+      ],
+      notes: [],
+      cancellationPolicy:
+        `Μετά την κράτηση — 45 ημέρες πριν την άφιξη
+
+50 € ανά άτομο
+
+45 ημέρες πριν την άφιξη — 30 ημέρες πριν την άφιξη
+
+30% ανά κράτηση
+
+30 ημέρες πριν την άφιξη — 21 ημέρες πριν την άφιξη
+
+50% ανά κράτηση
+
+21 ημέρες πριν την άφιξη — άφιξη
+
+100% ανά κράτηση
+
+Μη εμφάνιση
+
+100% ανά κράτηση`,
+      termsAndConditions: [
+        "Μετά την κράτηση έως 45 ημέρες πριν: €50 ανά άτομο.",
+        "45–30 ημέρες πριν: 30% ανά κράτηση.",
+        "30–21 ημέρες πριν: 50% ανά κράτηση.",
+        "21 ημέρες πριν έως άφιξη / no-show: 100% ανά κράτηση.",
+      ],
+      itinerary: [],
+      program: jordanGreenMondayPackage420Program,
+      gallery: [
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/554/ea766daf-1636-4fb7-a77a-1806af2d6829.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/554/42c3903a-55ed-4ee4-9a65-578651ecd031.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/554/ec53eb6c-4982-4126-bdd9-fe5d377249ae.webp',
+        'https://topkinisis-minio.alasiatech.com/topkinisis/package-images/554/0725de14-6cf8-4528-99a4-4211d0e3599a.webp',
+      ],
+    },
+  },
+  {
     id: 404,
+    hidden: true,
     title: 'ΠΑΣΧΑ ΣΤΟ ΛΟΝΔΙΝΟ',
     destination: 'United Kingdom',
-    category: 'Spring Packages',
+    category: 'Spring',
     price: 949,
     duration: '5 Μέρες / 4 Νύχτες',
     description:
@@ -1092,9 +2242,10 @@ export const springPackagesTopKinisis2027 = [
   },
   {
     id: 405,
+    hidden: true,
     title: 'ΠΑΣΧΑ ΣΤΟ ΒΟΛΟ',
     destination: 'Greece',
-    category: 'Spring Packages',
+    category: 'Spring',
     price: 979,
     duration: '6 Μέρες / 5 Νύχτες',
     description:
@@ -1212,9 +2363,10 @@ export const springPackagesTopKinisis2027 = [
   },
   {
     id: 406,
+    hidden: true,
     title: 'ΠΑΣΧΑ ΠΟΛΥΤΕΛΕΙΑΣ ΣΤΑ ΚΑΜΕΝΑ ΒΟΥΡΛΑ & ΜΑΓΕΥΤΙΚΗ ΘΕΣΣΑΛΟΝΙΚΗ',
     destination: 'Greece',
-    category: 'Spring Packages',
+    category: 'Spring',
     price: 1039,
     duration: '6 Μέρες / 5 Νύχτες',
     description:
@@ -1333,9 +2485,10 @@ export const springPackagesTopKinisis2027 = [
   },
   {
     id: 407,
+    hidden: true,
     title: 'ΚΑΪΡΟ & ΑΛΕΞΑΝΔΡΕΙΑ – ΣΤΑ ΙΧΝΗ ΤΩΝ ΦΑΡΑΩ',
     destination: 'Egypt',
-    category: 'Spring Packages',
+    category: 'Spring',
     price: 1089,
     duration: '4 Μέρες / 3 Νύχτες',
     description:
@@ -1538,9 +2691,10 @@ export const springPackagesTopKinisis2027 = [
   },
   {
     id: 408,
+    hidden: true,
     title: 'ΠΑΣΧΑ ΣΤΗ ΚΕΡΚΥΡΑ',
     destination: 'Greece',
-    category: 'Spring Packages',
+    category: 'Spring',
     price: 1095,
     duration: '6 Μέρες / 5 Νύχτες',
     description:
@@ -1659,9 +2813,10 @@ export const springPackagesTopKinisis2027 = [
   },
   {
     id: 409,
+    hidden: true,
     title: 'ΠΑΣΧΑ ΣΤΗ ΚΩΝΣΤΑΝΤΙΝΟΥΠΟΛΗ',
     destination: 'Turkey',
-    category: 'Spring Packages',
+    category: 'Spring',
     price: 1095,
     duration: '6 Μέρες / 5 Νύχτες',
     description:
@@ -1783,9 +2938,10 @@ export const springPackagesTopKinisis2027 = [
   },
   {
     id: 410,
+    hidden: true,
     title: 'ΠΑΣΧΑ ΣΕ ΒΑΡΣΟΒΙΑ ΚΑΙ ΚΡΑΚΟΒΙΑ',
     destination: 'Poland',
-    category: 'Spring Packages',
+    category: 'Spring',
     price: 1099,
     duration: '6 Μέρες / 5 Νύχτες',
     description:
@@ -1916,9 +3072,10 @@ export const springPackagesTopKinisis2027 = [
   },
   {
     id: 411,
+    hidden: true,
     title: 'ΠΑΣΧΑ ΣΤΗΝ ΠΑΡΑΜΥΘΕΝΙΑ ΑΛΣΑΤΙΑ',
     destination: 'France',
-    category: 'Spring Packages',
+    category: 'Spring',
     price: 1125,
     duration: '5 Μέρες / 4 Νύχτες',
     description:

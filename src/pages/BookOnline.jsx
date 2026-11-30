@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import SEO from '../components/SEO'
 import { loadMergedPackages, subscribePackagesCatalogRefresh } from '../lib/packagesCatalog'
-import { getCategoryLabel } from '../utils/categoryI18n'
+import { getCategoryLabel, packageBelongsToCategory } from '../utils/categoryI18n'
 import { localizePackage } from '../utils/packageTranslations'
 import { translatePackageDuration } from '../utils/packageTitleI18n'
 import './BookOnline.css'
@@ -56,18 +56,26 @@ function BookOnline() {
 
   const categories = [
     'Destinations',
-    'Summer Packages',
-    'Summer Packages to Greece',
+    'Summer Holidays',
+    'Good Monday',
+    'Spring',
+    'Christmas',
+    "New Year's Day",
+    'City Escapes',
+    'Easter',
+    'Group Package',
+    'Concerts',
+    'Sporting Events',
+    'Football Matches',
+    'Formula 1',
+    'Topique Experience',
+    'Christmas Markets',
     'Autumn Packages',
     'Winter Packages',
-    'Christmas Packages',
-    'Easter Packages',
-    'Green Monday',
     'Cruises',
-    'City Breaks',
     'Exotic Packages',
     'Music & Sports',
-    'Mary Special Trips'
+    'Mary Special Trips',
   ]
 
   const packageTypes = Object.keys(PACKAGE_TYPE_KEYS)
@@ -78,7 +86,7 @@ function BookOnline() {
       let matches = true
 
       if (selectedCategory && selectedCategory !== '') {
-        if (pkg.category !== selectedCategory) {
+        if (!packageBelongsToCategory(pkg, selectedCategory)) {
           matches = false
         }
       }

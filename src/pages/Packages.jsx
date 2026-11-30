@@ -7,36 +7,50 @@ import ModalCards from '../components/ModalCards'
 import { mapPackagesToModalCards } from '../utils/modalCardFromPackage'
 import { sortPackagesByLeadPriceAsc } from '../utils/packageLeadPrice'
 import SEO from '../components/SEO'
-import { getCategoryLabel } from '../utils/categoryI18n'
+import { getCategoryLabel, packageBelongsToCategory } from '../utils/categoryI18n'
 import './Packages.css'
 
 // Helper function to convert slug back to category name
 const slugToCategory = (slug) => {
   const slugCategoryMap = {
     'destinations': 'Destinations',
-    'summer-packages': 'Summer Packages',
+    'summer-holidays': 'Summer Holidays',
+    'summer-packages': 'Summer Holidays',
     'summer-packages-to-greece': 'Summer Packages to Greece',
     'autumn-packages': 'Autumn Packages',
     'winter-packages': 'Winter Packages',
-    'spring-packages': 'Spring Packages',
-    'christmas-packages': 'Christmas Packages',
+    'spring': 'Spring',
+    'spring-packages': 'Spring',
+    'christmas': 'Christmas',
+    'christmas-packages': 'Christmas',
     'christmas-markets': 'Christmas Markets',
-    'easter-packages': 'Easter Packages',
-    'green-monday-packages': 'Green Monday Packages',
+    'new-years-day': "New Year's Day",
+    'easter': 'Easter',
+    'easter-packages': 'Easter',
+    'good-monday': 'Good Monday',
+    'green-monday-packages': 'Good Monday',
+    'green-monday': 'Good Monday',
     'cruises': 'Cruises',
-    'city-breaks': 'City Breaks',
+    'city-escapes': 'City Escapes',
+    'city-breaks': 'City Escapes',
+    'individual-package': 'Individual Package',
+    'group-package': 'Group Package',
+    'group-travel': 'Group Package',
+    'concerts': 'Concerts',
+    'football-matches': 'Football Matches',
+    'sporting-events': 'Sporting Events',
+    'formula-1': 'Formula 1',
+    'topique-experience': 'Topique Experience',
     'exotic-packages': 'Exotic Packages',
     'mary-specials-trips': 'Mary Special Trips',
     'build-your-trip': 'Build Your Trip',
-    'green-monday': 'Green Monday',
-    'group-travel': 'Group Travel',
     'mary-special-trips': 'Mary Special Trips',
     'music-sports': 'Music & Sports',
     'music-and-sports': 'Music & Sports',
     'sports-events-concerts': 'Sports Events & Concerts',
     'sports-events-and-concerts': 'Sports Events & Concerts',
     'ski-packages': 'Ski Packages',
-    'exotic-destinations': 'Exotic Destinations'
+    'exotic-destinations': 'Exotic Destinations',
   }
   return slugCategoryMap[slug] || null
 }
@@ -108,7 +122,7 @@ function Packages() {
   const filteredPackages = useMemo(() => {
     let filtered = catalog
     if (category !== 'Any') {
-      filtered = filtered.filter((pkg) => pkg.category === category)
+      filtered = filtered.filter((pkg) => packageBelongsToCategory(pkg, category))
     }
     return sortPackagesByLeadPriceAsc(filtered)
   }, [catalog, category])

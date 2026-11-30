@@ -1,28 +1,92 @@
-/** Canonical English category names used for routing / filtering. */
+/** Canonical English category names used for routing / filtering.
+ * Aligned with Top Kinisis package categories where they overlap.
+ */
+
 export const CATEGORY_KEYS = {
-  'Destinations': 'destinations',
+  Destinations: 'destinations',
+  Any: 'any',
+  'Any Category': 'any-category',
+  'Any Destination': 'any-destination',
+
+  // Top Kinisis categories
+  'Individual Package': 'individual-package',
+  'Good Monday': 'good-monday',
+  Concerts: 'concerts',
+  'Group Package': 'group-package',
+  Spring: 'spring',
+  Christmas: 'christmas',
+  "New Year's Day": 'new-years-day',
+  'City Escapes': 'city-escapes',
+  'Summer Holidays': 'summer-holidays',
+  'Football Matches': 'football-matches',
+  Easter: 'easter',
+  'Topique Experience': 'topique-experience',
+  'Sporting Events': 'sporting-events',
+  'Formula 1': 'formula-1',
+
+  // Legacy / Honeywell-only categories still used by existing packages
   'Autumn Packages': 'autumn-packages',
   'Exotic Packages': 'exotic-packages',
-  'Christmas Packages': 'christmas-packages',
   'Christmas Markets': 'christmas-markets',
   'Music & Sports': 'music-and-sports',
   'Mary Specials Trips': 'mary-specials-trips',
   'Mary Special Trips': 'mary-special-trips',
-  'Summer Packages': 'summer-packages',
   'Summer Packages to Greece': 'summer-packages-to-greece',
-  'Easter Packages': 'easter-packages',
   'Winter Packages': 'winter-packages',
-  'Green Monday Packages': 'green-monday-packages',
-  'Green Monday': 'green-monday',
-  'Cruises': 'cruises',
-  'City Breaks': 'city-breaks',
-  'Spring Packages': 'spring-packages',
-  'Group Travel': 'group-travel',
+  Cruises: 'cruises',
   'SPORTS EVENTS & CONCERTS': 'sports-events-and-concerts',
   'Ski Packages': 'ski-packages',
-  'Any': 'any',
-  'Any Category': 'any-category',
-  'Any Destination': 'any-destination',
+  'Exotic Destinations': 'exotic-destinations',
+
+  // Back-compat aliases (old names → same i18n keys as new)
+  'Summer Packages': 'summer-holidays',
+  'Green Monday': 'good-monday',
+  'Green Monday Packages': 'good-monday',
+  'Spring Packages': 'spring',
+  'Christmas Packages': 'christmas',
+  'Easter Packages': 'easter',
+  'City Breaks': 'city-escapes',
+  'Group Travel': 'group-package',
+}
+
+/** Map legacy category query values to canonical TK-aligned names. */
+export const CATEGORY_ALIASES = {
+  'Summer Packages': 'Summer Holidays',
+  'Green Monday': 'Good Monday',
+  'Green Monday Packages': 'Good Monday',
+  'Spring Packages': 'Spring',
+  'Christmas Packages': 'Christmas',
+  'Easter Packages': 'Easter',
+  'City Breaks': 'City Escapes',
+  'Group Travel': 'Group Package',
+}
+
+export const normalizeCategory = (category) => {
+  if (!category) return category
+  return CATEGORY_ALIASES[category] || category
+}
+
+/** True when the package is a group tour (type), regardless of seasonal category. */
+export const isGroupPackage = (pkg) =>
+  Boolean(pkg) &&
+  (String(pkg.packageType || '').toLowerCase() === 'group' ||
+    normalizeCategory(pkg.category) === 'Group Package')
+
+/** True when the package is an individual tour. */
+export const isIndividualPackage = (pkg) => Boolean(pkg) && !isGroupPackage(pkg)
+
+/**
+ * Category membership.
+ * Group Package / Individual Package are virtual filters driven by packageType;
+ * other categories match the package's primary `category` or `extraCategories`.
+ */
+export const packageBelongsToCategory = (pkg, category) => {
+  if (!pkg || !category || category === 'Any') return true
+  const canonical = normalizeCategory(category)
+  if (canonical === 'Group Package') return isGroupPackage(pkg)
+  if (canonical === 'Individual Package') return isIndividualPackage(pkg)
+  const cats = [pkg.category, ...(pkg.extraCategories || [])].map(normalizeCategory)
+  return cats.includes(canonical)
 }
 
 export const categoryToSlug = (category) => {
@@ -31,12 +95,14 @@ export const categoryToSlug = (category) => {
     .toLowerCase()
     .replace(/\s+/g, '-')
     .replace(/&/g, 'and')
+    .replace(/'/g, '')
     .replace(/[^a-z0-9-]/g, '')
 }
 
 export const getCategoryKey = (category) => {
   if (!category) return null
-  return CATEGORY_KEYS[category] || categoryToSlug(category)
+  const canonical = normalizeCategory(category)
+  return CATEGORY_KEYS[canonical] || CATEGORY_KEYS[category] || categoryToSlug(canonical)
 }
 
 /** Display label for a category; slug/routing stays English internally. */
@@ -47,43 +113,68 @@ export const getCategoryLabel = (category, t) => {
   if (key === 'any-destination') return t('categories.anyDestination')
   const translated = t(`categories.${key}`, { defaultValue: '' })
   if (translated && translated !== `categories.${key}`) return translated
-  return category
+  return normalizeCategory(category) || category
 }
 
-export const HOLIDAY_TYPE_CATEGORIES = [
-  'Autumn Packages',
-  'Exotic Packages',
-  'Christmas Packages',
+/** Top Kinisis category order (filters / structure). */
+export const TOP_KINISIS_CATEGORIES = [
+  'Individual Package',
+  'Good Monday',
+  'Concerts',
+  'Group Package',
+  'Spring',
+  'Christmas',
+  "New Year's Day",
+  'City Escapes',
+  'Summer Holidays',
+  'Football Matches',
+  'Easter',
+  'Topique Experience',
+  'Sporting Events',
+  'Formula 1',
+]
+
+/** Extra Honeywell categories that still have catalogue packages. */
+export const LEGACY_EXTRA_CATEGORIES = [
   'Christmas Markets',
   'Music & Sports',
-  'Mary Specials Trips',
-  'Summer Packages',
-  'Summer Packages to Greece',
-  'Easter Packages',
-  'Spring Packages',
-  'Winter Packages',
-  'Green Monday Packages',
+  'Exotic Packages',
+  'Autumn Packages',
   'Cruises',
-  'City Breaks',
+  'Winter Packages',
+  'Ski Packages',
+  'Mary Special Trips',
+]
+
+export const HOLIDAY_TYPE_CATEGORIES = [
+  ...TOP_KINISIS_CATEGORIES.filter((c) => c !== 'Individual Package'),
+  ...LEGACY_EXTRA_CATEGORIES,
 ]
 
 export const SEARCH_CATEGORIES = [
   { value: 'Any', icon: '🌍' },
-  { value: 'Summer Packages', icon: '☀️' },
-  { value: 'Summer Packages to Greece', icon: '🇬🇷' },
-  { value: 'Winter Packages', icon: '❄️' },
-  { value: 'Spring Packages', icon: '🌸' },
-  { value: 'City Breaks', icon: '🏙️' },
-  { value: 'Cruises', icon: '🚢' },
-  { value: 'Exotic Packages', icon: '🌴' },
-  { value: 'Christmas Packages', icon: '🎄' },
+  { value: 'Summer Holidays', icon: '☀️' },
+  { value: 'Good Monday', icon: '🌿' },
+  { value: 'Spring', icon: '🌸' },
+  { value: 'Christmas', icon: '🎄' },
+  { value: "New Year's Day", icon: '🥂' },
+  { value: 'City Escapes', icon: '🏙️' },
+  { value: 'Easter', icon: '🐰' },
+  { value: 'Group Package', icon: '👥' },
+  { value: 'Concerts', icon: '🎤' },
+  { value: 'Sporting Events', icon: '🏅' },
+  { value: 'Football Matches', icon: '⚽' },
+  { value: 'Formula 1', icon: '🏎️' },
+  { value: 'Topique Experience', icon: '✨' },
+  { value: 'Individual Package', icon: '🧳' },
   { value: 'Christmas Markets', icon: '🎄' },
-  { value: 'Easter Packages', icon: '🐰' },
+  { value: 'Music & Sports', icon: '🎫' },
+  { value: 'Exotic Packages', icon: '🌴' },
   { value: 'Autumn Packages', icon: '🍂' },
-  { value: 'Green Monday', icon: '🌿' },
-  { value: 'Group Travel', icon: '👥' },
+  { value: 'Winter Packages', icon: '❄️' },
+  { value: 'Cruises', icon: '🚢' },
+  { value: 'Ski Packages', icon: '⛷️' },
   { value: 'Mary Special Trips', icon: '✨' },
-  { value: 'SPORTS EVENTS & CONCERTS', icon: '🎫' },
 ]
 
 export const SEARCH_DESTINATIONS = [
@@ -141,6 +232,7 @@ export const DESTINATION_FLAGS = {
   'South Africa': '🇿🇦',
   Peru: '🇵🇪',
   'Baltic States': '🇪🇺',
+  Jordan: '🇯🇴',
 }
 
 export const getDestinationFlag = (destination) => {
@@ -154,9 +246,10 @@ export const getDestinationFlag = (destination) => {
 
 export const getCategoryIcon = (category) => {
   if (!category) return ''
-  const found = SEARCH_CATEGORIES.find((item) => item.value === category)
+  const canonical = normalizeCategory(category)
+  const found = SEARCH_CATEGORIES.find((item) => item.value === canonical)
   if (found?.icon) return found.icon
-  const lowered = String(category).toLowerCase()
+  const lowered = String(canonical).toLowerCase()
   if (lowered.includes('christmas')) return '🎄'
   if (lowered.includes('summer')) return '☀️'
   if (lowered.includes('winter') || lowered.includes('ski')) return '❄️'
@@ -166,9 +259,9 @@ export const getCategoryIcon = (category) => {
   if (lowered.includes('exotic')) return '🌴'
   if (lowered.includes('city')) return '🏙️'
   if (lowered.includes('group')) return '👥'
-  if (lowered.includes('sport') || lowered.includes('music') || lowered.includes('concert')) return '🎫'
+  if (lowered.includes('sport') || lowered.includes('music') || lowered.includes('concert') || lowered.includes('football') || lowered.includes('formula')) return '🎫'
   if (lowered.includes('easter')) return '🐰'
-  if (lowered.includes('green monday')) return '🌿'
+  if (lowered.includes('good monday') || lowered.includes('green monday')) return '🌿'
   return '✈️'
 }
 

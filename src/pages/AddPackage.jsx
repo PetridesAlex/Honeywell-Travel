@@ -29,21 +29,31 @@ function AddPackage() {
   })
 
   const categories = [
-    'Autumn Packages',
-    'Christmas Packages',
+    'Individual Package',
+    'Good Monday',
+    'Concerts',
+    'Group Package',
+    'Spring',
+    'Christmas',
+    "New Year's Day",
+    'City Escapes',
+    'Summer Holidays',
+    'Football Matches',
+    'Easter',
+    'Topique Experience',
+    'Sporting Events',
+    'Formula 1',
     'Christmas Markets',
-    'City Breaks',
-    'Cruises',
-    'Easter Packages',
-    'Exotic Destinations',
+    'Music & Sports',
     'Exotic Packages',
-    'Green Monday',
-    'Group Travel',
+    'Exotic Destinations',
+    'Autumn Packages',
+    'Cruises',
+    'Winter Packages',
+    'Ski Packages',
     'Mary Special Trips',
     'SPORTS EVENTS & CONCERTS',
-    'Summer Packages',
     'Summer Packages to Greece',
-    'Winter Packages'
   ]
 
   const destinations = [

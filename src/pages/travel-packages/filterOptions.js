@@ -1,27 +1,18 @@
-/** Canonical filter option IDs for /travel-packages (English values; labels via i18n). */
+/** Canonical filter option IDs for /travel-packages (English values; labels via i18n).
+ * Preferred order matches Top Kinisis package categories.
+ */
+
+import { LEGACY_EXTRA_CATEGORIES, TOP_KINISIS_CATEGORIES } from '../../utils/categoryI18n'
 
 export const TRAVEL_PACKAGE_CATEGORIES = [
-  'Summer Packages',
-  'Summer Packages to Greece',
-  'Winter Packages',
-  'Spring Packages',
-  'Autumn Packages',
-  'City Breaks',
-  'Cruises',
-  'Exotic Packages',
-  'Christmas Packages',
-  'Christmas Markets',
-  'Easter Packages',
-  'Green Monday',
-  'Group Travel',
-  'Mary Special Trips',
-  'SPORTS EVENTS & CONCERTS',
-  'Ski Packages',
+  ...TOP_KINISIS_CATEGORIES,
+  ...LEGACY_EXTRA_CATEGORIES,
 ]
 
 export const DEPARTURE_CITIES = [
   'Larnaca',
   'Paphos',
+  'Athens',
   'Nicosia',
   'Limassol',
 ]
@@ -71,6 +62,7 @@ export function normalizeDepartureCity(value) {
   if (!raw) return ''
   if (raw.includes('larnaca') || raw.includes('larnaka')) return 'Larnaca'
   if (raw.includes('paphos') || raw.includes('pafos')) return 'Paphos'
+  if (raw.includes('athens') || raw.includes('αθήνα') || raw.includes('athina')) return 'Athens'
   if (raw.includes('nicosia') || raw.includes('lefkosia') || raw.includes('lefkosa')) return 'Nicosia'
   if (raw.includes('limassol') || raw.includes('lemesos')) return 'Limassol'
   return ''

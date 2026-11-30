@@ -27,3 +27,9 @@ dist-ssr
 *.sw?
 .vercel
 .env*.local
+
+# Top Kinisis scrape caches (large raw API dumps)
+src/data/_tk_all/
+src/data/_tk_spring/
+src/data/_springEnTitles.json
+src/data/_springSortMeta.json

@@ -4,42 +4,15 @@ import TourCategoryPackageRow from './TourCategoryPackageRow'
 import './TourPackagesSection.css'
 
 const CATEGORY_ROWS = [
-  {
-    slug: 'autumn-packages',
-    category: 'Autumn Packages',
-  },
-  {
-    slug: 'christmas-packages',
-    category: 'Christmas Packages',
-  },
-  {
-    slug: 'exotic-packages',
-    category: 'Exotic Packages',
-  },
-  {
-    slug: 'music-sports',
-    category: 'Music & Sports',
-  },
-  {
-    slug: 'summer-packages',
-    category: 'Summer Packages',
-  },
-  {
-    slug: 'summer-packages-to-greece',
-    category: 'Summer Packages to Greece',
-  },
-  {
-    slug: 'cruises',
-    category: 'Cruises',
-  },
-  {
-    slug: 'winter-packages',
-    category: 'Winter Packages',
-  },
-  {
-    slug: 'ski-packages',
-    category: 'Ski Packages',
-  },
+  { slug: 'summer-holidays', category: 'Summer Holidays' },
+  { slug: 'good-monday', category: 'Good Monday' },
+  { slug: 'spring', category: 'Spring' },
+  { slug: 'christmas', category: 'Christmas' },
+  { slug: 'christmas-markets', category: 'Christmas Markets' },
+  { slug: 'city-escapes', category: 'City Escapes' },
+  { slug: 'music-and-sports', category: 'Music & Sports' },
+  { slug: 'exotic-packages', category: 'Exotic Packages' },
+  { slug: 'autumn-packages', category: 'Autumn Packages' },
 ]
 
 function TourPackagesSection() {
@@ -64,7 +37,7 @@ function TourPackagesSection() {
               slug={row.slug}
               category={row.category}
               title={getCategoryLabel(row.category, t)}
-              description={t(`home.categoryDescriptions.${row.slug}`)}
+              description={t(`home.categoryDescriptions.${row.slug}`, { defaultValue: '' })}
             />
           ))}
         </div>

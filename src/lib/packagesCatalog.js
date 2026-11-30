@@ -1,4 +1,5 @@
 import { isPackageVisible, travelPackages } from '../data/packages'
+import { packageBelongsToCategory } from '../utils/categoryI18n'
 import {
   fetchPublishedCmsPackages,
   fetchSuppressedCmsLegacyIds,
@@ -137,13 +138,12 @@ export async function loadMergedPackages({ force = false } = {}) {
   const thisPromise = (async () => {
     const staticList = staticVisiblePackages()
 
-    // Temporarily force static data to bypass CMS cache issues
-    // TODO: Re-enable CMS merge once published packages are ready for the new catalogue season
+    // CMS sync paused — static catalogue only (faster iteration). Re-enable merge later.
     cache = staticList
     cacheAt = Date.now()
     return cache
 
-    /* Original CMS merge logic - temporarily disabled
+    /* Original CMS merge logic — re-enable when ready to synchronise
     if (!isSupabaseConfigured) {
       cache = staticList
       cacheAt = Date.now()
@@ -208,7 +208,7 @@ export async function getMergedPackagesByFilter(category = 'Any', destination = 
   let filtered = packages
 
   if (category !== 'Any') {
-    filtered = filtered.filter((pkg) => pkg.category === category)
+    filtered = filtered.filter((pkg) => packageBelongsToCategory(pkg, category))
   }
 
   if (destination !== 'Any') {

@@ -11,7 +11,7 @@ import './PopularPackagesSection.css'
 
 /** Preferred homepage tabs — only categories with visible packages are shown. */
 const PREFERRED_POPULAR_CATEGORIES = [
-  'Christmas Packages',
+  'Christmas',
   'Christmas Markets',
   'Autumn Packages',
   'Music & Sports',

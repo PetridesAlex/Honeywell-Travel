@@ -141,25 +141,40 @@
     "anyCategory": "Any Category",
     "anyDestination": "Any Destination",
     "destinations": "Destinations",
+    "individual-package": "Individual Package",
+    "good-monday": "Good Monday",
+    "concerts": "Concerts",
+    "group-package": "Group Package",
+    "spring": "Spring",
+    "christmas": "Christmas",
+    "new-years-day": "New Year's Day",
+    "city-escapes": "City Escapes",
+    "summer-holidays": "Summer Holidays",
+    "football-matches": "Football Matches",
+    "easter": "Easter",
+    "topique-experience": "Topique Experience",
+    "sporting-events": "Sporting Events",
+    "formula-1": "Formula 1",
     "autumn-packages": "Autumn Packages",
     "exotic-packages": "Exotic Packages",
-    "christmas-packages": "Christmas Packages",
     "christmas-markets": "Christmas Markets",
     "music-and-sports": "Music & Sports",
     "mary-specials-trips": "Mary Specials Trips",
     "mary-special-trips": "Mary Special Trips",
-    "summer-packages": "Summer Packages",
     "summer-packages-to-greece": "Summer Packages to Greece",
-    "easter-packages": "Easter Packages",
     "winter-packages": "Winter Packages",
-    "green-monday-packages": "Green Monday Packages",
-    "green-monday": "Green Monday",
     "cruises": "Cruises",
-    "city-breaks": "City Breaks",
-    "spring-packages": "Spring Packages",
-    "group-travel": "Group Travel",
     "sports-events-and-concerts": "Sports & Events",
-    "ski-packages": "Ski Packages"
+    "ski-packages": "Ski Packages",
+    "exotic-destinations": "Exotic Destinations",
+    "christmas-packages": "Christmas",
+    "summer-packages": "Summer Holidays",
+    "easter-packages": "Easter",
+    "green-monday-packages": "Good Monday",
+    "green-monday": "Good Monday",
+    "city-breaks": "City Escapes",
+    "spring-packages": "Spring",
+    "group-travel": "Group Package"
   },
   "destinations": {
     "any": "Any Destination",
@@ -168,7 +183,15 @@
     "asia": "Asia",
     "america": "America",
     "africa": "Africa",
-    "middle-east": "Middle East"
+    "middle-east": "Middle East",
+    "italy": "Italy",
+    "czech-republic": "Czech Republic",
+    "hungary": "Hungary",
+    "armenia": "Armenia",
+    "bulgaria": "Bulgaria",
+    "spain": "Spain",
+    "poland": "Poland",
+    "slovakia": "Slovakia"
   },
   "search": {
     "eyebrow": "Plan your journey",
@@ -180,7 +203,7 @@
     "searchButton": "Search packages",
     "discoverEyebrow": "Discover packages",
     "byCategoryTitle": "Explore by travel style",
-    "byCategorySubtitle": "Choose Winter, Christmas, City Breaks and more — then discover our seasonal highlights below.",
+    "byCategorySubtitle": "Choose Winter, Christmas, City Escapes and more — then discover our seasonal highlights below.",
     "tapExplore": "Tap a card to explore",
     "noMatches": "No matches yet",
     "noPackagesFor": "No packages found for {{category}}{{destination}}. Try another category or destination.",
@@ -296,12 +319,18 @@
     "averageRatingLabel": "Average rating",
     "featuredReviewsLabel": "Featured reviews",
     "categoryDescriptions": {
-      "autumn-packages": "Golden-season travel across Europe and beyond.",
-      "christmas-packages": "Festive holidays and magical Christmas market itineraries.",
-      "christmas-markets": "Festive getaways to Europe's most magical Christmas markets.",
-      "exotic-packages": "Tropical paradises and far-flung destinations for unforgettable adventures.",
-      "music-sports": "Live events, concerts, and sporting experiences abroad.",
+      "summer-holidays": "Curated European and worldwide escapes for the summer season.",
       "summer-packages": "Curated European and worldwide escapes for the summer season.",
+      "good-monday": "Clean Monday getaways with flights and hotels included.",
+      "spring": "Fresh spring escapes across Europe and beyond.",
+      "christmas": "Festive holidays and magical Christmas itineraries.",
+      "christmas-packages": "Festive holidays and magical Christmas itineraries.",
+      "christmas-markets": "Festive getaways to Europe's most magical Christmas markets.",
+      "city-escapes": "Short city breaks with flights and handpicked hotels.",
+      "music-and-sports": "Live events, concerts, and sporting experiences abroad.",
+      "music-sports": "Live events, concerts, and sporting experiences abroad.",
+      "exotic-packages": "Tropical paradises and far-flung destinations for unforgettable adventures.",
+      "autumn-packages": "Golden-season travel across Europe and beyond.",
       "summer-packages-to-greece": "Island and mainland holidays across Greece, crafted for sun-filled getaways.",
       "cruises": "Luxury sailing experiences to iconic ports and scenic coastlines.",
       "winter-packages": "Cozy winter escapes and seasonal city experiences.",
@@ -346,7 +375,7 @@
       "headline": "Experience the Magic of Winter",
       "supportingText": "Christmas, New Year, Ski & unique winter getaways.",
       "description": "From enchanting European Christmas markets to the Northern Lights and snowy slopes, discover your next winter adventure.",
-      "primaryCta": "Discover Christmas Packages",
+      "primaryCta": "Discover Christmas",
       "secondaryCta": "Browse Christmas Markets",
       "galleryLabel": "Winter destinations",
       "auroraLabel": "Aurora Experiences",
@@ -490,7 +519,7 @@
     "packageCount": "{{count}} package",
     "packagesCount": "{{count}} packages",
     "priceFilter": "Price: {{min}} - {{max}}",
-    "groupTravel": "Group Travel",
+    "groupTravel": "Group Package",
     "individualTravel": "Individual Travel",
     "seoTitle": "Tour Packages | Honeywell Travel",
     "seoDescription": "Browse all Honeywell Travel holiday packages by destination, season, and category.",
@@ -653,7 +682,7 @@
       "accountManagement": "Corporate account management",
       "tours": "Tours and Excursions",
       "carRental": "Car Rental worldwide",
-      "groupTravel": "Group Travel",
+      "groupTravel": "Group Package",
       "lowCostAir": "Air tickets on low cost carriers",
       "cruises": "Cruises",
       "summerPackages": "Summer packages",
@@ -748,7 +777,7 @@
       "christmas-packages": "Magical Christmas holidays and celebrations",
       "christmas-markets": "Experience the magic of Christmas markets",
       "easter-packages": "Easter breaks in beautiful locations",
-      "green-monday": "Special Green Monday travel deals",
+      "green-monday": "Special Good Monday travel deals",
       "cruises": "Luxury cruises to exotic destinations",
       "city-breaks": "Urban adventures in vibrant cities",
       "exotic-packages": "Discover exotic and tropical paradises",
@@ -1335,8 +1364,58 @@
     "cities": {
       "larnaca": "Larnaca",
       "paphos": "Paphos",
+      "athens": "Athens",
       "nicosia": "Nicosia",
       "limassol": "Limassol"
+    },
+    "packageCities": {
+      "Rome": "Rome",
+      "Prague": "Prague",
+      "Debrecen": "Debrecen",
+      "Yerevan": "Yerevan",
+      "Varna": "Varna",
+      "Madrid": "Madrid",
+      "Krakow": "Krakow",
+      "Warsaw": "Warsaw",
+      "Sorrento": "Sorrento",
+      "Bratislava": "Bratislava",
+      "Barcelona": "Barcelona",
+      "Venice": "Venice",
+      "Chania": "Chania",
+      "Mykonos": "Mykonos",
+      "Rhodes": "Rhodes",
+      "Ikaria": "Ikaria",
+      "Thessaloniki": "Thessaloniki",
+      "Athens": "Athens",
+      "Kavala": "Kavala",
+      "Patra": "Patra",
+      "Budapest": "Budapest",
+      "Vienna": "Vienna",
+      "Dublin": "Dublin",
+      "Valletta": "Valletta",
+      "Naousa": "Naousa",
+      "Casablanca": "Casablanca",
+      "Cairo": "Cairo",
+      "Amman": "Amman",
+      "Gdansk": "Gdansk",
+      "Milan": "Milan",
+      "Amsterdam": "Amsterdam",
+      "Paris": "Paris",
+      "City of London": "City of London",
+      "London": "London",
+      "Vilnius": "Vilnius",
+      "Berlin": "Berlin",
+      "Beijing": "Beijing",
+      "Bansko": "Bansko",
+      "Tokyo": "Tokyo",
+      "Sofia": "Sofia",
+      "Heraklion": "Heraklion",
+      "Constantinople": "Constantinople",
+      "Colombo": "Colombo",
+      "Volos": "Volos",
+      "Shanghai": "Shanghai",
+      "Corfu": "Corfu",
+      "Frankfurt am Main": "Frankfurt am Main"
     }
   },
   "packages": {
@@ -1372,6 +1451,351 @@
     },
     "336": {
       "title": "Imperial Morocco Desert Tour"
+    },
+    "412": {
+      "title": "Carnival celebration in Tyrnavos"
+    },
+    "413": {
+      "title": "Clean Monday in Budapest"
+    },
+    "414": {
+      "title": "Clean Monday in Rome"
+    },
+    "415": {
+      "title": "Clean Monday in Barcelona"
+    },
+    "416": {
+      "title": "Clean Monday in Prague"
+    },
+    "417": {
+      "title": "Carnival celebration in Athens"
+    },
+    "418": {
+      "title": "Clean Monday in Venice"
+    },
+    "419": {
+      "title": "Clean Monday in Gdańsk"
+    },
+    "420": {
+      "title": "Clean Monday in Enchanting Jordan"
+    },
+    "421": {
+      "title": "Rome – Summer in the Eternal City"
+    },
+    "422": {
+      "title": "Prague – A summer like a fairy tale"
+    },
+    "423": {
+      "title": "Summer getaway in Hungary"
+    },
+    "424": {
+      "title": "Summer getaway to Yerevan"
+    },
+    "425": {
+      "title": "Varna – Summer on the Black Sea"
+    },
+    "426": {
+      "title": "Summer getaway to Madrid"
+    },
+    "427": {
+      "title": "Summer getaway in Krakow"
+    },
+    "428": {
+      "title": "Summer Getaway to Warsaw"
+    },
+    "429": {
+      "title": "Summer Getaway to Napoli - Sorrento"
+    },
+    "430": {
+      "title": "Summer Escapes to Bratislava"
+    },
+    "431": {
+      "title": "Summer Escapes to Barcelona"
+    },
+    "432": {
+      "title": "Summer Escapes to Venice"
+    },
+    "433": {
+      "title": "Summer Getaway to Crete - Chania"
+    },
+    "434": {
+      "title": "Summer Escapes to Mykonos"
+    },
+    "435": {
+      "title": "Summer Escapes to Rhodes"
+    },
+    "436": {
+      "title": "Ikaria in Festival Rhythm"
+    },
+    "437": {
+      "title": "Armenia - In the Shadow of Ararat"
+    },
+    "438": {
+      "title": "Thessaloniki - Kastoria - Blooming Peach and Cherry Trees"
+    },
+    "439": {
+      "title": "Bratislava"
+    },
+    "440": {
+      "title": "Malta"
+    },
+    "441": {
+      "title": "April Fools' Day with the Flavor of Greece: Athens & Nafplio"
+    },
+    "442": {
+      "title": "Venice"
+    },
+    "443": {
+      "title": "Dublin"
+    },
+    "444": {
+      "title": "Budapest"
+    },
+    "445": {
+      "title": "Warsaw"
+    },
+    "446": {
+      "title": "March 25th: On the Paths of History – Athens & Nafplio"
+    },
+    "447": {
+      "title": "Carnival Revelry in Xanthi"
+    },
+    "448": {
+      "title": "Carnival celebration in Patras"
+    },
+    "449": {
+      "title": "Vienna"
+    },
+    "450": {
+      "title": "Prague"
+    },
+    "451": {
+      "title": "Carnival celebration in Thessaloniki"
+    },
+    "452": {
+      "title": "Thessaloniki – Nymphs of Epirus"
+    },
+    "453": {
+      "title": "Armenia with Elena Tanou"
+    },
+    "454": {
+      "title": "March 25th in Magical Rome"
+    },
+    "455": {
+      "title": "A Journey to Magical Morocco"
+    },
+    "456": {
+      "title": "Blooming Peach and Cherry Trees"
+    },
+    "457": {
+      "title": "Clean Monday in Warsaw"
+    },
+    "458": {
+      "title": "Cairo & Alexandria – In the Footsteps of the Pharaohs"
+    },
+    "459": {
+      "title": "Clean Monday in Armenia"
+    },
+    "460": {
+      "title": "Sting in Halkidiki"
+    },
+    "461": {
+      "title": "Scorpions in Milan"
+    },
+    "462": {
+      "title": "Scorpions in Kraków"
+    },
+    "463": {
+      "title": "U2 in Amsterdam"
+    },
+    "464": {
+      "title": "U2 in Milan"
+    },
+    "465": {
+      "title": "Welcoming the New Year in Athens"
+    },
+    "466": {
+      "title": "Spring escape to Yerevan"
+    },
+    "467": {
+      "title": "Céline Dion in Paris"
+    },
+    "468": {
+      "title": "Slash in Athens with Myles Kennedy & Conspirators"
+    },
+    "469": {
+      "title": "Teddy Swims in London"
+    },
+    "470": {
+      "title": "Oasis in Rome"
+    },
+    "471": {
+      "title": "The Neighbourhood in Athens"
+    },
+    "472": {
+      "title": "Delta Goodrem in Athens"
+    },
+    "473": {
+      "title": "Tokio Hotel in Athens"
+    },
+    "474": {
+      "title": "Barcelona vs Real Betis"
+    },
+    "475": {
+      "title": "Bryan Adams in Budapest"
+    },
+    "476": {
+      "title": "Barcelona vs Valencia"
+    },
+    "477": {
+      "title": "Charli XCX in London"
+    },
+    "478": {
+      "title": "Barcelona vs Levante"
+    },
+    "479": {
+      "title": "Bryan Adams in Athens"
+    },
+    "480": {
+      "title": "AEK vs Roma"
+    },
+    "481": {
+      "title": "Harry Styles in Madrid"
+    },
+    "482": {
+      "title": "Paris Saint Germain vs Marseille"
+    },
+    "483": {
+      "title": "Harry Styles in Paris"
+    },
+    "484": {
+      "title": "Martina Stoessel in Barcelona"
+    },
+    "485": {
+      "title": "Arsenal vs Fulham"
+    },
+    "486": {
+      "title": "Tottenham Hotspur vs Manchester City"
+    },
+    "487": {
+      "title": "Roma vs Milan"
+    },
+    "488": {
+      "title": "Fontaines D.C. in Athens"
+    },
+    "489": {
+      "title": "Olivia Rodrigo in Barcelona"
+    },
+    "490": {
+      "title": "Inter vs Roma"
+    },
+    "491": {
+      "title": "Olivia Rodrigo in Milan"
+    },
+    "492": {
+      "title": "Inter vs Juventus"
+    },
+    "493": {
+      "title": "Bryan Adams in Prague"
+    },
+    "494": {
+      "title": "Christmas escape to Venice"
+    },
+    "495": {
+      "title": "Christmas escape to Vilnius"
+    },
+    "496": {
+      "title": "Christmas escape to Bratislava"
+    },
+    "497": {
+      "title": "Christmas escape to London"
+    },
+    "498": {
+      "title": "Christmas escape to Yerevan"
+    },
+    "499": {
+      "title": "Christmas escape to Berlin"
+    },
+    "500": {
+      "title": "Imperial China"
+    },
+    "501": {
+      "title": "Christmas escape to Bansko"
+    },
+    "502": {
+      "title": "Magical Japan"
+    },
+    "503": {
+      "title": "Christmas escape to Thessaloniki"
+    },
+    "504": {
+      "title": "Christmas escape to Sofia"
+    },
+    "505": {
+      "title": "Christmas in Magical Budapest"
+    },
+    "506": {
+      "title": "Christmas in Magical Vienna"
+    },
+    "507": {
+      "title": "Easter Athens / Nafplio / Aegina"
+    },
+    "508": {
+      "title": "Πάσχα Πολυτελείας στα Καμένα Βούρλα & Μαγευτική Θεσσαλονίκη"
+    },
+    "509": {
+      "title": "Easter in Crete"
+    },
+    "510": {
+      "title": "Shakira in Cairo"
+    },
+    "511": {
+      "title": "Easter in Constantinople"
+    },
+    "512": {
+      "title": "Clean Monday in Athens – Flight 11:30"
+    },
+    "513": {
+      "title": "Clean Monday in Athens – Flight 07:15"
+    },
+    "514": {
+      "title": "Easter in London"
+    },
+    "515": {
+      "title": "Easter in Warsaw & Kraków"
+    },
+    "516": {
+      "title": "Magical Messinia & Romantic Nafplio"
+    },
+    "517": {
+      "title": "Alpine Thessaly: Where Nature Enchants!"
+    },
+    "518": {
+      "title": "Sri Lanka – The Wild Side of Paradise"
+    },
+    "519": {
+      "title": "Volos – Magical Pelion - Thessaloniki"
+    },
+    "520": {
+      "title": "Journey into the World of Avatar"
+    },
+    "521": {
+      "title": "Easter in Corfu"
+    },
+    "522": {
+      "title": "Easter in Fairy-tale Alsace"
+    },
+    "523": {
+      "title": "AEK Athens vs Galatasaray"
+    },
+    "524": {
+      "title": "AEK Athens vs Roma"
+    },
+    "525": {
+      "title": "Formula 1 in Budapest"
+    },
+    "526": {
+      "title": "Vienna / Budapest / Danube Cruise"
     }
   },
   "blackFridayCruises": {

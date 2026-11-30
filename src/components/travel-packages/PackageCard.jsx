@@ -9,6 +9,7 @@ import {
   getCategoryLabel,
   getDestinationFlag,
   getDestinationLabel,
+  isGroupPackage,
 } from '../../utils/categoryI18n'
 import { getPackageLeadPrice } from '../../utils/packageLeadPrice'
 import { getPackageDepartureDatesFromPkg } from '../../utils/packageDepartureDates'
@@ -27,7 +28,7 @@ function PackageCard({ pkg, view = 'grid' }) {
   const dateCount = dates.length
   const visibleDates = dates.slice(0, MAX_VISIBLE_DATES)
   const hiddenDateCount = Math.max(0, dateCount - MAX_VISIBLE_DATES)
-  const isGroup = (pkg.packageType || 'individual') === 'group' || pkg.category === 'Group Travel'
+  const isGroup = isGroupPackage(pkg)
   const cityLabel = departureCity
     ? t(`travelPackages.cities.${departureCity.toLowerCase()}`, { defaultValue: departureCity })
     : ''
@@ -81,13 +82,29 @@ function PackageCard({ pkg, view = 'grid' }) {
             ) : null}
           </div>
           <p className="tp-card__meta">
-            <span className="tp-card__category">{getCategoryLabel(pkg.category, t)}</span>
-            {pkg.destination ? (
+            {pkg.city ? (
               <>
-                <span className="tp-card__meta-sep" aria-hidden="true" />
-                <span className="tp-card__destination">{getDestinationLabel(pkg.destination, t)}</span>
+                <span className="tp-card__destination">
+                  {t(`travelPackages.packageCities.${pkg.city}`, { defaultValue: pkg.city })}
+                </span>
+                {pkg.destination ? (
+                  <>
+                    <span className="tp-card__meta-sep" aria-hidden="true" />
+                    <span className="tp-card__destination">{getDestinationLabel(pkg.destination, t)}</span>
+                  </>
+                ) : null}
               </>
-            ) : null}
+            ) : (
+              <>
+                <span className="tp-card__category">{getCategoryLabel(pkg.category, t)}</span>
+                {pkg.destination ? (
+                  <>
+                    <span className="tp-card__meta-sep" aria-hidden="true" />
+                    <span className="tp-card__destination">{getDestinationLabel(pkg.destination, t)}</span>
+                  </>
+                ) : null}
+              </>
+            )}
           </p>
           <h3 className="tp-card__title">{localized.title}</h3>
         </div>

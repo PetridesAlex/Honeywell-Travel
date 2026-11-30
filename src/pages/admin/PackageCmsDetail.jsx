@@ -602,7 +602,7 @@ function PackageCmsDetail() {
       return
     }
     if (!(row.category || '').trim()) {
-      setError('Choose a category (e.g. Summer Packages, Christmas Packages).')
+      setError('Choose a category (e.g. Summer Holidays, Christmas).')
       setActiveSection('basics')
       pushToast('Category is required.', 'error')
       return

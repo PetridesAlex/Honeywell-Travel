@@ -2,10 +2,16 @@ import { getLocalizedPackage, normalizeLang } from './localizedContent'
 import { greekPackageTitleToEnglish, hasGreekCharacters } from './packageTitleI18n'
 
 const jsonTitleForLang = (packageId, lang, i18n) => {
-  const translationKey = `packages.${packageId}.title`
-  if (!i18n?.t) return null
-  const fromJson = i18n.t(translationKey, { lng: lang, defaultValue: null })
-  if (fromJson && fromJson !== translationKey) return fromJson
+  if (!i18n) return null
+  // Numeric package ids + i18next language fallback would return EN titles in EL mode.
+  // Only read the exact language bundle — never fall back across languages here.
+  const normalized = normalizeLang(lang || i18n.language)
+  const bundle =
+    typeof i18n.getResourceBundle === 'function'
+      ? i18n.getResourceBundle(normalized, 'translation')
+      : null
+  const fromBundle = bundle?.packages?.[String(packageId)]?.title
+  if (fromBundle && String(fromBundle).trim()) return fromBundle
   return null
 }
 
@@ -33,13 +39,14 @@ export const getEnglishPackageTitle = (packageId, originalTitle, destination, i1
 }
 
 export const getTranslatedPackageDescription = (packageId, originalDescription, i18n) => {
-  const translationKey = `packages.${packageId}.description`
-  const translated = i18n.t(translationKey, { defaultValue: null })
-
-  if (translated && translated !== translationKey) {
-    return translated
-  }
-
+  if (!i18n) return originalDescription
+  const lang = normalizeLang(i18n.language)
+  const bundle =
+    typeof i18n.getResourceBundle === 'function'
+      ? i18n.getResourceBundle(lang, 'translation')
+      : null
+  const fromBundle = bundle?.packages?.[String(packageId)]?.description
+  if (fromBundle && String(fromBundle).trim()) return fromBundle
   return originalDescription
 }
 

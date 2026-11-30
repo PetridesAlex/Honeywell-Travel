@@ -7,15 +7,15 @@ import './HolidayTypes.css'
 
 const HOLIDAY_CATEGORIES = [
   { id: 'destinations', category: 'Destinations', icon: '🌍' },
-  { id: 'summer-packages', category: 'Summer Packages', icon: '☀️' },
+  { id: 'summer-packages', category: 'Summer Holidays', icon: '☀️' },
   { id: 'autumn-packages', category: 'Autumn Packages', icon: '🍂' },
   { id: 'winter-packages', category: 'Winter Packages', icon: '❄️' },
-  { id: 'christmas-packages', category: 'Christmas Packages', icon: '🎄' },
+  { id: 'christmas-packages', category: 'Christmas', icon: '🎄' },
   { id: 'christmas-markets', category: 'Christmas Markets', icon: '🎄' },
-  { id: 'easter-packages', category: 'Easter Packages', icon: '🐰' },
-  { id: 'green-monday', category: 'Green Monday', icon: '🌿' },
+  { id: 'easter-packages', category: 'Easter', icon: '🐰' },
+  { id: 'green-monday', category: 'Good Monday', icon: '🌿' },
   { id: 'cruises', category: 'Cruises', icon: '🚢' },
-  { id: 'city-breaks', category: 'City Breaks', icon: '🏙️' },
+  { id: 'city-breaks', category: 'City Escapes', icon: '🏙️' },
   { id: 'exotic-packages', category: 'Exotic Packages', icon: '🌴' },
   { id: 'mary-special-trips', category: 'Mary Special Trips', icon: '✨' },
 ]

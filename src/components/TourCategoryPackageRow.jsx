@@ -12,7 +12,14 @@ function TourCategoryPackageRow({ slug, category, title, description }) {
   const packages = useMemo(() => {
     return getPackagesByCategory(category)
       .slice()
-      .sort((a, b) => getPackageLeadPrice(a) - getPackageLeadPrice(b))
+      .sort((a, b) => {
+        const oa = Number.isFinite(Number(a.sortOrder)) ? Number(a.sortOrder) : null
+        const ob = Number.isFinite(Number(b.sortOrder)) ? Number(b.sortOrder) : null
+        if (oa != null && ob != null && oa !== ob) return oa - ob
+        if (oa != null && ob == null) return -1
+        if (oa == null && ob != null) return 1
+        return getPackageLeadPrice(a) - getPackageLeadPrice(b)
+      })
   }, [category])
 
   const cards = useMemo(() => mapPackagesToModalCards(packages, i18n), [packages, i18n.language])

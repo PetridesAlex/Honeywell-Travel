@@ -1,4 +1,5 @@
 import { REGION_DESTINATIONS } from '../../data/packages'
+import { normalizeCategory, packageBelongsToCategory } from '../../utils/categoryI18n'
 import { getPackageLeadPrice } from '../../utils/packageLeadPrice'
 import { localizePackage } from '../../utils/packageTranslations'
 import { getPackageDepartureDatesFromPkg } from '../../utils/packageDepartureDates'
@@ -97,7 +98,12 @@ export function filterTravelPackages(packages, filters, i18n) {
   const query = String(f.search || '').trim().toLowerCase()
 
   return (packages || []).filter((pkg) => {
-    if (f.categories?.length && !f.categories.includes(pkg.category)) return false
+    if (
+      f.categories?.length &&
+      !f.categories.some((category) => packageBelongsToCategory(pkg, category))
+    ) {
+      return false
+    }
 
     if (f.destinations?.length && !matchesDestinationRegion(pkg.destination, f.destinations)) {
       return false
@@ -168,6 +174,11 @@ export function sortTravelPackages(packages, sort) {
         const fa = a.featured ? 1 : 0
         const fb = b.featured ? 1 : 0
         if (fb !== fa) return fb - fa
+        const oa = Number.isFinite(Number(a.sortOrder)) ? Number(a.sortOrder) : null
+        const ob = Number.isFinite(Number(b.sortOrder)) ? Number(b.sortOrder) : null
+        if (oa != null && ob != null && oa !== ob) return oa - ob
+        if (oa != null && ob == null) return -1
+        if (oa == null && ob != null) return 1
         const pa = getPackageLeadPrice(a) || Number.POSITIVE_INFINITY
         const pb = getPackageLeadPrice(b) || Number.POSITIVE_INFINITY
         return pa - pb
@@ -200,7 +211,7 @@ export function filtersFromSearchParams(searchParams, priceBounds) {
   next.search = search
 
   const category = searchParams.get('category')
-  if (category && category !== 'Any') next.categories = [category]
+  if (category && category !== 'Any') next.categories = [normalizeCategory(category)]
 
   const destination = searchParams.get('destination')
   if (destination && destination !== 'Any') next.destinations = [destination]
@@ -209,7 +220,7 @@ export function filtersFromSearchParams(searchParams, priceBounds) {
   next.travelers = travelers
 
   const categories = searchParams.get('categories')
-  if (categories) next.categories = categories.split(',').filter(Boolean)
+  if (categories) next.categories = categories.split(',').filter(Boolean).map(normalizeCategory)
 
   const destinations = searchParams.get('destinations')
   if (destinations) next.destinations = destinations.split(',').filter(Boolean)

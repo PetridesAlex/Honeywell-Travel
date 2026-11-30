@@ -143,15 +143,19 @@ import { munichStuttgartStrasbourgPackage395Program } from './munichStuttgartStr
 import { wroclawChristmasPackage396Hotels } from './wroclawChristmasPackage396Hotels.js'
 import { wroclawChristmasPackage396Program } from './wroclawChristmasPackage396Program.js'
 import { springPackagesTopKinisis2027 } from './springPackagesTopKinisis2027.js'
+import { springPackagesFresh2027 } from './springPackagesFresh2027.js'
+import { topKinisisMissingPackages2027 } from './topKinisisMissingPackages2027.js'
+import { summerPackagesTopKinisis2027 } from './summerPackagesTopKinisis2027.js'
 import { hasUpcomingPackageDepartures } from '../utils/packageDepartureDates.js'
 import { sortPackagesByLeadPriceAsc } from '../utils/packageLeadPrice.js'
 
 export const travelPackages = [
   {
     id: 8,
+    hidden: true,
     title: 'ΚΑΘΑΡΑ ΔΕΥΤΕΡΑ ΣΤΗΝ ΑΘΗΝΑ - 4 Μέρες',
     destination: 'Greece',
-    category: 'Green Monday',
+    category: 'Good Monday',
     price: 798,
     duration: '4 days / 3 nights',
     description: 'Celebrate Clean Monday in Athens with this special 4-day package including flights, accommodation, and breakfast.',
@@ -391,7 +395,7 @@ export const travelPackages = [
     id: 9,
     title: 'ΚΑΘΑΡΑ ΔΕΥΤΕΡΑ ΣΤΟ ΝΤΟΥΜΠΑΪ - 4 Μέρες',
     destination: 'Middle East',
-    category: 'Green Monday',
+    category: 'Good Monday',
     price: 1678,
     duration: '4 days / 3 nights',
     description: 'Celebrate Clean Monday in Dubai with this special 4-day package including flights, 5-star accommodation, and breakfast.',
@@ -508,7 +512,7 @@ export const travelPackages = [
     id: 10,
     title: 'ΠΑΤΡΑ / ΟΡΕΙΝΗ ΝΑΥΠΑΚΤΙΑ / ΚΑΛΑΒΡΥΤΑ',
     destination: 'Greece',
-    category: 'Easter Packages',
+    category: 'Easter',
     price: 619,
     duration: '5 days / 4 nights',
     description: 'Explore Patra, Mountainous Nafpaktia, and Kalavryta with this special 5-day Easter package including flights, accommodation, and guided tours.',
@@ -632,7 +636,7 @@ export const travelPackages = [
     id: 11,
     title: 'ΒΟΥΚΟΥΡΕΣΤΙ – 5 Μέρες',
     destination: 'Europe',
-    category: 'City Breaks',
+    category: 'City Escapes',
     price: 750,
     duration: '5 days / 4 nights',
     description: 'Discover the charm of Bucharest, the "Little Paris of the East", with this 5-day city break including flights, accommodation, and breakfast.',
@@ -1009,7 +1013,7 @@ export const travelPackages = [
     id: 12,
     title: 'Ζάγκρεμπ – 4 Μέρες',
     destination: 'Europe',
-    category: 'City Breaks',
+    category: 'City Escapes',
     price: 285,
     duration: '4 days / 3 nights',
     description: 'Discover Zagreb, the charming capital of Croatia, with its rich historical heritage and vibrant modern atmosphere.',
@@ -4095,6 +4099,7 @@ export const travelPackages = [
   },
   {
     id: 20,
+    hidden: true,
     title: 'ΘΕΣΣΑΛΟΝΙΚΗ / ΤΡΙΚΑΛΑ / ΑΛΠΙΚΗ ΘΕΣΣΑΛΙΑ – 6 Ημέρες',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -4278,6 +4283,7 @@ export const travelPackages = [
   },
   {
     id: 21,
+    hidden: true,
     title: 'ΘΕΣΣΑΛΟΝΙΚΗ – ΚΑΣΤΟΡΙΑ – ΛΙΜΝΕΣ ΒΟΡΕΙΑΣ ΕΛΛΑΔΑΣ',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -4468,9 +4474,10 @@ export const travelPackages = [
   },
   {
     id: 22,
+    hidden: true,
     title: 'ΒΟΥΚΟΥΡΕΣΤΙ & ΚΑΣΤΡΑ ΤΗΣ ΤΡΑΝΣΥΛΒΑΝΙΑΣ',
     destination: 'Romania',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 849,
     duration: '5 days / 4 nights',
     description: 'Discover Bucharest, the "Paris of the Balkans", and explore the legendary castles of Transylvania including Bran Castle.',
@@ -4592,6 +4599,7 @@ export const travelPackages = [
   },
   {
     id: 23,
+    hidden: true,
     title: 'ΡΙΒΙΕΡΑ ΔΥΤΙΚΗΣ ΕΛΛΑΔΑΣ & ΣΤΟΛΙΔΙΑ ΚΟΡΙΝΘΙΑΚΟΥ',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -5070,6 +5078,7 @@ export const travelPackages = [
   },
   {
     id: 24,
+    hidden: true,
     title: 'ΘΕΣΣΑΛΟΝΙΚΗ – ΚΑΣΤΟΡΙΑ – ΙΩΑΝΝΙΝΑ',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -5171,9 +5180,10 @@ export const travelPackages = [
   },
   {
     id: 25,
+    hidden: true,
     title: 'ΠΡΑΓΑ – ΚΑΡΛΟΒΥ ΒΑΡΥ',
     destination: 'Czech Republic',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 899,
     duration: '5 days / 4 nights',
     description: 'Discover Prague, the "Golden City" of the Czech Republic, and visit the famous spa town of Karlovy Vary.',
@@ -5344,9 +5354,10 @@ export const travelPackages = [
   },
   {
     id: 26,
+    hidden: true,
     title: 'ΚΩΝΣΤΑΝΤΙΝΟΥΠΟΛΗ – 5 Μέρες',
     destination: 'Turkey',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 915,
     duration: '5 days / 4 nights',
     description: 'Discover Istanbul, the historic city that bridges Europe and Asia, with visits to Hagia Sophia, Topkapi Palace, and the Princes\' Islands.',
@@ -5584,9 +5595,10 @@ export const travelPackages = [
   },
   {
     id: 27,
+    hidden: true,
     title: 'ΒΑΡΣΟΒΙΑ & ΠΑΡΑΜΥΘΕΝΙΑ ΛΟΤΖ – 5 Μέρες',
     destination: 'Poland',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 965,
     duration: '5 days / 4 nights',
     description: 'Discover Warsaw, the dynamic capital of Poland, and Łódź, a fairy-tale city with industrial heritage transformed into a modern creative hub.',
@@ -5919,9 +5931,10 @@ export const travelPackages = [
   },
   {
     id: 28,
+    hidden: true,
     title: 'ΒΑΡΚΕΛΩΝΗ & PORT AVENTURA – 5 Μέρες',
     destination: 'Spain',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 1085,
     duration: '5 days / 4 nights',
     description: 'Discover Barcelona, one of Spain\'s most cosmopolitan and charming cities, and visit the famous PortAventura theme park.',
@@ -6283,9 +6296,10 @@ export const travelPackages = [
   },
   {
     id: 29,
+    hidden: true,
     title: 'ΠΑΡΙΣΙ & DISNEYLAND – 5 Μέρες',
     destination: 'France',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 1145,
     duration: '5 days / 4 nights',
     description: 'Discover Paris, the City of Light, and experience the magic of Disneyland Paris with this 5-day tour.',
@@ -6506,9 +6520,10 @@ export const travelPackages = [
   },
   {
     id: 30,
+    hidden: true,
     title: 'ΚΛΑΣΣΙΚΗ ΠΟΛΩΝΙΑ – 7 Μέρες',
     destination: 'Poland',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 1175,
     duration: '7 days / 6 nights',
     description: 'Discover Classic Poland with visits to Łódź, Krakow, Zakopane, and Warsaw on this comprehensive 7-day tour.',
@@ -6931,9 +6946,10 @@ export const travelPackages = [
   },
   {
     id: 31,
+    hidden: true,
     title: 'ΚΩΝΣΤΑΝΤΙΝΟΥΠΟΛΗ & ΠΑΡΑΛΙΑ ΜΙΚΡΑΣ ΑΣΙΑΣ',
     destination: 'Turkey',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 1229,
     duration: '8 days / 7 nights',
     description: 'Discover Istanbul and the Asia Minor coast with visits to Çanakkale, Smyrna, Ephesus, and the Princes\' Islands on this comprehensive 8-day tour.',
@@ -7046,9 +7062,10 @@ export const travelPackages = [
   },
   {
     id: 32,
+    hidden: true,
     title: 'ΒΑΛΤΙΚΕΣ ΧΩΡΕΣ – Ρίγα – Ταλίν – Βίλνιους',
     destination: 'Baltic States',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 1295,
     duration: '8 days / 7 nights',
     description: 'Discover the three Baltic capitals: Riga, Tallinn, and Vilnius on this comprehensive 8-day tour through Latvia, Estonia, and Lithuania.',
@@ -7149,9 +7166,10 @@ export const travelPackages = [
   },
   {
     id: 33,
+    hidden: true,
     title: 'ΚΩΝΣΤΑΝΤΙΝΟΥΠΟΛΗ – ΚΑΠΠΑΔΟΚΙΑ',
     destination: 'Turkey',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 1395,
     duration: '8 days / 7 nights',
     description: 'Discover Istanbul and the magical landscapes of Cappadocia with visits to Prusa, underground cities, and fairy chimneys on this comprehensive 8-day tour.',
@@ -7273,9 +7291,10 @@ export const travelPackages = [
   },
   {
     id: 34,
+    hidden: true,
     title: 'ΠΙΕΣΤΑΝΥ – ΙΑΜΑΤΙΚΑ ΛΟΥΤΡΑ',
     destination: 'Slovakia',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 1589,
     duration: '10 days / 9 nights',
     description: 'Experience the healing thermal springs and therapeutic treatments of Piešťany, Slovakia\'s renowned spa town, with a comprehensive wellness program at the 4★ Ensana Esplanade Hotel.',
@@ -7376,9 +7395,10 @@ export const travelPackages = [
   },
   {
     id: 35,
+    hidden: true,
     title: 'ΠΑΡΙΣΙ / DISNEYLAND / ASTERIX',
     destination: 'France',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 1555,
     duration: '6 days / 5 nights',
     description: 'A magical family adventure combining Paris, Disneyland® Paris with the new World of Frozen, and Asterix Theme Park. Experience the magic of Disney, explore the City of Light, and enjoy thrilling rides at Asterix.',
@@ -7799,9 +7819,10 @@ export const travelPackages = [
   },
   {
     id: 36,
+    hidden: true,
     title: 'ΣΤΑ ΜΟΝΟΠΑΤΙΑ ΤΟΥ ΠΟΝΤΟΥ & ΤΗΣ ΠΟΛΗΣ',
     destination: 'Turkey',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 1625,
     duration: '8 days / 7 nights',
     description: 'Explore the historic paths of Pontus and Istanbul: Sakarya, Samsun, Trabzon, and Constantinople. A journey through Byzantine history, Pontic culture, and the Black Sea coast.',
@@ -10665,7 +10686,7 @@ export const travelPackages = [
     id: 55,
     title: 'ΠΡΩΤΟΜΑΓΙΑ – ΘΕΣΣΑΛΟΝΙΚΗ - 5 ΜΕΡΕΣ',
     destination: 'Greece',
-    category: 'Easter Packages',
+    category: 'Easter',
     price: 499,
     duration: '5 days / 4 nights',
     description: 'Ανακαλύψτε τη Θεσσαλονίκη, τη "Νύφη του Θερμαϊκού", για ένα ανοιξιάτικο city break γεμάτο ιστορία, γαστρονομία και έντονη νυχτερινή ζωή. Περιλαμβάνει πτήσεις, διαμονή σε επιλεγμένα ξενοδοχεία 4★ με πρόγευμα.',
@@ -10842,7 +10863,7 @@ export const travelPackages = [
     id: 56,
     title: 'ΠΑΣΧΑ ΣΤΗ ΚΕΡΚΥΡΑ',
     destination: 'Greece',
-    category: 'Easter Packages',
+    category: 'Easter',
     price: 995,
     duration: '6 Μέρες',
     description: 'Ζήστε το Πάσχα στην Κέρκυρα. Διακοπές 6 ημερών με πασχαλινές τελετές, παράδοση και τη γοητεία του νησιού.',
@@ -10938,7 +10959,7 @@ export const travelPackages = [
     id: 200,
     title: 'Πασχαλινή Εκδρομή Κέρκυρα 09–14 Απριλίου 2026',
     destination: 'Greece',
-    category: 'Easter Packages',
+    category: 'Easter',
     price: 1119,
     duration: '6 days / 5 nights',
     description: 'Πασχαλινή εκδρομή στην Κέρκυρα 09–14 Απριλίου 2026 με πτήσεις SkyExpress, πασχαλινά έθιμα, παραδοσιακές λιτανείες και γιορτινό πασχαλινό γλέντι.',
@@ -11063,7 +11084,7 @@ export const travelPackages = [
     id: 57,
     title: 'ΜΑΓΙΚΟ ΠΑΣΧΑ ΣΤΟ ΗΡΑΚΛΕΙΟ',
     destination: 'Greece',
-    category: 'Easter Packages',
+    category: 'Easter',
     price: 599,
     duration: '4 days / 3 nights',
     description: 'Ζήστε το μαγικό Πάσχα στην Κρήτη! Ανακαλύψτε το Ηράκλειο, την Ελούντα, τη Σπιναλόγκα και τον Άγιο Νικόλαο. Συμμετέχετε στις πασχαλινές τελετές, απολαύστε το Αναστάσιμο Δείπνο και το Πασχαλινό Γεύμα σε παραδοσιακό εστιατόριο.',
@@ -11162,7 +11183,7 @@ export const travelPackages = [
     id: 58,
     title: 'ΠΑΣΧΑ ΣΤΟ ΡΕΘΥΜΝΟ',
     destination: 'Greece',
-    category: 'Easter Packages',
+    category: 'Easter',
     price: 625,
     duration: '4 days / 3 nights',
     description: 'Ζήστε το Πάσχα στο Ρέθυμνο, μία από τις πιο γραφικές πόλεις της Κρήτης! Ανακαλύψτε τα Χανιά, τη Μονή Αρκαδίου και απολαύστε τις πασχαλινές τελετές, το Αναστάσιμο Δείπνο και το Πασχαλινό Γεύμα.',
@@ -11259,7 +11280,7 @@ export const travelPackages = [
     id: 59,
     title: 'ΑΝΟΙΞΙΑΤΙΚΗ ΑΠΟΔΡΑΣΗ ΣΤΗΝ ΚΡΗΤΗ',
     destination: 'Greece',
-    category: 'Easter Packages',
+    category: 'Easter',
     price: 659,
     duration: '5 days / 4 nights',
     description: 'Ανακαλύψτε την Κρήτη με αυτό το ανοιξιάτικο πακέτο! Επισκεφτείτε τα Χανιά, το Ηράκλειο, την Ελούντα, τη Σπιναλόγκα, τον Άγιο Νικόλαο, τη Λίμνη Κουρνά, το Ρέθυμνο και πολλά άλλα αξιοθέατα.',
@@ -11357,7 +11378,7 @@ export const travelPackages = [
     id: 60,
     title: 'ΠΑΣΧΑ ΣΤΗ ΜΑΛΤΑ',
     destination: 'Europe',
-    category: 'Easter Packages',
+    category: 'Easter',
     price: 745,
     duration: '5 days / 4 nights',
     description: 'Ανακαλύψτε τη Μάλτα, το νησί των Ιπποτών! Επισκεφτείτε τη Βαλέτα, την Καλκάρα, το Χωριό του Πόπαϋ, τη Μόστα, τη Μεδίνα, το Τα Άλι, το Gozo και πολλά άλλα αξιοθέατα.',
@@ -11508,9 +11529,10 @@ export const travelPackages = [
   },
   {
     id: 62,
+    hidden: true,
     title: 'ΜΑΓΕΥΤΙΚΗ ΓΕΩΡΓΙΑ',
     destination: 'Georgia',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 795,
     duration: '5 days / 4 nights',
     description: '5ήμερο οργανωμένο ταξίδι στην Τιφλίδα και την Καχέτι με ξεναγήσεις, οινογνωσία και παραδοσιακό δείπνο με μουσική.',
@@ -11689,7 +11711,7 @@ export const travelPackages = [
     id: 61,
     title: 'ΘΗΣΑΥΡΟΙ ΠΕΛΟΠΟΝΝΗΣΟΥ- ΟΡΕΙΝΗ ΑΡΚΑΔΙΑ',
     destination: 'Greece',
-    category: 'Easter Packages',
+    category: 'Easter',
     price: 875,
     duration: '5 days / 4 nights',
     description: 'Ανακαλύψτε τους θησαυρούς της Πελοποννήσου! Επισκεφτείτε την Πάτρα, τη Ναύπακτο, τα Τριζόνια, την Ορεινή Αρκαδία, τη Σπάρτη, τη Μονεμβασιά και το Ναύπλιο.',
@@ -11905,7 +11927,7 @@ export const travelPackages = [
     id: 64,
     title: 'ΠΑΣΧΑ ΣΤΟ ΠΑΡΙΣΙ',
     destination: 'Europe',
-    category: 'Easter Packages',
+    category: 'Easter',
     price: 1089,
     duration: '5 Μέρες',
     description: 'Ζήστε το Πάσχα στο Παρίσι. Διαμονή σε ξενοδοχείο 4★ με πρόγευμα. Ανακαλύψτε τη γαλλική πρωτεύουσα τις πασχαλινές μέρες.',
@@ -11992,7 +12014,7 @@ export const travelPackages = [
     id: 65,
     title: 'ΤΟ ΚΑΝΑΛΙ 6 ΣΕ ΤΑΞΙΔΕΥΕΙ ΣΤΗΝ ΑΡΑΧΩΒΑ',
     destination: 'Greece',
-    category: 'Easter Packages',
+    category: 'Easter',
     price: 1169,
     duration: '5 Μέρες',
     description: 'Το Κανάλι 6 σας ταξιδεύει στην Αράχωβα. Διαμονή στο Domotel Anemolia Mountain Resort με πρόγευμα. Ανακαλύψτε τη Δελφική κοιλάδα, τα Μέτεωρα και την ορεινή Αράχωβα.',
@@ -12079,7 +12101,7 @@ export const travelPackages = [
     id: 66,
     title: 'ΚΑΪΡΟ – ΑΛΕΞΑΝΔΡΕΙΑ - 4 Μέρες',
     destination: 'Egypt',
-    category: 'Easter Packages',
+    category: 'Easter',
     price: 829,
     duration: '4 Μέρες',
     description: 'Ταξίδι 4 ημερών στο Καΐρο και την Αλεξάνδρεια. Διαμονή στο 5★ Safir Hotel Cairo με πρόγευμα. Ανακαλύψτε τις Πυραμίδες της Γκίζας, το Μουσείο της Αιγυπτιακής Αιγυπτιολογίας και τη θάλασσα της Αλεξάνδρειας.',
@@ -12169,7 +12191,7 @@ export const travelPackages = [
     id: 67,
     title: 'ΠΑΣΧΑ ΣΤΗ ΛΕΥΚΑΔΑ',
     destination: 'Greece',
-    category: 'Easter Packages',
+    category: 'Easter',
     price: 889,
     duration: '6 Μέρες',
     description: 'Ζήστε το Πάσχα στη Λευκάδα. 6 ημέρες με πασχαλινές τελετές, Αστακό, Νυδρί, Σκορπιό, Πάργα, Ναύπακτο και παραδοσιακό γλέντι.',
@@ -12268,6 +12290,7 @@ export const travelPackages = [
   },
   {
     id: 68,
+    hidden: true,
     title: 'ΡΟΔΟΣ - 5 Μέρες',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -12306,6 +12329,7 @@ export const travelPackages = [
   },
   {
     id: 69,
+    hidden: true,
     title: 'ΣΚΙΑΘΟΣ - 5 Μέρες',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -12347,6 +12371,7 @@ export const travelPackages = [
   },
   {
     id: 70,
+    hidden: true,
     title: 'ΣΑΝΤΟΡΙΝΗ - 5 Μέρες',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -12408,6 +12433,7 @@ export const travelPackages = [
   },
   {
     id: 71,
+    hidden: true,
     title: 'ΠΑΡΓΑ - 5 Μέρες',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -12449,6 +12475,7 @@ export const travelPackages = [
   },
   {
     id: 72,
+    hidden: true,
     title: 'ΣΚΙΑΘΟΣ - 8 ΜΕΡΕΣ',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -12488,6 +12515,7 @@ export const travelPackages = [
   },
   {
     id: 73,
+    hidden: true,
     title: 'ΜΑΚΕΔΟΝΙΚΟΙ ΘΗΣΑΥΡΟΙ – ΚΡΟΥΑΖΙΕΡΑ ΑΓΙΟΥ ΟΡΟΥΣ - ΘΑΣΟΣ',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -12542,6 +12570,7 @@ export const travelPackages = [
   },
   {
     id: 74,
+    hidden: true,
     title: 'Θεσσαλονίκη – Σόφια – Λίμνη Κερκίνη – Κρουαζιέρα Αγίου Όρους',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -12596,6 +12625,7 @@ export const travelPackages = [
   },
   {
     id: 75,
+    hidden: true,
     title: 'ΣΤΟΛΙΔΙΑ ΚΟΡΙΝΘΙΑΚΟΥ - ΑΡΑΧΩΒΑ',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -12650,6 +12680,7 @@ export const travelPackages = [
   },
   {
     id: 76,
+    hidden: true,
     title: 'ΠΑΝΟΡΑΜΑ ΡΟΔΟΥ – ΣΥΜΗ',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -12701,6 +12732,7 @@ export const travelPackages = [
   },
   {
     id: 77,
+    hidden: true,
     title: 'ΠΑΤΡΑ - ΖΑΚΥΝΘΟΣ - ΟΡΕΙΝΗ ΝΑΥΠΑΚΤΙΑ',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -12755,6 +12787,7 @@ export const travelPackages = [
   },
   {
     id: 78,
+    hidden: true,
     title: 'ΙΑΠΩΝΙΑ – ΝΟΤΙΑ ΚΟΡΕΑ',
     destination: 'Japan',
     category: 'Exotic Packages',
@@ -12854,6 +12887,7 @@ export const travelPackages = [
   },
   {
     id: 79,
+    hidden: true,
     title: 'ΣΥΒΟΤΑ',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -12914,6 +12948,7 @@ export const travelPackages = [
   },
   {
     id: 80,
+    hidden: true,
     title: 'ΠΡΕΒΕΖΑ',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -13443,7 +13478,7 @@ export const travelPackages = [
     id: 92,
     title: 'ΠΑΣΧΑ ΣΤΟ ΠΑΡΙΣΙ ΚΑΙ ΣΤΗΝ DISNEYLAND - 6 Μέρες',
     destination: 'France',
-    category: 'Easter Packages',
+    category: 'Easter',
     price: 1635,
     duration: '6 Μέρες',
     description: 'Πασχαλινό ταξίδι σε Παρίσι και Disneyland με 3 νύχτες στο Παρίσι και 2 νύχτες στη Disneyland.',
@@ -13564,9 +13599,10 @@ export const travelPackages = [
   },
   {
     id: 93,
+    hidden: true,
     title: 'ΟΥΓΓΑΡΙΑ - ΑΥΣΤΡΙΑ - ΣΛΟΒΑΚΙΑ',
     destination: 'Europe',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 1159,
     duration: '7 Μέρες',
     description: '7ήμερο πρόγραμμα σε Ουγγαρία, Αυστρία και Σλοβακία με διαμονή σε 4* ξενοδοχεία και πρόγευμα.',
@@ -13745,9 +13781,10 @@ export const travelPackages = [
   },
   {
     id: 94,
+    hidden: true,
     title: 'ΒΕΝΕΤΙΑ - ΒΕΡΟΝΑ - GARDALAND - ΜΟΥΣΕΙΟ ΦΕΡΡΑΡΙ',
     destination: 'Italy',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 1195,
     duration: '5 Μέρες',
     description: '5ήμερο ταξίδι σε Βενετία, Βερόνα, λίμνη Γκάρντα, Gardaland και Μουσείο Ferrari.',
@@ -13927,9 +13964,10 @@ export const travelPackages = [
   },
   {
     id: 95,
+    hidden: true,
     title: 'ΟΛΛΑΝΔΙΑ – ΒΕΛΓΙΟ',
     destination: 'Europe',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 1195,
     duration: '5 Μέρες',
     description: '5ήμερο ταξίδι σε Ολλανδία και Βέλγιο με διανυκτερεύσεις σε Μπρυζ και Άμστερνταμ.',
@@ -14092,9 +14130,10 @@ export const travelPackages = [
   },
   {
     id: 96,
+    hidden: true,
     title: 'ΠΑΝΟΡΑΜΑ ΠΟΡΤΟΓΑΛΙΑΣ',
     destination: 'Europe',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 1565,
     duration: '9 Μέρες',
     description: '9ήμερο πανόραμα Πορτογαλίας με διανυκτερεύσεις σε Λισαβόνα, Πόρτο και Κοίμπρα.',
@@ -14280,9 +14319,10 @@ export const travelPackages = [
   },
   {
     id: 97,
+    hidden: true,
     title: 'ΠΑΝΟΡΑΜΑ ΙΤΑΛΙΑΣ',
     destination: 'Italy',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 1279,
     duration: '6 Μέρες',
     description: '6ήμερο πανόραμα Ιταλίας με διανυκτερεύσεις σε Ρώμη και Μπολόνια.',
@@ -14716,7 +14756,7 @@ export const travelPackages = [
     id: 100,
     title: 'ΠΑΣΧΑ ΣΤΟ ΠΑΡΙΣΙ (DISNEYLAND)',
     destination: 'France',
-    category: 'Easter Packages',
+    category: 'Easter',
     price: 1295,
     duration: '6 days / 5 nights',
     description: 'Πάσχα στο Παρίσι με επίσκεψη στην Disneyland, κρουαζιέρα στον Σηκουάνα και διαμονή σε ξενοδοχείο 4* με πρόγευμα.',
@@ -14803,7 +14843,7 @@ export const travelPackages = [
     id: 202,
     title: 'ΕΛΛΗΝΙΚΟ ΠΑΣΧΑ ΣΤΗΝ ΚΕΦΑΛΛΟΝΙΑ – ΕΜΠΕΙΡΙΑ ΖΩΗΣ',
     destination: 'Greece',
-    category: 'Easter Packages',
+    category: 'Easter',
     price: 825,
     duration: '6 days / 5 nights',
     description: 'Πασχαλινή εκδρομή σε Πάτρα και Κεφαλλονιά με γιορτινά έθιμα, φυσική ομορφιά και πλήρες πρόγραμμα εκδρομών.',
@@ -14911,7 +14951,7 @@ export const travelPackages = [
     id: 203,
     title: 'ΠΑΣΧΑΛΙΝΗ ΑΠΟΔΡΑΣΗ ΣΤΗΝ ΠΡΕΒΕΖΑ & ΛΕΥΚΑΔΑ',
     destination: 'Greece',
-    category: 'Easter Packages',
+    category: 'Easter',
     price: 735,
     duration: '6 days / 5 nights',
     description: 'Πασχαλινή απόδραση με διαμονή σε Πάτρα και Πρέβεζα, εκδρομές στη Λευκάδα, Πάργα, Βόνιτσα και Μοναστηράκι και συμμετοχή στα πασχαλινά έθιμα.',
@@ -15018,7 +15058,7 @@ export const travelPackages = [
     id: 204,
     title: 'Αλησμόνητη Πασχαλινή εκδρομή στην Κέρκυρα',
     destination: 'Greece',
-    category: 'Easter Packages',
+    category: 'Easter',
     price: 990,
     duration: '8 days / 7 nights',
     description: 'Οκταήμερη πασχαλινή εκδρομή με διαμονή σε Θεσσαλονίκη, Ιωάννινα και Κέρκυρα, συμμετοχή στα μοναδικά κερκυραϊκά έθιμα και πλούσιο πρόγραμμα εκδρομών.',
@@ -15147,7 +15187,7 @@ export const travelPackages = [
     id: 205,
     title: 'Πάσχα στη Νεάπολη – Λακωνική Μάνη & Κύθηρα',
     destination: 'Greece',
-    category: 'Easter Packages',
+    category: 'Easter',
     price: 795,
     duration: '6 days / 5 nights',
     description: 'Πασχαλινή εκδρομή στη Νεάπολη Λακωνίας με εκδρομές σε Σπάρτη, Μονεμβασιά, Ελαφόνησο, Λακωνική Μάνη, Γύθειο, Αρεόπολη, Δυρό και προαιρετικά Κύθηρα.',
@@ -15238,7 +15278,7 @@ export const travelPackages = [
     id: 206,
     title: 'Πάσχα στο Βόλο – Μετέωρα – Πήλιο – Σκιάθο',
     destination: 'Greece',
-    category: 'Easter Packages',
+    category: 'Easter',
     price: 740,
     duration: '6 days / 5 nights',
     description: 'Πασχαλινή απόδραση με βάση τον Βόλο και εκδρομές σε Μετέωρα, Πήλιο, Τρίκαλα και προαιρετική κρουαζιέρα στη Σκιάθο.',
@@ -15613,9 +15653,10 @@ export const travelPackages = [
   },
   {
     id: 302,
+    hidden: true,
     title: 'ΜΑΛΤΑ - 5 Μέρες',
     destination: 'Malta',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 975,
     duration: '5 Μέρες',
     description: 'Καλοκαιρινό πακέτο 5 ημερών στη Μάλτα με επιλογές 4* και 5* ξενοδοχείων.',
@@ -15798,9 +15839,10 @@ export const travelPackages = [
   },
   {
     id: 303,
+    hidden: true,
     title: 'ΜΑΔΡΙΤΗ / ΤΟΛΕΔΟ - 5 Μέρες',
     destination: 'Spain',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 989,
     duration: '5 Μέρες',
     description: 'Καλοκαιρινό πακέτο 5 ημερών σε Μαδρίτη / Τολέδο με διαμονή σε ξενοδοχείο 4* με πρόγευμα.',
@@ -15952,9 +15994,10 @@ export const travelPackages = [
   },
   {
     id: 304,
+    hidden: true,
     title: 'ΒΑΡΚΕΛΩΝΗ\n5 Μέρες',
     destination: 'Spain',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 989,
     duration: '5 Μέρες',
     description: 'Καλοκαιρινό πακέτο 5 ημερών στη Βαρκελώνη με διαμονή σε 4* ξενοδοχεία και εκδρομή στο Μοντσεράτ.',
@@ -16080,9 +16123,10 @@ export const travelPackages = [
   },
   {
     id: 305,
+    hidden: true,
     title: 'ΛΙΜΝΕΣ ΒΟΡΕΙΑΣ ΙΤΑΛΙΑΣ / ΕΛΒΕΤΙΚΕΣ ΑΛΠΕΙΣ – 5 Μέρες',
     destination: 'Italy',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 1099,
     duration: '5 days / 4 nights',
     description:
@@ -16267,9 +16311,10 @@ export const travelPackages = [
   },
   {
     id: 306,
+    hidden: true,
     title: 'ΠΑΡΙΣΙ / ΝΟΡΜΑΝΔΙΑ / ΣΑΙΝΤ ΜΑΛΟ – 6 Μέρες',
     destination: 'France',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 1295,
     duration: '6 days / 5 nights',
     description:
@@ -16409,9 +16454,10 @@ export const travelPackages = [
   },
   {
     id: 307,
+    hidden: true,
     title: 'ΣΟΥΗΔΙΑ / ΦΙΝΛΑΝΔΙΑ / ΕΣΘΟΝΙΑ – 8 Μέρες',
     destination: 'Europe',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 1325,
     duration: '8 days / 7 nights',
     description:
@@ -16560,9 +16606,10 @@ export const travelPackages = [
   },
   {
     id: 308,
+    hidden: true,
     title: 'ΑΥΘΕΝΤΙΚΗ ΣΙΚΕΛΙΑ – 6 Μέρες',
     destination: 'Italy',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 1329,
     duration: '6 Μέρες',
     description:
@@ -16708,9 +16755,10 @@ export const travelPackages = [
   },
   {
     id: 309,
+    hidden: true,
     title: 'ΒΙΕΝΝΗ / FAMILY PLAN – 5 Μέρες',
     destination: 'Austria',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 995,
     duration: '5 Μέρες',
     description:
@@ -16839,6 +16887,7 @@ export const travelPackages = [
   },
   {
     id: 310,
+    hidden: true,
     title: 'ΒΟΛΟΣ / ΠΗΛΙΟ / ΜΕΤΕΩΡΑ',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -17009,6 +17058,7 @@ export const travelPackages = [
   },
   {
     id: 311,
+    hidden: true,
     title: 'ΜΑΓΕΥΤΙΚΗ ΠΕΛΟΠΟΝΝΗΣΟΣ',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -17154,9 +17204,10 @@ export const travelPackages = [
   },
   {
     id: 312,
+    hidden: true,
     title: 'ΒΑΡΣΟΒΙΑ – 5 Μέρες',
     destination: 'Poland',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 795,
     duration: '5 days / 4 nights',
     description:
@@ -17349,9 +17400,10 @@ export const travelPackages = [
   },
   {
     id: 313,
+    hidden: true,
     title: 'ΠΑΝΟΡΑΜΑ ΡΟΥΜΑΝΙΑΣ – 5 Μέρες',
     destination: 'Romania',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 859,
     duration: '5 days / 4 nights',
     description:
@@ -17475,6 +17527,7 @@ export const travelPackages = [
   },
   {
     id: 314,
+    hidden: true,
     title: 'ΚΡΗΤΗ – 5 Μέρες',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -17555,6 +17608,7 @@ export const travelPackages = [
   },
   {
     id: 315,
+    hidden: true,
     title: 'ΚΡΗΤΗ',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -17634,6 +17688,7 @@ export const travelPackages = [
   },
   {
     id: 316,
+    hidden: true,
     title: 'ΡΟΔΟΣ',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -17717,6 +17772,7 @@ export const travelPackages = [
   },
   {
     id: 317,
+    hidden: true,
     title: 'ΛΕΥΚΑΔΑ',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -17805,6 +17861,7 @@ export const travelPackages = [
   },
   {
     id: 318,
+    hidden: true,
     title: 'ΠΡΕΒΕΖΑ',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -17897,6 +17954,7 @@ export const travelPackages = [
   },
   {
     id: 319,
+    hidden: true,
     title: 'ΠΑΡΓΑ',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -17996,6 +18054,7 @@ export const travelPackages = [
   },
   {
     id: 321,
+    hidden: true,
     title: 'ΡΟΔΟΣ',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -18076,6 +18135,7 @@ export const travelPackages = [
   },
   {
     id: 322,
+    hidden: true,
     title: 'ΚΑΪΡΟ / ΑΛΕΞΑΝΔΡΕΙΑ',
     destination: 'Egypt',
     category: 'Exotic Packages',
@@ -18469,6 +18529,7 @@ export const travelPackages = [
   },
   {
     id: 324,
+    hidden: true,
     title: 'ΑΝΔΡΟΣ',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -18585,6 +18646,7 @@ export const travelPackages = [
   },
   {
     id: 325,
+    hidden: true,
     title: 'ΝΑΞΟΣ',
     destination: 'Greece',
     category: 'Summer Packages to Greece',
@@ -18701,9 +18763,10 @@ export const travelPackages = [
   },
   {
     id: 326,
+    hidden: true,
     title: 'ΓΑΛΛΟΪΤΑΛΙΚΗ ΡΙΒΙΕΡΑ / ΠΟΡΤΟΦΙΝΟ',
     destination: 'Europe',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 1599,
     duration: '8 Μέρες',
     description:
@@ -18870,9 +18933,10 @@ export const travelPackages = [
   },
   {
     id: 327,
+    hidden: true,
     title: 'ΑΓΓΛΙΑ - ΣΚΩΤΙΑ',
     destination: 'United Kingdom',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 1999,
     duration: '8 Μέρες',
     description:
@@ -18993,9 +19057,10 @@ export const travelPackages = [
   },
   {
     id: 328,
+    hidden: true,
     title: 'ΣΟΥΗΔΙΑ',
     destination: 'Europe',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 2475,
     duration: '7 Μέρες',
     description:
@@ -21824,7 +21889,7 @@ export const travelPackages = [
     id: 348,
     title: 'ΦΩΤΑ ΣΤΗ ΛΑΠΩΝΙΑ ΚΑΙ ΤΟ ΕΛΣΙΝΚΙ',
     destination: 'Finland',
-    category: 'Christmas Packages',
+    category: 'Christmas',
     price: 3239,
     duration: '6 Μέρες',
     description:
@@ -22030,7 +22095,7 @@ export const travelPackages = [
     id: 349,
     title: 'ΧΡΙΣΤΟΥΓΕΝΝΑ ΣΤΟ ΛΕΒΙ, ΣΤΟ ΡΟΒΑΝΙΕΜΙ ΚΑΙ ΣΤΟ ΧΩΡΙΟ ΤΟΥ ΑΓΙΟΥ ΒΑΣΙΛΗ',
     destination: 'Finland',
-    category: 'Christmas Packages',
+    category: 'Christmas',
     price: 4179,
     duration: '7 days / 6 nights',
     description:
@@ -22196,7 +22261,7 @@ export const travelPackages = [
     id: 350,
     title: 'ΠΡΩΤΟΧΡΟΝΙΑ ΣΤΟ ΛΕΒΙ, ΣΤΟ ΡΟΒΑΝΙΕΜΙ ΚΑΙ ΣΤΟ ΧΩΡΙΟ ΤΟΥ ΑΓΙΟΥ ΒΑΣΙΛΗ',
     destination: 'Finland',
-    category: 'Christmas Packages',
+    category: 'Christmas',
     price: 4279,
     duration: '8 days / 7 nights',
     description:
@@ -22819,9 +22884,10 @@ export const travelPackages = [
   },
   {
     id: 355,
+    hidden: true,
     title: 'ΠΑΝΟΡΑΜΑ ΕΛΒΕΤΙΑΣ - ΑΛΠΙΚΟ ΤΡΕΝΟ',
     destination: 'Switzerland',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 1389,
     duration: '6 Μέρες',
     description:
@@ -22957,9 +23023,10 @@ export const travelPackages = [
   },
   {
     id: 356,
+    hidden: true,
     title: 'ΡΩΜΗ / ΜΑΓΕΥΤΙΚΗ ΤΟΣΚΑΝΗ',
     destination: 'Italy',
-    category: 'Summer Packages',
+    category: 'Summer Holidays',
     price: 1265,
     duration: '6 Μέρες',
     description:
@@ -24569,7 +24636,7 @@ export const travelPackages = [
     id: 367,
     title: 'ΧΡΙΣΤΟΥΓΕΝΝΑ ΣΤΗ ΒΑΡΣΟΒΙΑ',
     destination: 'Poland',
-    category: 'Christmas Packages',
+    category: 'Christmas',
     price: 655,
     duration: '5 Μέρες',
     description:
@@ -24674,7 +24741,7 @@ export const travelPackages = [
     id: 368,
     title: 'ΠΡΩΤΟΧΡΟΝΙΑ ΣΤΗΝ ΒΑΡΣΟΒΙΑ',
     destination: 'Poland',
-    category: 'Christmas Packages',
+    category: 'Christmas',
     price: 685,
     duration: '5 Μέρες',
     description:
@@ -24779,7 +24846,7 @@ export const travelPackages = [
     id: 369,
     title: 'ΧΡΙΣΤΟΥΓΕΝΝΑ ΣΤΗΝ ΠΡΑΓΑ ΚΑΙ ΤΟ ΚΑΡΛΟΒΥ ΒΑΡΥ',
     destination: 'Czech Republic',
-    category: 'Christmas Packages',
+    category: 'Christmas',
     price: 785,
     duration: '5 Μέρες',
     description:
@@ -24923,7 +24990,7 @@ export const travelPackages = [
     id: 370,
     title: 'ΠΡΩΤΟΧΡΟΝΙΑ ΣΤΟ ΠΑΡΙΣΙ - ΛΟΥΒΡΟ ΜΟΝΜΑΡΤΗ',
     destination: 'France',
-    category: 'Christmas Packages',
+    category: 'Christmas',
     price: 995,
     duration: '4 Μέρες',
     description:
@@ -25032,7 +25099,7 @@ export const travelPackages = [
     id: 371,
     title: 'ΜΑΓΙΚΑ ΧΡΙΣΤΟΥΓΕΝΝΑ ΣΤΟ ΠΑΡΙΣΙ - DISNEYLAND & ΛΟΥΒΡΟ',
     destination: 'France',
-    category: 'Christmas Packages',
+    category: 'Christmas',
     price: 1295,
     duration: '6 Μέρες',
     description:
@@ -25141,7 +25208,7 @@ export const travelPackages = [
     id: 372,
     title: 'ΠΑΡΙΣΙ / DISNEYLAND',
     destination: 'France',
-    category: 'Christmas Packages',
+    category: 'Christmas',
     price: 1595,
     duration: '6 Μέρες',
     description:
@@ -25253,7 +25320,7 @@ export const travelPackages = [
     id: 373,
     title: 'ΧΡΙΣΤΟΥΓΕΝΝΑ ΣΤΗ ΒΙΕΝΝΗ',
     destination: 'Austria',
-    category: 'Christmas Packages',
+    category: 'Christmas',
     price: 869,
     duration: '5 days / 4 nights',
     description:
@@ -25364,7 +25431,7 @@ export const travelPackages = [
     id: 374,
     title: 'ΧΡΙΣΤΟΥΓΕΝΝΑ ΣΤΟ ΜΟΝΑΧΟ - ΣΑΛΤΣΜΠΟΥΡΓΚ',
     destination: 'Germany',
-    category: 'Christmas Packages',
+    category: 'Christmas',
     price: 989,
     duration: '5 days / 4 nights',
     description:
@@ -25514,7 +25581,7 @@ export const travelPackages = [
     id: 375,
     title: 'ΠΡΩΤΟΧΡΟΝΙΑ ΣΤΗ ΧΑΪΔΕΛΒΕΡΓΗ – ΣΤΡΑΣΒΟΥΡΓΟ & ΚΟΛΜΑΡ',
     destination: 'Germany',
-    category: 'Christmas Packages',
+    category: 'Christmas',
     price: 995,
     duration: '5 days / 4 nights',
     description:
@@ -25620,7 +25687,7 @@ export const travelPackages = [
     id: 376,
     title: 'ΓΙΟΡΤΙΝΗ ΠΡΑΓΑ & ΔΡΕΣΔΗ',
     destination: 'Czech Republic',
-    category: 'Christmas Packages',
+    category: 'Christmas',
     price: 995,
     duration: '6 days / 5 nights',
     description:
@@ -25754,7 +25821,7 @@ export const travelPackages = [
     id: 377,
     title: 'ΜΑΓΙΚΑ ΧΡΙΣΤΟΥΓΕΝΝΑ ΣΕ ΒΑΡΣΟΒΙΑ & ΚΡΑΚΟΒΙΑ',
     destination: 'Poland',
-    category: 'Christmas Packages',
+    category: 'Christmas',
     price: 995,
     duration: '6 days / 5 nights',
     description:
@@ -25875,7 +25942,7 @@ export const travelPackages = [
     id: 378,
     title: 'ΧΡΙΣΤΟΥΓΕΝΝΑ ΣΤΟ ΛΟΝΔΙΝΟ',
     destination: 'United Kingdom',
-    category: 'Christmas Packages',
+    category: 'Christmas',
     price: 995,
     duration: '5 days / 4 nights',
     description:
@@ -25990,7 +26057,7 @@ export const travelPackages = [
     id: 379,
     title: 'ΜΑΓΕΥΤΙΚΟ ΜΟΝΑΧΟ & ΑΥΣΤΡΙΑΚΕΣ ΑΛΠΕΙΣ',
     destination: 'Germany',
-    category: 'Christmas Packages',
+    category: 'Christmas',
     price: 1059,
     duration: '5 Μέρες',
     description:
@@ -26139,7 +26206,7 @@ export const travelPackages = [
     id: 380,
     title: 'ΜΑΓΙΚΑ ΧΡΙΣΤΟΥΓΕΝΝΑ ΣΤΗΝ ΑΛΣΑΤΙΑ',
     destination: 'France',
-    category: 'Christmas Packages',
+    category: 'Christmas',
     price: 1259,
     duration: '6 Μέρες',
     description:
@@ -27504,7 +27571,7 @@ export const travelPackages = [
     id: 392,
     title: 'ΧΡΙΣΤΟΥΓΕΝΝΑ ΣΤΗΝ ΑΘΗΝΑ',
     destination: 'Greece',
-    category: 'Christmas Packages',
+    category: 'Christmas',
     price: 469,
     duration: '4 Μέρες',
     description:
@@ -27619,7 +27686,7 @@ export const travelPackages = [
     id: 393,
     title: 'ΠΡΩΤΟΧΡΟΝΙΑ ΣΤΗΝ ΑΘΗΝΑ',
     destination: 'Greece',
-    category: 'Christmas Packages',
+    category: 'Christmas',
     price: 529,
     duration: '5 Μέρες',
     description:
@@ -27731,7 +27798,7 @@ export const travelPackages = [
     id: 394,
     title: 'ΒΙΕΝΝΗ / ΒΟΥΔΑΠΕΣΤΗ / ΚΡΟΥΑΖΙΕΡΑ ΔΟΥΝΑΒΗ',
     destination: 'Austria',
-    category: 'Christmas Packages',
+    category: 'Christmas',
     price: 959,
     duration: '5 Μέρες',
     description:
@@ -27843,7 +27910,7 @@ export const travelPackages = [
     id: 395,
     title: 'ΜΟΝΑΧΟ / ΣΤΟΥΤΓΑΡΔΗ / ΣΤΡΑΣΒΟΥΡΓΟ',
     destination: 'Germany',
-    category: 'Christmas Packages',
+    category: 'Christmas',
     price: 1059,
     duration: '5 Μέρες',
     description:
@@ -28094,13 +28161,40 @@ export const travelPackages = [
     },
   },
   ...springPackagesTopKinisis2027,
+  ...springPackagesFresh2027,
+  ...topKinisisMissingPackages2027,
+  ...summerPackagesTopKinisis2027,
 ]
 
 // Helper functions
 // Seasonal categories hidden from listings until republished (remove from array to restore).
 export const EXPIRED_PACKAGE_CATEGORIES = [
-  'Easter Packages',
+  // Greece-specific summer catalogue retired — summer now uses Top Kinisis Summer Holidays only.
+  'Summer Packages to Greece',
 ]
+
+/** Top Kinisis Easter packages — only these remain visible under Easter. */
+export const TOP_KINISIS_EASTER_PACKAGE_IDS = new Set([
+  500, 502, 507, 508, 509, 511, 514, 515, 516, 517, 519, 521, 522,
+])
+
+/** Top Kinisis Christmas / New Year set from Cyprus catalogue. */
+export const TOP_KINISIS_CHRISTMAS_PACKAGE_IDS = new Set([
+  465, 494, 495, 496, 497, 498, 499, 501, 503, 504, 505, 506, 526,
+])
+
+/** Top Kinisis spring 2027 set — only these remain visible under Spring (plus Good Monday dual-category). */
+export const TOP_KINISIS_SPRING_PACKAGE_IDS = new Set([
+  // Fresh Spring-only / new dual packages
+  438, 439, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459,
+  // Existing Good Monday packages that also appear on TK Spring
+  413, 415, 416, 417, 418, 419, 420,
+])
+
+/** Top Kinisis summer 2027 set — only these remain visible under Summer Holidays. */
+export const TOP_KINISIS_SUMMER_PACKAGE_IDS = new Set([
+  421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437,
+])
 
 /** Newer package ids supersede older duplicates (same tour, different id/category). */
 export const SUPERSEDED_PACKAGE_IDS = new Set([
@@ -28108,8 +28202,15 @@ export const SUPERSEDED_PACKAGE_IDS = new Set([
   // Removed exotic / long-haul listings (user request)
   26, 40, 43, 46, 48, 50, 52, 53, 54, 303, 323, 331,
   333, 334, 337, 338, 339, 341, 342, 343, 345, 346, 347,
-  // Previous Christmas Packages season — keep only Top Kinisis 2026 set (370, 379, 380, 392–395)
-  348, 349, 350, 367, 368, 369, 371, 372, 373, 374, 375, 376, 377, 378,
+  // Previous Christmas season — replaced by Top Kinisis Cyprus Christmas set (465, 494–506, 526)
+  348, 349, 350, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 392, 393, 394, 395,
+  // Previous Summer Holidays / Summer Packages to Greece — keep only Top Kinisis 2027 set (421–437)
+  19, 20, 21, 22, 23, 24, 25, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 62,
+  68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 79, 80, 93, 94, 95, 96, 97,
+  302, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318,
+  319, 321, 324, 325, 326, 327, 328, 355, 356,
+  // Previous Spring catalogue — cleared for new Top Kinisis Spring set
+  397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411,
 ])
 
 function dedupePackagesByTitleDestination(packages) {
@@ -28129,6 +28230,22 @@ export const isPackageVisible = (pkg) =>
   !pkg.hidden &&
   !SUPERSEDED_PACKAGE_IDS.has(Number(pkg.id)) &&
   !EXPIRED_PACKAGE_CATEGORIES.includes(pkg.category) &&
+  !(
+    pkg.category === 'Summer Holidays' &&
+    !TOP_KINISIS_SUMMER_PACKAGE_IDS.has(Number(pkg.id))
+  ) &&
+  !(
+    pkg.category === 'Spring' &&
+    !TOP_KINISIS_SPRING_PACKAGE_IDS.has(Number(pkg.id))
+  ) &&
+  !(
+    pkg.category === 'Easter' &&
+    !TOP_KINISIS_EASTER_PACKAGE_IDS.has(Number(pkg.id))
+  ) &&
+  !(
+    (pkg.category === 'Christmas' || pkg.category === "New Year's Day") &&
+    !TOP_KINISIS_CHRISTMAS_PACKAGE_IDS.has(Number(pkg.id))
+  ) &&
   pkg.details?.packageStatus !== 'completed' &&
   hasUpcomingPackageDepartures(pkg)
 
@@ -28142,9 +28259,9 @@ export const getVisiblePackages = () => visiblePackages()
 // Map search dropdown regions to package destination values (so "Asia" shows Thailand, Japan, etc.)
 export const REGION_DESTINATIONS = {
   Greece: ['Greece'],
-  Europe: ['Europe', 'Greece', 'Romania', 'Czech Republic', 'Poland', 'Spain', 'France', 'Italy', 'Hungary', 'Austria', 'Baltic States', 'Slovakia', 'Turkey', 'Iceland', 'Georgia', 'United Kingdom', 'Malta', 'Finland', 'Switzerland', 'Portugal', 'Bulgaria', 'Germany'],
+  Europe: ['Europe', 'Greece', 'Romania', 'Czech Republic', 'Poland', 'Spain', 'France', 'Italy', 'Hungary', 'Austria', 'Baltic States', 'Slovakia', 'Turkey', 'Iceland', 'Georgia', 'United Kingdom', 'Malta', 'Finland', 'Switzerland', 'Portugal', 'Bulgaria', 'Germany', 'Ireland', 'Netherlands', 'Lithuania'],
   Asia: ['Thailand', 'Indonesia', 'India', 'Japan', 'South Korea', 'China', 'Bali', 'Sri Lanka', 'Vietnam', 'Asia'],
-  'Middle East': ['Middle East', 'UAE', 'Egypt'],
+  'Middle East': ['Middle East', 'UAE', 'Egypt', 'Jordan', 'Turkey'],
   America: ['America', 'United States', 'Argentina, Brazil', 'Peru'],
   Africa: ['Morocco', 'South Africa', 'Africa']
 }
@@ -28164,17 +28281,45 @@ export const getPackagesByDestination = (destination) => {
   return sortPackagesByLeadPriceAsc(packages.filter((pkg) => destinations.includes(pkg.destination)))
 }
 
+/** Group / Individual are virtual categories driven by packageType. */
+function packageMatchesCategory(pkg, category) {
+  if (!pkg || !category || category === 'Any') return true
+  const aliases = {
+    'Group Travel': 'Group Package',
+    'Summer Packages': 'Summer Holidays',
+    'Green Monday': 'Good Monday',
+    'Green Monday Packages': 'Good Monday',
+    'Spring Packages': 'Spring',
+    'Christmas Packages': 'Christmas',
+    'Easter Packages': 'Easter',
+    'City Breaks': 'City Escapes',
+  }
+  const canonical = aliases[category] || category
+  const isGroup =
+    String(pkg.packageType || '').toLowerCase() === 'group' ||
+    pkg.category === 'Group Package' ||
+    pkg.category === 'Group Travel'
+  if (canonical === 'Group Package') return isGroup
+  if (canonical === 'Individual Package') return !isGroup
+  const pkgCats = [pkg.category, ...(pkg.extraCategories || [])].map(
+    (c) => aliases[c] || c,
+  )
+  return pkgCats.includes(canonical)
+}
+
 export const getPackagesByCategory = (category) => {
   const packages = visiblePackages()
   if (category === 'Any') return packages
-  return sortPackagesByLeadPriceAsc(packages.filter((pkg) => pkg.category === category))
+  return sortPackagesByLeadPriceAsc(
+    packages.filter((pkg) => packageMatchesCategory(pkg, category)),
+  )
 }
 
 export const getPackagesByFilter = (category, destination) => {
   let filtered = visiblePackages()
 
   if (category !== 'Any') {
-    filtered = filtered.filter((pkg) => pkg.category === category)
+    filtered = filtered.filter((pkg) => packageMatchesCategory(pkg, category))
   }
 
   if (destination !== 'Any') {

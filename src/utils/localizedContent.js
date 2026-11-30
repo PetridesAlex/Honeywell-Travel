@@ -32,16 +32,18 @@ export function getLocalizedPackage(pkg, langInput) {
   const fallbackLang = lang === 'en' ? 'el' : 'en'
   const fallback = i18nBlock[fallbackLang] || {}
 
+  // Prefer current-lang overlay, then the package's canonical title, then other-lang.
+  // (Cross-lang title fallback used to replace Greek names with English in EL mode.)
   const title =
     pickField(localized, 'title') ||
-    pickField(fallback, 'title') ||
     pkg.title ||
+    pickField(fallback, 'title') ||
     ''
 
   const description =
     pickField(localized, 'description') ||
-    pickField(fallback, 'description') ||
     pkg.description ||
+    pickField(fallback, 'description') ||
     ''
 
   const longDescription =

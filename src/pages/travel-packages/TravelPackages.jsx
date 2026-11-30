@@ -9,6 +9,7 @@ import PackageFilters from '../../components/travel-packages/PackageFilters'
 import PackageToolbar from '../../components/travel-packages/PackageToolbar'
 import PackageGrid from '../../components/travel-packages/PackageGrid'
 import MobileFilterDrawer from '../../components/travel-packages/MobileFilterDrawer'
+import { TOP_KINISIS_CATEGORIES } from '../../utils/categoryI18n'
 import { DEFAULT_FILTERS, TRAVEL_PACKAGE_CATEGORIES } from './filterOptions'
 import {
   countActiveFilters,
@@ -90,10 +91,17 @@ function TravelPackages() {
   )
 
   const availableCategories = useMemo(() => {
-    const present = new Set((catalog || []).map((pkg) => pkg.category).filter(Boolean))
-    const preferred = TRAVEL_PACKAGE_CATEGORIES.filter((c) => present.has(c))
-    const extras = [...present].filter((c) => !TRAVEL_PACKAGE_CATEGORIES.includes(c)).sort()
-    return preferred.length || extras.length ? [...preferred, ...extras] : TRAVEL_PACKAGE_CATEGORIES
+    const present = new Set(
+      (catalog || []).map((pkg) => pkg.category).filter(Boolean),
+    )
+    // Always show Top Kinisis category structure, then legacy cats that still have packages.
+    const legacyPresent = TRAVEL_PACKAGE_CATEGORIES.filter(
+      (c) => !TOP_KINISIS_CATEGORIES.includes(c) && present.has(c),
+    )
+    const extras = [...present]
+      .filter((c) => !TRAVEL_PACKAGE_CATEGORIES.includes(c))
+      .sort()
+    return [...TOP_KINISIS_CATEGORIES, ...legacyPresent, ...extras]
   }, [catalog])
 
   const filtered = useMemo(() => {
