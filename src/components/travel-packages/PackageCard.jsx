@@ -19,7 +19,9 @@ const MAX_VISIBLE_DATES = 3
 
 function PackageCard({ pkg, view = 'grid' }) {
   const { t, i18n } = useTranslation()
-  const localized = localizePackage(pkg, i18n)
+  if (!pkg?.id) return null
+
+  const localized = localizePackage(pkg, i18n) || pkg
   const imageUrl = packageCardImageUrl(pkg)
   const price = getPackageLeadPrice(pkg)
   const duration = translatePackageDuration(pkg.duration, i18n.language)
@@ -38,12 +40,13 @@ function PackageCard({ pkg, view = 'grid' }) {
       : t('travelPackages.departuresCountMany', { count: dateCount })
   const categoryIcon = getCategoryIcon(pkg.category)
   const destinationFlag = getDestinationFlag(pkg.destination)
+  const title = localized?.title || pkg.title || t('travelPackages.untitled', { defaultValue: 'Travel package' })
 
   return (
     <Link
       to={`/packages/${pkg.id}/details`}
       className={`tp-card tp-card--${view}`}
-      aria-label={localized.title}
+      aria-label={title}
     >
       <div className="tp-card__media">
         {imageUrl ? (
@@ -106,7 +109,7 @@ function PackageCard({ pkg, view = 'grid' }) {
               </>
             )}
           </p>
-          <h3 className="tp-card__title">{localized.title}</h3>
+          <h3 className="tp-card__title">{title}</h3>
         </div>
 
         {(duration || cityLabel || dateCount > 0) ? (

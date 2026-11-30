@@ -21,23 +21,44 @@ import {
 } from './travelPackageFilters'
 import './TravelPackages.css'
 
+const PAGE_SIZE = 24
+
 function TravelPackages() {
   const { t, i18n } = useTranslation()
   const [searchParams, setSearchParams] = useSearchParams()
-  const [catalog, setCatalog] = useState(() => getVisiblePackages())
+  const [catalog, setCatalog] = useState(() => {
+    try {
+      return getVisiblePackages()
+    } catch (err) {
+      console.error('Failed to load static packages catalog:', err)
+      return []
+    }
+  })
   const [filters, setFilters] = useState(() => ({ ...DEFAULT_FILTERS }))
   const [view, setView] = useState('grid')
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [hydrated, setHydrated] = useState(false)
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
 
   const priceBounds = useMemo(() => getCataloguePriceBounds(catalog), [catalog])
 
   useEffect(() => {
     let cancelled = false
     const refresh = (force = true) => {
-      loadMergedPackages({ force }).then((packages) => {
-        if (!cancelled) setCatalog(packages)
-      })
+      loadMergedPackages({ force })
+        .then((packages) => {
+          if (!cancelled) setCatalog(Array.isArray(packages) ? packages : [])
+        })
+        .catch((err) => {
+          console.error('Failed to refresh packages catalog:', err)
+          if (!cancelled) {
+            try {
+              setCatalog(getVisiblePackages())
+            } catch {
+              setCatalog([])
+            }
+          }
+        })
     }
     refresh(true)
     const unsubscribe = subscribePackagesCatalogRefresh(() => refresh(true))
@@ -106,9 +127,25 @@ function TravelPackages() {
 
   const filtered = useMemo(() => {
     if (!hydrated) return []
-    const list = filterTravelPackages(catalog, filters, i18n)
-    return sortTravelPackages(list, filters.sort || 'popular')
+    try {
+      const list = filterTravelPackages(catalog, filters, i18n)
+      return sortTravelPackages(list, filters.sort || 'popular')
+    } catch (err) {
+      console.error('Failed to filter travel packages:', err)
+      return []
+    }
   }, [catalog, filters, hydrated, i18n])
+
+  // Reset pagination whenever the filtered set changes (filters / sort / catalog).
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE)
+  }, [filtered])
+
+  const visiblePackages = useMemo(
+    () => filtered.slice(0, visibleCount),
+    [filtered, visibleCount],
+  )
+  const hasMore = visibleCount < filtered.length
 
   const activeCount = useMemo(
     () => countActiveFilters(filters, priceBounds),
@@ -172,7 +209,22 @@ function TravelPackages() {
           />
 
           {filtered.length > 0 ? (
-            <PackageGrid packages={filtered} view={view} />
+            <>
+              <PackageGrid packages={visiblePackages} view={view} />
+              {hasMore ? (
+                <div className="tp-load-more">
+                  <button
+                    type="button"
+                    className="tp-load-more__btn"
+                    onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+                  >
+                    {t('travelPackages.loadMore', {
+                      remaining: filtered.length - visiblePackages.length,
+                    })}
+                  </button>
+                </div>
+              ) : null}
+            </>
           ) : (
             <div className="tp-empty">
               <h2 className="tp-empty__title">{t('travelPackages.emptyTitle')}</h2>

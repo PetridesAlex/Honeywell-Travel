@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import LanguageSwitcher from './LanguageSwitcher'
 import FavoritesTrigger from './FavoritesTrigger'
@@ -108,6 +108,7 @@ function HeaderTravelQuote() {
 
 function Header() {
   const { t } = useTranslation()
+  const navigate = useNavigate()
   const sportsTicketsEnabled = isSportsTicketsPublicEnabled()
   const [activeDropdown, setActiveDropdown] = useState(null) // desktop dropdowns
   const [closeTimeout, setCloseTimeout] = useState(null)
@@ -141,6 +142,17 @@ function Header() {
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false)
     setActiveMobileDropdown(null)
+  }
+
+  /**
+   * Mobile menu is portaled and unmounted on close. Closing inside a Link's
+   * onClick can cancel React Router navigation on touch devices. Navigate
+   * explicitly first, then close the menu.
+   */
+  const handleMobileNavClick = (to) => (event) => {
+    event.preventDefault()
+    navigate(to)
+    closeMobileMenu()
   }
 
   const toggleMobileDropdown = (type) => {
@@ -561,17 +573,17 @@ function Header() {
               aria-label="Mobile menu"
             >
               <div className="mobile-menu__body" ref={mobileMenuBodyRef}>
-                <Link to="/build-your-trip" className="mobile-link mobile-build-trip" onClick={closeMobileMenu}>
+                <Link to="/build-your-trip" className="mobile-link mobile-build-trip" onClick={handleMobileNavClick('/build-your-trip')}>
                   <span>{t('header.buildYourTrip')}</span>
                   <span className="mobile-build-trip-icon">→</span>
                 </Link>
-                <Link to="/flight-tickets/" className="mobile-link mobile-flight-tickets" onClick={closeMobileMenu}>
+                <Link to="/flight-tickets/" className="mobile-link mobile-flight-tickets" onClick={handleMobileNavClick('/flight-tickets/')}>
                   <span className="mobile-flight-tickets-icon" aria-hidden>✈</span>
                   <span>{t('header.flightTickets')}</span>
                   <span className="mobile-flight-tickets-arrow">→</span>
                 </Link>
                 {sportsTicketsEnabled ? (
-                  <Link to="/sports-tickets" className="mobile-link mobile-flight-tickets" onClick={closeMobileMenu}>
+                  <Link to="/sports-tickets" className="mobile-link mobile-flight-tickets" onClick={handleMobileNavClick('/sports-tickets')}>
                     <span className="mobile-flight-tickets-icon" aria-hidden>🎟</span>
                     <span>{t('header.sportsTickets')}</span>
                     <span className="mobile-flight-tickets-arrow">→</span>
@@ -587,16 +599,16 @@ function Header() {
                     <span className="mobile-flight-tickets-soon">{t('header.sportsTicketsSoon')}</span>
                   </span>
                 )}
-                <Link to="/cruises/" className="mobile-link mobile-cruises-cta" onClick={closeMobileMenu}>
+                <Link to="/cruises/" className="mobile-link mobile-cruises-cta" onClick={handleMobileNavClick('/cruises/')}>
                   <span className="mobile-cruises-cta-icon" aria-hidden>🚢</span>
                   <span>{t('header.cruises')}</span>
                   <span className="mobile-cruises-cta-arrow">→</span>
                 </Link>
-                <Link to="/ourworld/" className="mobile-link" onClick={closeMobileMenu}>{t('header.ourWorld')}</Link>
+                <Link to="/ourworld/" className="mobile-link" onClick={handleMobileNavClick('/ourworld/')}>{t('header.ourWorld')}</Link>
                 <Link
                   to="/travel-packages"
                   className="mobile-link mobile-link-packages"
-                  onClick={closeMobileMenu}
+                  onClick={handleMobileNavClick('/travel-packages')}
                 >
                   <span className="mobile-link-packages-icon" aria-hidden="true">✦</span>
                   <span>{t('header.travelPackages')}</span>
@@ -613,33 +625,35 @@ function Header() {
                   </button>
                   {activeMobileDropdown === 'honeymoon' && (
                     <div className="mobile-dropdown-menu">
-                      {honeymoonTypes.map((item, index) => (
-                        <Link
-                          key={index}
-                          to={
-                            item === 'Gift Voucher'
-                              ? '/gift-vouchers'
-                              : item === 'Honeymoon Calendar'
-                                ? '/honeymoon-calendar'
-                                : `/${item.toLowerCase().replace(/\s+/g, '-')}`
-                          }
-                          className="mobile-dropdown-item"
-                          onClick={closeMobileMenu}
-                        >
-                          <span className="dropdown-item-icon">→</span>
-                          {getHoneymoonLabel(item, t)}
-                        </Link>
-                      ))}
+                      {honeymoonTypes.map((item, index) => {
+                        const honeymoonTo =
+                          item === 'Gift Voucher'
+                            ? '/gift-vouchers'
+                            : item === 'Honeymoon Calendar'
+                              ? '/honeymoon-calendar'
+                              : `/${item.toLowerCase().replace(/\s+/g, '-')}`
+                        return (
+                          <Link
+                            key={index}
+                            to={honeymoonTo}
+                            className="mobile-dropdown-item"
+                            onClick={handleMobileNavClick(honeymoonTo)}
+                          >
+                            <span className="dropdown-item-icon">→</span>
+                            {getHoneymoonLabel(item, t)}
+                          </Link>
+                        )
+                      })}
                     </div>
                   )}
                 </div>
 
-                <Link to="/our-services/" className="mobile-link" onClick={closeMobileMenu}>{t('header.corporate')}</Link>
-                <Link to="/dmc-cyprus" className="mobile-link" onClick={closeMobileMenu}>{t('header.dmcServices')}</Link>
+                <Link to="/our-services/" className="mobile-link" onClick={handleMobileNavClick('/our-services/')}>{t('header.corporate')}</Link>
+                <Link to="/dmc-cyprus" className="mobile-link" onClick={handleMobileNavClick('/dmc-cyprus')}>{t('header.dmcServices')}</Link>
                 <Link
                   to="/black-friday-cruises"
                   className="mobile-link mobile-link-black-friday"
-                  onClick={closeMobileMenu}
+                  onClick={handleMobileNavClick('/black-friday-cruises')}
                 >
                   <span className="mobile-link-black-friday-dot" aria-hidden="true" />
                   <span>{t('header.blackFriday')}</span>
@@ -654,8 +668,8 @@ function Header() {
                 >
                   {t('header.carHire')}
                 </a>
-                <Link to="/honeywell-travel-gallery/" className="mobile-link" onClick={closeMobileMenu}>{t('header.gallery')}</Link>
-                <Link to="/our-blog/" className="mobile-link" onClick={closeMobileMenu}>{t('header.blog')}</Link>
+                <Link to="/honeywell-travel-gallery/" className="mobile-link" onClick={handleMobileNavClick('/honeywell-travel-gallery/')}>{t('header.gallery')}</Link>
+                <Link to="/our-blog/" className="mobile-link" onClick={handleMobileNavClick('/our-blog/')}>{t('header.blog')}</Link>
                 <a
                   href="https://www.icontract.gr/whitelabelcy/el/index.aspx"
                   className="mobile-link"
@@ -665,10 +679,10 @@ function Header() {
                 >
                   {t('header.insurance')}
                 </a>
-                <Link to="/terms-and-conditions/" className="mobile-link" onClick={closeMobileMenu}>
+                <Link to="/terms-and-conditions/" className="mobile-link" onClick={handleMobileNavClick('/terms-and-conditions/')}>
                   {t('header.termsAndConditions')}
                 </Link>
-                <Link to="/contact/" className="mobile-link" onClick={closeMobileMenu}>{t('header.contact')}</Link>
+                <Link to="/contact/" className="mobile-link" onClick={handleMobileNavClick('/contact/')}>{t('header.contact')}</Link>
 
                 <div className="mobile-social-icons">
                   <a

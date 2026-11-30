@@ -1342,6 +1342,8 @@
     "badgeCompleted": "Completed",
     "emptyTitle": "No packages found",
     "emptyText": "Try adjusting or resetting your filters to see more travel ideas.",
+    "loadMore": "Load more ({{remaining}} remaining)",
+    "untitled": "Travel package",
     "sort": {
       "popular": "Most popular",
       "newest": "Newest",

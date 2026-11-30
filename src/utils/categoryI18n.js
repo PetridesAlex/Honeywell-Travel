@@ -70,10 +70,18 @@ export const normalizeCategory = (category) => {
 export const isGroupPackage = (pkg) =>
   Boolean(pkg) &&
   (String(pkg.packageType || '').toLowerCase() === 'group' ||
-    normalizeCategory(pkg.category) === 'Group Package')
+    normalizeCategory(pkg.category) === 'Group Package' ||
+    (pkg.extraCategories || []).map(normalizeCategory).includes('Group Package'))
 
-/** True when the package is an individual tour. */
-export const isIndividualPackage = (pkg) => Boolean(pkg) && !isGroupPackage(pkg)
+/** True when the package is an individual tour (matches Top Kinisis Ατομικό Πακέτο). */
+export const isIndividualPackage = (pkg) => {
+  if (!pkg || isGroupPackage(pkg)) return false
+  const cats = [pkg.category, ...(pkg.extraCategories || [])].map(normalizeCategory)
+  if (cats.includes('Individual Package')) return true
+  // TK sports/events rows without Ατομικό Πακέτο are not Individual (e.g. AEK vs Roma).
+  if (cats.includes('Sporting Events')) return false
+  return true
+}
 
 /**
  * Category membership.

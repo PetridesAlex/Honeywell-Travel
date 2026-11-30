@@ -8,6 +8,7 @@ import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
 import FloatingContactDock from './components/FloatingContactDock'
 import ChristmasSnow from './components/ChristmasSnow'
+import { RouteErrorBoundary } from './components/ErrorBoundary'
 import { FavoritesProvider } from './context/FavoritesContext'
 import Home from './pages/Home'
 import Blog from './pages/Blog'
@@ -292,7 +293,9 @@ function App() {
         <FavoritesProvider>
           <AppShell>
             {!loading ? <ChristmasSnow /> : null}
-            <AppContent />
+            <RouteErrorBoundary>
+              <AppContent />
+            </RouteErrorBoundary>
             {!loading ? <FloatingContactDock /> : null}
           </AppShell>
         </FavoritesProvider>

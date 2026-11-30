@@ -28171,7 +28171,23 @@ export const travelPackages = [
 export const EXPIRED_PACKAGE_CATEGORIES = [
   // Greece-specific summer catalogue retired — summer now uses Top Kinisis Summer Holidays only.
   'Summer Packages to Greece',
+  // Legacy Honeywell Christmas Markets — not on Top Kinisis Cyprus catalogue.
+  'Christmas Markets',
 ]
+
+/**
+ * Canonical Top Kinisis Cyprus catalogue (topkinisis.com) — exactly 107 packages.
+ * Public listings must match this set only.
+ */
+export const TOP_KINISIS_CYPRUS_PACKAGE_IDS = new Set([
+  412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427,
+  428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 441, 446, 447, 448, 451,
+  452, 453, 454, 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467,
+  468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483,
+  484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499,
+  500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515,
+  516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526,
+])
 
 /** Top Kinisis Easter packages — only these remain visible under Easter. */
 export const TOP_KINISIS_EASTER_PACKAGE_IDS = new Set([
@@ -28183,12 +28199,10 @@ export const TOP_KINISIS_CHRISTMAS_PACKAGE_IDS = new Set([
   465, 494, 495, 496, 497, 498, 499, 501, 503, 504, 505, 506, 526,
 ])
 
-/** Top Kinisis spring 2027 set — only these remain visible under Spring (plus Good Monday dual-category). */
+/** Top Kinisis spring tags from Cyprus listing (Spring + dual Good Monday). */
 export const TOP_KINISIS_SPRING_PACKAGE_IDS = new Set([
-  // Fresh Spring-only / new dual packages
-  438, 439, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459,
-  // Existing Good Monday packages that also appear on TK Spring
-  413, 415, 416, 417, 418, 419, 420,
+  413, 415, 416, 417, 418, 419, 420, 438, 441, 446, 447, 448, 451, 452, 453, 454,
+  455, 456, 457, 458, 459,
 ])
 
 /** Top Kinisis summer 2027 set — only these remain visible under Summer Holidays. */
@@ -28204,6 +28218,12 @@ export const SUPERSEDED_PACKAGE_IDS = new Set([
   333, 334, 337, 338, 339, 341, 342, 343, 345, 346, 347,
   // Previous Christmas season — replaced by Top Kinisis Cyprus Christmas set (465, 494–506, 526)
   348, 349, 350, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 392, 393, 394, 395,
+  // Legacy Christmas Markets (not on TK Cyprus 107)
+  351, 352, 353, 354, 365, 366, 381, 382, 383, 388, 389, 390, 391, 396,
+  // Legacy Music & Sports (not on TK Cyprus 107)
+  360,
+  // Spring packages generated locally but not on current TK Cyprus listing
+  439, 440, 442, 443, 444, 445, 449, 450,
   // Previous Summer Holidays / Summer Packages to Greece — keep only Top Kinisis 2027 set (421–437)
   19, 20, 21, 22, 23, 24, 25, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 62,
   68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 79, 80, 93, 94, 95, 96, 97,
@@ -28228,6 +28248,7 @@ function dedupePackagesByTitleDestination(packages) {
 export const isPackageVisible = (pkg) =>
   Boolean(pkg) &&
   !pkg.hidden &&
+  TOP_KINISIS_CYPRUS_PACKAGE_IDS.has(Number(pkg.id)) &&
   !SUPERSEDED_PACKAGE_IDS.has(Number(pkg.id)) &&
   !EXPIRED_PACKAGE_CATEGORIES.includes(pkg.category) &&
   !(

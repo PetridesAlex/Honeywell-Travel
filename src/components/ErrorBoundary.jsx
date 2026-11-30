@@ -1,4 +1,5 @@
-import { Component } from 'react'
+import { Component, useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 
 class ErrorBoundary extends Component {
   constructor(props) {
@@ -12,6 +13,16 @@ class ErrorBoundary extends Component {
 
   componentDidCatch(error, errorInfo) {
     console.error('App error:', error, errorInfo)
+  }
+
+  componentDidUpdate(prevProps) {
+    if (
+      this.state.hasError &&
+      prevProps.resetKey !== this.props.resetKey &&
+      this.props.resetKey != null
+    ) {
+      this.setState({ hasError: false, error: null })
+    }
   }
 
   render() {
@@ -55,6 +66,18 @@ class ErrorBoundary extends Component {
     }
     return this.props.children
   }
+}
+
+/** Resets the error UI when the route changes so a single page crash doesn't trap the app. */
+export function RouteErrorBoundary({ children }) {
+  const location = useLocation()
+  const [resetKey, setResetKey] = useState(location.pathname)
+
+  useEffect(() => {
+    setResetKey(location.pathname + location.search)
+  }, [location.pathname, location.search])
+
+  return <ErrorBoundary resetKey={resetKey}>{children}</ErrorBoundary>
 }
 
 export default ErrorBoundary
