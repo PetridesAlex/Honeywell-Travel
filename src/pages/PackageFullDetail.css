@@ -1734,12 +1734,13 @@
   -webkit-overflow-scrolling: touch;
   position: relative;
   isolation: isolate;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.12);
-  border-radius: 0;
-  box-shadow: none;
-  animation: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 250, 252, 0.96) 100%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 14px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 10px 28px rgba(15, 23, 42, 0.05);
 }
 
 .full-tabs::before,
@@ -1748,12 +1749,34 @@
   display: none;
 }
 
+.full-tabs__indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(90deg, #c41230 0%, #9f1239 55%, #d97706 100%);
+  box-shadow: 0 0 12px rgba(196, 18, 48, 0.35);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+  will-change: transform, width;
+}
+
+.full-tabs__indicator.is-ready {
+  opacity: 1;
+}
+
 .full-tab {
   position: relative;
   z-index: 1;
   border: 0;
   background: transparent;
-  padding: 0.85rem 1.15rem;
+  padding: 0.9rem 1.15rem;
   border-radius: 0;
   font-family: var(--font-sans);
   font-size: 0.88rem;
@@ -1767,27 +1790,30 @@
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   text-align: center;
-  transition: color 0.2s ease, background 0.2s ease;
+  transition:
+    color 0.28s ease,
+    background 0.28s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .full-tab:not(.active):hover {
   color: #0f172a;
-  background: rgba(15, 23, 42, 0.03);
-  transform: none;
+  background: rgba(15, 23, 42, 0.035);
+  transform: translateY(-1px);
   letter-spacing: 0.02em;
   box-shadow: none;
   border-color: transparent;
 }
 
 .full-tab:not(.active):active {
-  transform: none;
+  transform: translateY(0);
   background: rgba(15, 23, 42, 0.05);
 }
 
 .full-tab.active {
   background: transparent;
   color: #0f172a;
-  font-weight: 700;
+  font-weight: 750;
   letter-spacing: 0.02em;
   transform: none;
   border-color: transparent;
@@ -1798,16 +1824,8 @@
 }
 
 .full-tab.active::after {
-  content: '';
-  position: absolute;
-  left: 12%;
-  right: 12%;
-  bottom: -1px;
-  height: 2px;
-  border-radius: 2px 2px 0 0;
-  background: #0f172a;
-  animation: none;
-  pointer-events: none;
+  content: none;
+  display: none;
 }
 
 .full-tab.active:hover {
@@ -1818,22 +1836,41 @@
 }
 
 .full-tab:focus-visible {
-  outline: 2px solid rgba(15, 23, 42, 0.35);
-  outline-offset: 2px;
+  outline: 2px solid rgba(196, 18, 48, 0.35);
+  outline-offset: -2px;
   z-index: 2;
-  border-radius: 6px;
+  border-radius: 10px;
 }
 
 .full-tab.active:focus-visible {
-  outline-color: rgba(15, 23, 42, 0.45);
+  outline-color: rgba(196, 18, 48, 0.45);
+}
+
+@keyframes full-tab-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.full-tab-panel {
+  animation: full-tab-panel-in 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .full-tab,
   .full-tab.active,
-  .full-tab:not(.active):hover {
-    transition-duration: 0.01ms;
-    transform: none;
+  .full-tab:not(.active):hover,
+  .full-tabs__indicator,
+  .full-tab-panel {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transform: none !important;
     filter: none;
   }
 }
@@ -4266,15 +4303,15 @@ img.hotel-image-bg--img {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
 }
 
 .program-premium-note__fact {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  padding: 0.95rem 1.05rem 1.05rem;
+  gap: 0.45rem;
+  padding: 1rem 1.1rem 1.1rem;
   border-radius: 14px;
   background:
     radial-gradient(120% 100% at 100% 0%, rgba(212, 175, 55, 0.16) 0%, transparent 55%),
@@ -4283,11 +4320,12 @@ img.hotel-image-bg--img {
   box-shadow:
     0 8px 22px rgba(0, 0, 0, 0.18),
     inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  min-width: 0;
 }
 
 .program-premium-note__fact-label {
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -4296,11 +4334,86 @@ img.hotel-image-bg--img {
 
 .program-premium-note__fact-value {
   font-family: var(--font-sans);
-  font-size: clamp(1.02rem, 0.35vw + 0.95rem, 1.12rem);
-  font-weight: 700;
-  line-height: 1.45;
+  font-size: clamp(0.98rem, 0.3vw + 0.92rem, 1.08rem);
+  font-weight: 650;
+  line-height: 1.5;
   color: #fffaf0;
   text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.program-premium-note__fact-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.program-premium-note__fact-line {
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 0.25vw + 0.9rem, 1.05rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: #fffaf0;
+  padding: 0.35rem 0 0.35rem 0.7rem;
+  border-left: 2px solid rgba(252, 211, 77, 0.55);
+}
+
+.program-premium-note__flight {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  grid-template-areas:
+    'date code route'
+    'time code route';
+  gap: 0.2rem 0.75rem;
+  align-items: center;
+  margin-top: 0.1rem;
+}
+
+.program-premium-note__flight-date {
+  grid-area: date;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.program-premium-note__flight-time {
+  grid-area: time;
+  font-size: 0.84rem;
+  font-weight: 600;
+  opacity: 0.88;
+  font-variant-numeric: tabular-nums;
+}
+
+.program-premium-note__flight-code {
+  grid-area: code;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 4.2rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.program-premium-note__flight-route {
+  grid-area: route;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.program-premium-note__flight-route span[aria-hidden='true'] {
+  opacity: 0.7;
 }
 
 .program-premium-note__hotels {
@@ -4480,6 +4593,30 @@ img.hotel-image-bg--img {
 
 .program-premium-note--simple .program-premium-note__fact-value {
   color: #0f172a;
+  font-weight: 600;
+}
+
+.program-premium-note--simple .program-premium-note__fact-line {
+  color: #1e293b;
+  border-left-color: rgba(196, 18, 48, 0.45);
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 0 8px 8px 0;
+  padding: 0.45rem 0.7rem;
+}
+
+.program-premium-note--simple .program-premium-note__flight-date,
+.program-premium-note--simple .program-premium-note__flight-route {
+  color: #0f172a;
+}
+
+.program-premium-note--simple .program-premium-note__flight-time {
+  color: #475569;
+}
+
+.program-premium-note--simple .program-premium-note__flight-code {
+  background: rgba(196, 18, 48, 0.08);
+  border-color: rgba(196, 18, 48, 0.18);
+  color: #9f1239;
 }
 
 .program-premium-note--simple .program-premium-note__status {
@@ -6478,40 +6615,35 @@ img.hotel-image-bg--img {
   }
 
   .full-tabs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: nowrap;
     gap: 0;
     width: 100%;
     max-width: 100%;
     margin: 1rem 0;
     padding: 0;
-    border-radius: 0;
-    overflow: visible;
+    border-radius: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
     box-sizing: border-box;
+    scroll-snap-type: x proximity;
   }
 
   .full-tab {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.82rem;
-    padding: 0.75rem 0.55rem;
+    font-size: 0.8rem;
+    padding: 0.78rem 0.85rem;
     min-height: 2.65rem;
-    white-space: normal;
+    white-space: nowrap;
     line-height: 1.28;
     letter-spacing: 0.015em;
-    flex: none;
-    min-width: 0;
+    flex: 1 0 auto;
+    min-width: max(28%, 7.5rem);
     border-radius: 0;
     text-align: center;
-    word-break: break-word;
-    hyphens: auto;
-    -webkit-hyphens: auto;
-  }
-
-  .full-tab.active::after {
-    left: 18%;
-    right: 18%;
+    scroll-snap-align: start;
   }
 
   .tabs-list {
@@ -9422,14 +9554,14 @@ img.hotel-image-bg--img {
     margin: 0.85rem 0;
     padding: 0;
     gap: 0;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .full-tab {
     font-size: 0.78rem;
-    padding: 0.65rem 0.4rem;
+    padding: 0.68rem 0.75rem;
     min-height: 2.5rem;
     line-height: 1.26;
+    min-width: max(30%, 6.75rem);
   }
 
   .tab-button {

@@ -1,5 +1,5 @@
 import { useParams, Link, useNavigate } from 'react-router-dom'
-import { useState, useEffect, useMemo, useId, useRef } from 'react'
+import { useState, useEffect, useLayoutEffect, useMemo, useId, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowRight, ChevronLeft, ChevronRight, Clock, Headphones, Mail, MapPin, Phone, Plane, PlaneLanding, PlaneTakeoff, X } from 'lucide-react'
 import { getPackageById } from '../data/packages'
@@ -300,21 +300,6 @@ const ItineraryDayItem = ({ dayLabel, title, description, image }) => {
   )
 }
 
-/** Single line for Price tab hero: where the trip goes (not full program copy). */
-const getPriceTabDestinationLine = (details, pkg, translatedTitle) => {
-  const df = details.destinationFull?.trim()
-  if (df) return df
-  const titleFromIntro = extractTitle(details.program?.introduction)
-  if (titleFromIntro) return titleFromIntro.replace(/\s+/g, ' ')
-  const ld = pkg.longDescription?.trim()
-  if (ld) {
-    const first = ld.split(/\n+/)[0].trim()
-    if (first.length <= 200) return first
-    return `${first.slice(0, 197)}…`
-  }
-  return translatedTitle?.trim() || ''
-}
-
 /** Short lines in program copy that act like subheads (e.g. Rhodes “Αξίζει να δείτε…”) — not full body paragraphs */
 const isProgramInlineHeading = (raw) => {
   const t = raw.trim()
@@ -420,8 +405,43 @@ const parseHotelLine = (line) => {
   return { city, hotel, stars }
 }
 
+/** Infer a short label for unlabeled note lines so cards stay scannable. */
+const inferProgramNoteFactLabel = (value) => {
+  const line = String(value || '').trim()
+  if (!line) return ''
+  if (/^(Ημερομην|Dates?\b|Period\b)/i.test(line)) return ''
+  if (/\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\s*[-–—]\s*\d{1,2}\/\d{1,2}/.test(line) && !/GQ|A3|W6|flight|πτήσ/i.test(line)) {
+    return 'Ημερομηνίες'
+  }
+  if (/αεροπορικ|εισιτήρι|πτήσ|airline|flight ticket|direct flight|απευθείας πτήσ/i.test(line)) {
+    return 'Πτήσεις'
+  }
+  if (/διαμον|ξενοδοχ|hotel|★|\d\s*\*/i.test(line)) {
+    return 'Διαμονή'
+  }
+  if (/μεταφορ/i.test(line)) {
+    return 'Μεταφορές'
+  }
+  if (/αναχώρηση|departure/i.test(line)) {
+    return 'Αναχώρηση'
+  }
+  if (/επιστροφ|return/i.test(line)) {
+    return 'Επιστροφή'
+  }
+  return ''
+}
+
+/** Normalize generator notes that stored literal "\\n" instead of real newlines. */
+const normalizeProgramNoteText = (text) =>
+  String(text || '')
+    .replace(/\r\n/g, '\n')
+    .replace(/\\r\\n/g, '\n')
+    .replace(/\\n/g, '\n')
+    .replace(/\\t/g, ' ')
+    .trim()
+
 const parseProgramNoteStructure = (text) => {
-  const raw = String(text || '').trim()
+  const raw = normalizeProgramNoteText(text)
   if (!raw) return null
 
   const [mainPart, ...disclaimerParts] = raw.split(PROGRAM_NOTE_DISCLAIMER_SPLIT)
@@ -505,7 +525,7 @@ const parseProgramNoteStructure = (text) => {
       line.match(/^(Αναχώρηση|Επιστροφή|Διαμονή|Διανυκτερεύσεις|Departure|Return|Stay|Nights)\s+(.+)$/i)
 
     if (kv) {
-      facts.push({ label: kv[1], value: kv[2] })
+      facts.push({ label: kv[1].trim(), value: kv[2].trim() })
       continue
     }
 
@@ -514,7 +534,21 @@ const parseProgramNoteStructure = (text) => {
       continue
     }
 
-    facts.push({ label: '', value: line })
+    const inferred = inferProgramNoteFactLabel(line)
+    let value = line
+    if (inferred === 'Διαμονή') {
+      value = line
+        .replace(/^(Διαμονή|Stay|Accommodation)\s*(σε|in|:)?\s*/i, '')
+        .replace(/^σε\s+/i, '')
+        .trim() || line
+    } else if (inferred === 'Πτήσεις') {
+      value = line
+        .replace(/^(Πτήσεις|Flights?)\s*:?\s*/i, '')
+        .trim() || line
+    } else if (inferred === 'Μεταφορές') {
+      value = line.replace(/^(Μεταφορές|Transfers?)\s*:?\s*/i, '').trim() || line
+    }
+    facts.push({ label: inferred, value })
   }
 
   return { facts, hotels, statuses, disclaimer }
@@ -541,6 +575,64 @@ const renderProgramParagraph = (text, key, className) => {
   )
 }
 
+/** Parse compact flight summary lines: "24/03 GQ 650 12:10 LCA → SKG". */
+const parseCompactFlightLine = (value) => {
+  const m = String(value || '')
+    .trim()
+    .match(
+      /^(\d{1,2}\/\d{1,2}(?:\/\d{2,4})?)\s+([A-Z]{1,3}\s?\d{2,5}|[A-Z]\d{4,6})\s+(\d{1,2}:\d{2})\s+([A-Z]{3})\s*[→\-–—]+\s*([A-Z]{3})\s*$/i
+    )
+  if (!m) return null
+  return {
+    date: m[1],
+    flight: m[2].replace(/\s+/g, ' ').trim(),
+    time: m[3],
+    from: m[4].toUpperCase(),
+    to: m[5].toUpperCase(),
+  }
+}
+
+const renderProgramNoteFactValue = (value, keyPrefix) => {
+  const valueLines = String(value || '')
+    .split(/\n+/)
+    .map((part) => part.trim())
+    .filter(Boolean)
+
+  if (valueLines.length > 1) {
+    return (
+      <ul className="program-premium-note__fact-lines">
+        {valueLines.map((line, lineIndex) => (
+          <li key={`${keyPrefix}-line-${lineIndex}`} className="program-premium-note__fact-line">
+            {highlightImportantText(line)}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  const flight = parseCompactFlightLine(value)
+  if (flight) {
+    return (
+      <div className="program-premium-note__flight">
+        <span className="program-premium-note__flight-date">{flight.date}</span>
+        <span className="program-premium-note__flight-code">{flight.flight}</span>
+        <span className="program-premium-note__flight-time">{flight.time}</span>
+        <span className="program-premium-note__flight-route" aria-label={`${flight.from} to ${flight.to}`}>
+          <strong>{flight.from}</strong>
+          <span aria-hidden="true">→</span>
+          <strong>{flight.to}</strong>
+        </span>
+      </div>
+    )
+  }
+
+  return (
+    <span className="program-premium-note__fact-value">
+      {highlightImportantText(value)}
+    </span>
+  )
+}
+
 const ProgramNoteBody = ({ text }) => {
   const { t } = useTranslation()
   const parsed = parseProgramNoteStructure(text)
@@ -553,7 +645,7 @@ const ProgramNoteBody = ({ text }) => {
   if (!hasStructuredContent) {
     return (
       <div className="program-premium-note__body">
-        <p className="program-premium-note__text">{highlightImportantText(text)}</p>
+        <p className="program-premium-note__text">{highlightImportantText(normalizeProgramNoteText(text))}</p>
         {disclaimer ? (
           <p className="program-premium-note__disclaimer">{disclaimer}</p>
         ) : null}
@@ -580,9 +672,7 @@ const ProgramNoteBody = ({ text }) => {
               {fact.label ? (
                 <span className="program-premium-note__fact-label">{fact.label}</span>
               ) : null}
-              <span className="program-premium-note__fact-value">
-                {highlightImportantText(fact.value)}
-              </span>
+              {renderProgramNoteFactValue(fact.value, `fact-${index}`)}
             </li>
           ))}
         </ul>
@@ -987,6 +1077,7 @@ function PackageFullDetail() {
   const { t, i18n } = useTranslation()
   const [pkg, setPkg] = useState(() => getPackageById(id))
   const [activeTab, setActiveTab] = useState('price')
+  const [tabIndicator, setTabIndicator] = useState({ left: 0, width: 0, ready: false })
   const [hotelSelections, setHotelSelections] = useState({})
   const [showReserveModal, setShowReserveModal] = useState(false)
   const [showBookSelection, setShowBookSelection] = useState(false)
@@ -1004,10 +1095,36 @@ function PackageFullDetail() {
   const [reserveHoneypot, setReserveHoneypot] = useState('')
   const [reserveTurnstileToken, setReserveTurnstileToken] = useState('')
   const reserveTurnstileRef = useRef(null)
+  const tabsRef = useRef(null)
   const [selectedDepartureFilter, setSelectedDepartureFilter] = useState('')
   const [selectedHotelFilter, setSelectedHotelFilter] = useState('')
   const [relatedTours, setRelatedTours] = useState([])
   const [galleryViewerIndex, setGalleryViewerIndex] = useState(null)
+
+  useLayoutEffect(() => {
+    const root = tabsRef.current
+    if (!root) return undefined
+
+    const updateIndicator = () => {
+      const active = root.querySelector('.full-tab.active')
+      if (!active) return
+      setTabIndicator({
+        left: active.offsetLeft,
+        width: active.offsetWidth,
+        ready: true,
+      })
+    }
+
+    updateIndicator()
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateIndicator) : null
+    resizeObserver?.observe(root)
+    window.addEventListener('resize', updateIndicator)
+    return () => {
+      resizeObserver?.disconnect()
+      window.removeEventListener('resize', updateIndicator)
+    }
+  }, [activeTab, i18n.language])
 
   const displayPkg = useMemo(() => (pkg ? localizePackage(pkg, i18n) : null), [pkg, i18n.language])
   const localizedRelatedTours = useMemo(
@@ -1037,10 +1154,6 @@ function PackageFullDetail() {
   const itineraryHotels = isItineraryStyleHotels(details)
   const hotelDateLabel = itineraryHotels ? t('package.checkIn') : t('package.departureDate')
   const displayTitle = displayPkg?.title || ''
-  const priceTabDestination = useMemo(
-    () => getPriceTabDestinationLine(details, displayPkg || {}, displayTitle),
-    [details, displayPkg, displayTitle]
-  )
   const filteredHotelsForDeparture = useMemo(() => {
     if (!Array.isArray(details.hotels) || details.hotels.length === 0) return []
     const source = selectedDepartureFilter
@@ -1468,26 +1581,46 @@ function PackageFullDetail() {
         <div className={`layout-grid${activeTab === 'price' ? ' layout-grid--price-wide' : ''}`}>
           <main className="layout-main">
             {/* Tabs */}
-            <div className="full-tabs">
+            <div className="full-tabs" ref={tabsRef} role="tablist" aria-label={t('package.detailsTabs', { defaultValue: 'Package sections' })}>
+              <span
+                className={`full-tabs__indicator${tabIndicator.ready ? ' is-ready' : ''}`}
+                style={{
+                  transform: `translateX(${tabIndicator.left}px)`,
+                  width: `${tabIndicator.width}px`,
+                }}
+                aria-hidden="true"
+              />
               <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'price'}
                 className={`full-tab ${activeTab === 'price' ? 'active' : ''}`}
                 onClick={() => setActiveTab('price')}
               >
                 {t('package.price')}
               </button>
               <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'program'}
                 className={`full-tab ${activeTab === 'program' ? 'active' : ''}`}
                 onClick={() => setActiveTab('program')}
               >
                 {t('package.program')}
               </button>
               <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'details'}
                 className={`full-tab ${activeTab === 'details' ? 'active' : ''}`}
                 onClick={() => setActiveTab('details')}
               >
                 {t('package.packageDetails')}
               </button>
               <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'flights'}
                 className={`full-tab ${activeTab === 'flights' ? 'active' : ''}`}
                 onClick={() => setActiveTab('flights')}
               >
@@ -1497,31 +1630,8 @@ function PackageFullDetail() {
 
             {/* PRICE TAB */}
             {activeTab === 'price' && (
-              <section className="full-section">
+              <section key="tab-price" className="full-section full-tab-panel" role="tabpanel">
                 <h2>{t('package.pricesAndAccommodation')}</h2>
-                <div className="price-header price-header--destination-hero">
-                  <div className="price-thumb">
-                    {(details.thumbnailImage || details.coverImage || gallery[0]) ? (
-                      <img
-                        src={details.thumbnailImage || details.coverImage || gallery[0]}
-                        alt={priceTabDestination || displayTitle || ''}
-                        className="price-thumb-img"
-                        loading="lazy"
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        sizes="(min-width: 900px) min(92vw, 1200px), 100vw"
-                      />
-                    ) : (
-                      <span className="price-thumb-placeholder">{pkg.image}</span>
-                    )}
-                  </div>
-                  {priceTabDestination ? (
-                    <div className="price-intro price-intro--destination">
-                      <p className="price-destination-eyebrow">{t('package.priceTabDestinationLabel')}</p>
-                      <p className="price-destination-name">{priceTabDestination}</p>
-                    </div>
-                  ) : null}
-                </div>
 
                 {details.hotels && details.hotels.length > 0 ? (
                   <>
@@ -2005,7 +2115,7 @@ function PackageFullDetail() {
 
             {/* PROGRAM TAB */}
             {activeTab === 'program' && (
-              <section className="full-section">
+              <section key="tab-program" className="full-section full-tab-panel" role="tabpanel">
                 <h2>{t('package.program')}</h2>
                 {details.note && (() => {
                   const noteHighlights = getProgramNoteHighlights(details, t)
@@ -2294,7 +2404,7 @@ function PackageFullDetail() {
 
             {/* PACKAGE DETAILS TAB */}
             {activeTab === 'details' && (
-              <section className="full-section">
+              <section key="tab-details" className="full-section full-tab-panel" role="tabpanel">
                 <h2>{t('package.packageDetails')}</h2>
 
                 {/* What's Included */}
@@ -2416,7 +2526,7 @@ function PackageFullDetail() {
 
             {/* FLIGHTS TAB */}
             {activeTab === 'flights' && (
-              <section className="full-section">
+              <section key="tab-flights" className="full-section full-tab-panel" role="tabpanel">
                 <h2>{t('package.flights')}</h2>
                 {details.flights?.length ? (
                   <PackageFlightsSection details={details} />
