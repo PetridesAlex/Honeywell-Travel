@@ -59,6 +59,7 @@ const SUPPORTING = [
   ['/our-blog', 'weekly', '0.6'],
   ['/honeywell-travel-gallery', 'monthly', '0.5'],
   ['/terms-and-conditions', 'yearly', '0.3'],
+  ['/privacy', 'yearly', '0.3'],
 ]
 
 function xmlEscape(value) {

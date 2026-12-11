@@ -40,6 +40,7 @@ import SportsTicketsReservation from './pages/SportsTicketsReservation'
 import SportsTicketsBooking from './pages/SportsTicketsBooking'
 import SportsTicketsMaintenance from './pages/SportsTicketsMaintenance'
 import TermsAndConditions from './pages/TermsAndConditions'
+import PrivacyPolicy from './pages/PrivacyPolicy'
 import Xs2EventConnectionTest from './pages/Xs2EventConnectionTest'
 import PackagesCms from './pages/admin/PackagesCms'
 import PackageCmsDetail from './pages/admin/PackageCmsDetail'
@@ -194,6 +195,8 @@ function AppContent() {
           <Route path="/insurance" element={<div className="page-placeholder"><h1>Insurance</h1><p>Coming soon...</p></div>} />
           <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
           <Route path="/terms-and-conditions/" element={<TermsAndConditions />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
+          <Route path="/privacy/" element={<PrivacyPolicy />} />
           {import.meta.env.DEV ? (
             <>
               <Route path="/xs2event-test" element={<Xs2EventConnectionTest />} />
