@@ -1,6 +1,6 @@
 .hero-section {
   padding: 3rem 0;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background: linear-gradient(135deg, var(--hw-cream) 0%, #c3cfe2 100%);
 }
 
 .hero-container {
@@ -16,7 +16,7 @@
 }
 
 .hero-card {
-  background: white;
+  background: var(--hw-cream);
   padding: 2.5rem;
   border-radius: 15px;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);

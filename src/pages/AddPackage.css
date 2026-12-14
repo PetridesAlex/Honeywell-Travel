@@ -1,7 +1,7 @@
 .add-package-page {
   min-height: 60vh;
   padding: 4rem 0;
-  background: #f8f9fa;
+  background: var(--hw-cream);
 }
 
 .add-package-container {
@@ -25,7 +25,7 @@
 }
 
 .package-form {
-  background: white;
+  background: var(--hw-cream);
   padding: 2.5rem;
   border-radius: 15px;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);

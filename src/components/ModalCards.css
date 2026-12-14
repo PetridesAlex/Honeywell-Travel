@@ -495,7 +495,7 @@
   top: 50%;
   width: 0.92rem;
   height: 2px;
-  background: #fff;
+  background: var(--hw-cream);
 }
 
 .modal-cards-close-btn span:first-child {

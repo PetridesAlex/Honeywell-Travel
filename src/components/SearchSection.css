@@ -3,7 +3,7 @@
   background:
     radial-gradient(ellipse 85% 55% at 50% -10%, rgba(21, 58, 99, 0.1), transparent 65%),
     radial-gradient(ellipse 60% 40% at 90% 20%, rgba(181, 18, 52, 0.05), transparent 55%),
-    linear-gradient(180deg, #eef3f9 0%, #f6f9fc 42%, #ffffff 100%);
+    linear-gradient(180deg, var(--hw-cream) 0%, var(--hw-cream) 42%, var(--hw-cream) 100%);
   position: relative;
   min-height: auto;
   overflow: hidden;
@@ -24,7 +24,7 @@
 .search-section--category-selected {
   background:
     radial-gradient(ellipse 90% 50% at 50% 0%, rgba(21, 58, 99, 0.12), transparent 70%),
-    linear-gradient(180deg, #eef3f9 0%, #f4f7fb 35%, #ffffff 55%, #ffffff 100%);
+    linear-gradient(180deg, var(--hw-cream) 0%, var(--hw-cream) 35%, var(--hw-cream) 55%, var(--hw-cream) 100%);
 }
 
 .search-section > * {
@@ -104,7 +104,7 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+  background: linear-gradient(135deg, #fff5f5 0%, var(--hw-cream) 100%);
   padding: 2rem;
   border-radius: 16px;
   border: 1px solid rgba(227, 30, 36, 0.1);
@@ -142,7 +142,7 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 1.25rem 1rem;
-  background: white;
+  background: var(--hw-cream);
   border: 2px solid #e2e8f0;
   border-radius: 16px;
   font-size: 0.9rem;
@@ -225,7 +225,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
   width: 100%;
-  background: #ffffff;
+  background: var(--hw-cream);
   border: 1px solid rgba(21, 58, 99, 0.14);
   border-radius: 22px;
   overflow: hidden;
@@ -252,7 +252,7 @@
   align-items: stretch;
   gap: 0.85rem;
   padding: 1.65rem 1.35rem 1.4rem;
-  background: linear-gradient(180deg, #fafcfe 0%, #ffffff 100%);
+  background: linear-gradient(180deg, #fafcfe 0%, var(--hw-cream) 100%);
   border: none;
   border-radius: 0;
   border-right: 1px solid rgba(21, 58, 99, 0.1);
@@ -270,11 +270,11 @@
 }
 
 .form-card:hover {
-  background: linear-gradient(180deg, #f4f8fc 0%, #ffffff 100%);
+  background: linear-gradient(180deg, #f4f8fc 0%, var(--hw-cream) 100%);
 }
 
 .form-card:focus-within {
-  background: #ffffff;
+  background: var(--hw-cream);
   box-shadow: inset 0 0 0 2px rgba(21, 58, 99, 0.12);
   transform: none;
   z-index: 1;
@@ -357,7 +357,7 @@
     border-color 200ms ease,
     box-shadow 200ms ease,
     background 200ms ease;
-  background: #f8fafc;
+  background: var(--hw-cream);
   font-size: 0.95rem;
   color: #1e293b;
   cursor: pointer;
@@ -375,14 +375,14 @@
 
 .form-select:hover {
   border-color: #94a3b8;
-  background-color: #ffffff;
+  background-color: var(--hw-cream);
   box-shadow: 0 4px 12px rgba(15, 45, 74, 0.08);
   transform: none;
 }
 
 .form-select:focus {
   border-color: #153a63;
-  background-color: #ffffff;
+  background-color: var(--hw-cream);
   box-shadow:
     0 0 0 3px rgba(21, 58, 99, 0.12),
     inset 0 1px 2px rgba(15, 45, 74, 0.04);
@@ -1107,7 +1107,7 @@
 
 @media (max-width: 480px) {
   .search-section {
-    background: #ffffff;
+    background: var(--hw-cream);
     width: 100%;
     overflow-x: hidden;
   }

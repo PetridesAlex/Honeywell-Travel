@@ -21,9 +21,9 @@
   --st-ink: #0f2d4a;
   --st-muted: #64748b;
   --st-line: #e2e8f0;
-  --st-bg: #f8fafc;
-  --st-surface: #ffffff;
-  --st-cream: #fffef7;
+  --st-bg: var(--hw-cream);
+  --st-surface: var(--hw-cream);
+  --st-cream: var(--hw-cream);
   --st-gradient: linear-gradient(120deg, #c41230 0%, #9f1239 28%, #1d4ed8 72%, #2563eb 100%);
   --st-radius-sm: 10px;
   --st-radius: 14px;
@@ -37,7 +37,7 @@
   background:
     radial-gradient(ellipse 70% 45% at 8% 0%, rgba(196, 18, 48, 0.07), transparent 55%),
     radial-gradient(ellipse 55% 40% at 92% 8%, rgba(29, 78, 216, 0.06), transparent 50%),
-    linear-gradient(180deg, #fff 0%, var(--st-bg) 42%, #fff 100%);
+    linear-gradient(180deg, var(--hw-cream) 0%, var(--st-bg) 42%, var(--hw-cream) 100%);
   color: var(--st-ink);
   font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
 }
@@ -354,7 +354,7 @@
   padding: 0.7rem 0.55rem 0.8rem;
   border: 1px solid rgba(15, 45, 74, 0.1);
   border-radius: 0 0 1.15rem 1.15rem;
-  background: #ffffff;
+  background: var(--hw-cream);
   box-shadow: 0 28px 56px rgba(15, 45, 74, 0.28);
   -webkit-overflow-scrolling: touch;
   animation: st-search-panel-in 160ms ease-out;
@@ -579,7 +579,7 @@
   background:
     radial-gradient(ellipse at 100% 0%, rgba(196, 18, 48, 0.06), transparent 55%),
     linear-gradient(135deg, rgba(15, 45, 74, 0.03) 0%, transparent 48%),
-    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    linear-gradient(180deg, var(--hw-cream) 0%, var(--hw-cream) 100%);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.95) inset,
     0 16px 40px rgba(15, 45, 74, 0.08);
@@ -713,7 +713,7 @@
   border-radius: 1.35rem;
   overflow: hidden;
   background:
-    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    linear-gradient(180deg, var(--hw-cream) 0%, var(--hw-cream) 100%);
   text-decoration: none;
   color: inherit;
   box-shadow:
@@ -800,7 +800,7 @@
   border-radius: 1.2rem;
   background:
     linear-gradient(165deg, rgba(196, 18, 48, 0.035), transparent 42%),
-    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    linear-gradient(180deg, var(--hw-cream) 0%, var(--hw-cream) 100%);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.9) inset,
     0 16px 40px rgba(15, 45, 74, 0.08);
@@ -909,7 +909,7 @@
   padding: 0.35rem 0.55rem;
   border: 1px solid rgba(196, 18, 48, 0.2);
   border-radius: 999px;
-  background: #fff;
+  background: var(--hw-cream);
   color: var(--st-ink);
   font: inherit;
   font-size: 0.78rem;
@@ -979,7 +979,7 @@
   padding: 0.45rem 0.7rem;
   border: 1px solid rgba(15, 45, 74, 0.12);
   border-radius: 999px;
-  background: #fff;
+  background: var(--hw-cream);
   color: var(--st-ink);
   font: inherit;
   font-size: 0.82rem;
@@ -1024,7 +1024,7 @@
   font: inherit;
   font-size: 0.92rem;
   color: var(--st-ink);
-  background: #fff;
+  background: var(--hw-cream);
   transition: border-color var(--st-ease), box-shadow var(--st-ease);
 }
 
@@ -1078,7 +1078,7 @@
   padding: 0.7rem 1.05rem;
   border: 1px solid rgba(15, 45, 74, 0.1);
   border-radius: var(--st-pill);
-  background: #fff;
+  background: var(--hw-cream);
   font: inherit;
   font-weight: 700;
   font-size: 0.92rem;
@@ -1133,7 +1133,7 @@
   font: inherit;
   font-weight: 600;
   color: var(--st-ink);
-  background: #fff;
+  background: var(--hw-cream);
 }
 
 /* —— Event grid & cards —— */
@@ -1152,7 +1152,7 @@
   height: 100%;
   border: 1px solid rgba(15, 45, 74, 0.08);
   border-radius: 1.2rem;
-  background: #fff;
+  background: var(--hw-cream);
   text-decoration: none;
   color: inherit;
   overflow: hidden;
@@ -1516,7 +1516,7 @@
   border: 1px solid rgba(15, 45, 74, 0.08);
   border-radius: 1.2rem;
   overflow: hidden;
-  background: #fff;
+  background: var(--hw-cream);
   text-decoration: none;
   color: inherit;
   box-shadow:
@@ -1721,7 +1721,7 @@
   padding: 0.55rem 0.85rem;
   border: 1px solid rgba(15, 45, 74, 0.1);
   border-radius: 999px;
-  background: #fff;
+  background: var(--hw-cream);
   font-size: 0.88rem;
   font-weight: 600;
   color: #475569;
@@ -1733,7 +1733,7 @@
 /* —— Skeletons —— */
 .st-skeleton {
   border-radius: var(--st-radius-lg);
-  background: linear-gradient(90deg, #eef2f7 0%, #f8fafc 45%, #eef2f7 100%);
+  background: linear-gradient(90deg, var(--hw-cream) 0%, var(--hw-cream) 45%, var(--hw-cream) 100%);
   background-size: 200% 100%;
   animation: st-shimmer 1.2s ease-in-out infinite;
 }
@@ -1829,7 +1829,7 @@
 }
 
 .st-btn--ghost {
-  background: #fff;
+  background: var(--hw-cream);
   border: 1px solid var(--st-line);
   color: var(--st-muted);
 }
@@ -2097,7 +2097,7 @@
   padding: 1.2rem;
   border: 1px solid var(--st-line);
   border-radius: var(--st-radius-lg);
-  background: #fff;
+  background: var(--hw-cream);
   box-shadow: var(--st-shadow);
 }
 
@@ -2142,7 +2142,7 @@
   padding: 1.15rem 1.2rem;
   border: 1px solid var(--st-line);
   border-radius: var(--st-radius-lg);
-  background: #fff;
+  background: var(--hw-cream);
   transition: border-color var(--st-ease), box-shadow var(--st-ease);
 }
 
@@ -2228,7 +2228,7 @@
   appearance: none;
   border: 1px solid var(--st-line);
   border-radius: var(--st-pill);
-  background: #fff;
+  background: var(--hw-cream);
   color: var(--st-muted);
   font-weight: 600;
   font-size: 0.88rem;
@@ -2251,7 +2251,7 @@
 .sports-tickets-guest-card {
   padding: 1rem 1.1rem;
   margin-bottom: 0.75rem;
-  background: #fff;
+  background: var(--hw-cream);
   border: 1px solid var(--st-line);
   border-radius: var(--st-radius);
 }
@@ -2299,7 +2299,7 @@
   gap: 1rem;
   align-items: flex-start;
   padding: 1.15rem 1.2rem;
-  background: #fff;
+  background: var(--hw-cream);
   border: 1px solid var(--st-line);
   border-radius: var(--st-radius);
 }
@@ -2353,7 +2353,7 @@
   border: 1px solid rgba(15, 45, 74, 0.08);
   border-radius: 1.15rem;
   overflow: hidden;
-  background: #fff;
+  background: var(--hw-cream);
   text-decoration: none;
   color: inherit;
   box-shadow:
@@ -2497,7 +2497,7 @@
     overflow: auto;
     padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
     border-radius: 18px 18px 0 0;
-    background: #fff;
+    background: var(--hw-cream);
     box-shadow: 0 -12px 40px rgba(15, 23, 42, 0.18);
     transform: translateY(110%);
     transition: transform 0.28s ease;

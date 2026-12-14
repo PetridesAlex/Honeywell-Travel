@@ -1,6 +1,6 @@
 .contact-page {
   min-height: 100vh;
-  background: #f8f9fa;
+  background: var(--hw-cream);
 }
 
 /* Hero Section */
@@ -77,7 +77,7 @@
 }
 
 .contact-info-card {
-  background: white;
+  background: var(--hw-cream);
   padding: 2.5rem 2rem;
   border-radius: 20px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
@@ -178,7 +178,7 @@
 
 /* Contact Form Section */
 .contact-form-section {
-  background: white;
+  background: var(--hw-cream);
   padding: 3rem;
   border-radius: 20px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
@@ -248,7 +248,7 @@
   font-size: 1rem;
   font-family: inherit;
   transition: all 0.3s ease;
-  background: #f9fafb;
+  background: var(--hw-cream);
   color: #1a1a2e;
 }
 
@@ -261,7 +261,7 @@
 .form-group textarea:focus {
   outline: none;
   border-color: #C41230;
-  background: white;
+  background: var(--hw-cream);
   box-shadow: 0 0 0 4px rgba(196, 18, 48, 0.1);
   transform: translateY(-1px);
 }

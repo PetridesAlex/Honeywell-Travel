@@ -1,5 +1,5 @@
 .honeymoon-calendar-page {
-  background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+  background: linear-gradient(180deg, var(--hw-cream) 0%, var(--hw-cream) 100%);
   min-height: 100vh;
   padding-bottom: 4rem;
 }
@@ -89,7 +89,7 @@
 }
 
 .honeymoon-month-card {
-  background: #ffffff;
+  background: var(--hw-cream);
   border-radius: 24px;
   padding: 0;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1),

@@ -1,6 +1,6 @@
 .blog-post-page {
   min-height: 100vh;
-  background: #ffffff;
+  background: var(--hw-cream);
 }
 
 /* Blog Post Hero */
@@ -124,7 +124,7 @@
 
 /* Blog Post Content */
 .blog-post-content {
-  background: white;
+  background: var(--hw-cream);
 }
 
 .blog-post-body {
@@ -223,7 +223,7 @@
 }
 
 .related-post-card {
-  background: white;
+  background: var(--hw-cream);
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);

@@ -1,7 +1,7 @@
 .gallery-page {
   min-height: 60vh;
   padding: 4rem 0;
-  background: #f8f9fa;
+  background: var(--hw-cream);
 }
 
 .gallery-container {

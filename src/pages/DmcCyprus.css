@@ -1,10 +1,10 @@
 /* DMC Cyprus – Destination Management Company */
-/* Brand: Primary Red #c41230, white background */
+/* Brand: Primary Red #c41230, var(--hw-cream) background */
 
 .dmc-page {
   --dmc-red: #c41230;
   --dmc-red-dark: #9e0e26;
-  background: #fff;
+  background: var(--hw-cream);
   color: #1a1a1a;
   overflow-x: hidden;
   font-family: "Poppins", "Montserrat", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -123,7 +123,7 @@ html { scroll-behavior: auto; }
 }
 
 .dmc-btn-white {
-  background: #fff;
+  background: var(--hw-cream);
   color: var(--dmc-red);
   border-color: #fff;
 }
@@ -160,7 +160,7 @@ html { scroll-behavior: auto; }
 
 /* ---------- ABOUT ---------- */
 .dmc-about {
-  background: #fff;
+  background: var(--hw-cream);
 }
 
 .dmc-about-lead {
@@ -193,7 +193,7 @@ html { scroll-behavior: auto; }
   border-radius: 999px;
   background:
     radial-gradient(circle at 0% 0%, rgba(248, 250, 252, 0.96), rgba(226, 232, 240, 0.98)),
-    linear-gradient(135deg, #f9fafb 0%, #e5e7eb 40%, #f3f4f6 100%);
+    linear-gradient(135deg, var(--hw-cream) 0%, #e5e7eb 40%, #f3f4f6 100%);
   box-shadow:
     0 10px 24px rgba(15, 23, 42, 0.12),
     0 0 0 1px rgba(209, 213, 219, 0.9);
@@ -219,7 +219,7 @@ html { scroll-behavior: auto; }
 
 /* ---------- SERVICES GRID ---------- */
 .dmc-services {
-  background: #f8f9fa;
+  background: var(--hw-cream);
 }
 
 .dmc-services-grid {
@@ -231,7 +231,7 @@ html { scroll-behavior: auto; }
 .dmc-service-card {
   background:
     radial-gradient(circle at 0% 0%, rgba(248, 250, 252, 0.96), rgba(226, 232, 240, 0.98)),
-    linear-gradient(135deg, #ffffff 0%, #f9fafb 40%, #eef2ff 100%);
+    linear-gradient(135deg, var(--hw-cream) 0%, var(--hw-cream) 40%, #eef2ff 100%);
   padding: 1.5rem 1.6rem;
   border-radius: 12px;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
@@ -257,7 +257,7 @@ html { scroll-behavior: auto; }
   box-shadow: 0 8px 24px rgba(196, 18, 48, 0.08);
   transform: translateY(-2px);
   border-color: rgba(196, 18, 48, 0.28);
-  background: linear-gradient(135deg, #ffffff 0%, #fff7f7 100%);
+  background: linear-gradient(135deg, var(--hw-cream) 0%, #fff7f7 100%);
 }
 
 .dmc-service-card.is-open {
@@ -265,7 +265,7 @@ html { scroll-behavior: auto; }
   border-color: rgba(196, 18, 48, 0.3);
   background:
     radial-gradient(circle at 0% 0%, rgba(254, 242, 242, 0.98), rgba(254, 226, 226, 0.98)),
-    linear-gradient(135deg, #ffffff 0%, #fff7f7 40%, #fee2e2 100%);
+    linear-gradient(135deg, var(--hw-cream) 0%, #fff7f7 40%, #fee2e2 100%);
 }
 
 .dmc-service-card::after {
@@ -352,7 +352,7 @@ html { scroll-behavior: auto; }
   background:
     radial-gradient(circle at 0% 0%, rgba(239, 246, 255, 0.95), transparent 55%),
     radial-gradient(circle at 100% 100%, rgba(254, 242, 242, 0.9), transparent 55%),
-    linear-gradient(135deg, #f9fafb 0%, #e5e7eb 40%, #f3f4f6 100%);
+    linear-gradient(135deg, var(--hw-cream) 0%, #e5e7eb 40%, #f3f4f6 100%);
 }
 
 .dmc-cards-grid {
@@ -362,7 +362,7 @@ html { scroll-behavior: auto; }
 }
 
 .dmc-city-card {
-  background: #f8f9fa;
+  background: var(--hw-cream);
   padding: 0;
   border-radius: 8px;
   border: 1px solid rgba(0, 0, 0, 0.06);
@@ -410,7 +410,7 @@ html { scroll-behavior: auto; }
 
 /* ---------- WHY PARTNER ---------- */
 .dmc-why {
-  background: #f8f9fa;
+  background: var(--hw-cream);
 }
 
 .dmc-why-grid {
@@ -420,7 +420,7 @@ html { scroll-behavior: auto; }
 }
 
 .dmc-why-card {
-  background: #fff;
+  background: var(--hw-cream);
   padding: 1.5rem 1.25rem;
   border-radius: 8px;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
@@ -462,7 +462,7 @@ html { scroll-behavior: auto; }
 
 /* ---------- FORM ---------- */
 .dmc-form-section {
-  background: #fff;
+  background: var(--hw-cream);
 }
 
 .dmc-form-container {

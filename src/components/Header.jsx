@@ -331,17 +331,6 @@ function Header() {
               <span className="header-build-trip-icon">→</span>
             </Link>
 
-            <Link
-              to="/flight-tickets/"
-              className="header-flight-tickets"
-              onClick={() => {
-                window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
-              }}
-            >
-              <span className="header-flight-tickets-icon" aria-hidden>✈</span>
-              <span className="header-flight-tickets-text">{t('header.flightTickets')}</span>
-            </Link>
-
             {sportsTicketsEnabled ? (
               <Link
                 to="/sports-tickets"
@@ -565,11 +554,6 @@ function Header() {
                 <Link to="/build-your-trip" className="mobile-link mobile-build-trip" onClick={handleMobileNavClick('/build-your-trip')}>
                   <span>{t('header.buildYourTrip')}</span>
                   <span className="mobile-build-trip-icon">→</span>
-                </Link>
-                <Link to="/flight-tickets/" className="mobile-link mobile-flight-tickets" onClick={handleMobileNavClick('/flight-tickets/')}>
-                  <span className="mobile-flight-tickets-icon" aria-hidden>✈</span>
-                  <span>{t('header.flightTickets')}</span>
-                  <span className="mobile-flight-tickets-arrow">→</span>
                 </Link>
                 {sportsTicketsEnabled ? (
                   <Link to="/sports-tickets" className="mobile-link mobile-flight-tickets" onClick={handleMobileNavClick('/sports-tickets')}>

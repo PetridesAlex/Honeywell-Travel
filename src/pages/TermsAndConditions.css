@@ -89,7 +89,7 @@
   position: relative;
   overflow: hidden;
   background:
-    linear-gradient(180deg, rgba(255, 252, 248, 0.98), #fff 28%);
+    linear-gradient(180deg, rgba(255, 252, 248, 0.98), var(--hw-cream) 28%);
   border: 1px solid rgba(127, 29, 29, 0.08);
   border-radius: 22px;
   box-shadow:

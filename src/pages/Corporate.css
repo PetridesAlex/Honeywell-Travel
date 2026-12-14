@@ -1,7 +1,7 @@
 .corporate-page {
   width: 100%;
   min-height: 100vh;
-  background: #ffffff;
+  background: var(--hw-cream);
 }
 
 /* Hero Section */
@@ -205,7 +205,7 @@
 /* CWT Section */
 .cwt-section {
   padding: 5rem 0;
-  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  background: linear-gradient(135deg, var(--hw-cream) 0%, var(--hw-cream) 100%);
 }
 
 .cwt-content {
@@ -325,7 +325,7 @@
 /* What We Do Section */
 .what-we-do-section {
   padding: 5rem 0;
-  background: linear-gradient(180deg, #fafbfc 0%, #ffffff 30%, #f8f9fa 100%);
+  background: linear-gradient(180deg, var(--hw-cream) 0%, var(--hw-cream) 30%, var(--hw-cream) 100%);
 }
 
 .what-we-do-content {
@@ -379,7 +379,7 @@
 }
 
 .services-list {
-  background: #ffffff;
+  background: var(--hw-cream);
   padding: 2.25rem 2.5rem;
   border-radius: 16px;
   border: 1px solid #e5e7eb;
@@ -409,7 +409,7 @@
   position: relative;
   line-height: 1.5;
   font-size: 0.95rem;
-  background: #f9fafb;
+  background: var(--hw-cream);
   border-radius: 10px;
   border: 1px solid #f3f4f6;
   transition: background 0.2s ease, border-color 0.2s ease;
@@ -434,7 +434,7 @@
 /* Extra Services Section */
 .extra-services-section {
   padding: 5rem 0;
-  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  background: linear-gradient(135deg, var(--hw-cream) 0%, var(--hw-cream) 100%);
 }
 
 .section-title {
@@ -477,7 +477,7 @@
 }
 
 .extra-service-card {
-  background: white;
+  background: var(--hw-cream);
   padding: 3rem;
   border-radius: 20px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
@@ -513,7 +513,7 @@
 /* Incentive Section */
 .incentive-section {
   padding: 5rem 0;
-  background: #ffffff;
+  background: var(--hw-cream);
 }
 
 .incentive-content {
@@ -641,7 +641,7 @@
 .cta-button {
   display: inline-block;
   padding: 1.2rem 3rem;
-  background: white;
+  background: var(--hw-cream);
   color: #C41230;
   text-decoration: none;
   border-radius: 50px;
@@ -656,7 +656,7 @@
 .cta-button:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
-  background: #f8f9fa;
+  background: var(--hw-cream);
 }
 
 /* Animations */
@@ -799,7 +799,7 @@
 /* Exotic Destinations Section */
 .exotic-destinations-section {
   padding: 5rem 0;
-  background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+  background: linear-gradient(180deg, var(--hw-cream) 0%, var(--hw-cream) 100%);
   position: relative;
   overflow: hidden;
 }
@@ -991,7 +991,7 @@
 }
 
 .quote-modal {
-  background: white;
+  background: var(--hw-cream);
   border-radius: 24px;
   padding: 2.5rem;
   max-width: 600px;
@@ -1080,7 +1080,7 @@
   font-size: 1rem;
   font-family: inherit;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  background: #f8fafc;
+  background: var(--hw-cream);
   color: #1a1a1a;
 }
 
@@ -1088,7 +1088,7 @@
 .form-group textarea:focus {
   outline: none;
   border-color: #C41230;
-  background: white;
+  background: var(--hw-cream);
   box-shadow: 0 0 0 4px rgba(196, 18, 48, 0.1);
 }
 

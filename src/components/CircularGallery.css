@@ -7,7 +7,7 @@
   background:
     radial-gradient(circle at 14% 14%, rgba(227, 30, 36, 0.11), transparent 34%),
     radial-gradient(circle at 88% 78%, rgba(9, 72, 126, 0.14), transparent 42%),
-    linear-gradient(180deg, #f9fbfe 0%, #eef3f9 100%);
+    linear-gradient(180deg, var(--hw-cream) 0%, var(--hw-cream) 100%);
 }
 
 .circular-gallery-header {

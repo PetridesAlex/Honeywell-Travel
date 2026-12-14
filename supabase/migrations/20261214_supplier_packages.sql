@@ -73,3 +73,9 @@ $$;
 
 revoke all on function public.supplier_package_suppressed_ids() from public;
 grant execute on function public.supplier_package_suppressed_ids() to anon, authenticated;
+
+-- The public website reads with the anon key. Without this grant it
+-- keeps showing the old static catalogue.
+grant select on public.supplier_packages to anon, authenticated;
+
+notify pgrst, 'reload schema';

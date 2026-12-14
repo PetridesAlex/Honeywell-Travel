@@ -1,6 +1,6 @@
 .our-world-page {
   min-height: 100vh;
-  background: #ffffff;
+  background: var(--hw-cream);
 }
 
 .container {
@@ -152,7 +152,7 @@
 /* Introduction Section */
 .section-introduction {
   padding: 6rem 0;
-  background: #ffffff;
+  background: var(--hw-cream);
 }
 
 .introduction-content {
@@ -327,7 +327,7 @@
   background:
     radial-gradient(circle at top left, rgba(248, 250, 252, 0.85), transparent 55%),
     radial-gradient(circle at bottom right, rgba(226, 232, 240, 0.95), transparent 55%),
-    linear-gradient(135deg, #f1f5f9 0%, #e5e7eb 40%, #f9fafb 100%);
+    linear-gradient(135deg, #f1f5f9 0%, #e5e7eb 40%, var(--hw-cream) 100%);
   position: relative;
   overflow: hidden;
 }
@@ -399,7 +399,7 @@
 .award-card {
   background:
     radial-gradient(circle at 0% 0%, rgba(248, 250, 252, 0.96), rgba(226, 232, 240, 0.98)),
-    linear-gradient(135deg, #ffffff 0%, #f9fafb 35%, #e5e7eb 100%);
+    linear-gradient(135deg, var(--hw-cream) 0%, var(--hw-cream) 35%, #e5e7eb 100%);
   padding: 1.4rem 1.6rem 1.5rem 1.4rem;
   border-radius: 18px;
   display: flex;
@@ -550,7 +550,7 @@
 /* Team Section */
 .section-team {
   padding: 6rem 0;
-  background: #ffffff;
+  background: var(--hw-cream);
 }
 
 .team-grid {
@@ -561,7 +561,7 @@
 }
 
 .team-card {
-  background: #ffffff;
+  background: var(--hw-cream);
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
@@ -646,7 +646,7 @@
 /* Blog Section */
 .section-blog {
   padding: 6rem 0;
-  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  background: linear-gradient(135deg, var(--hw-cream) 0%, var(--hw-cream) 100%);
 }
 
 .blog-grid {
@@ -657,7 +657,7 @@
 }
 
 .blog-card {
-  background: #ffffff;
+  background: var(--hw-cream);
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
@@ -755,7 +755,7 @@
 }
 
 .section-gallery-traveling .section-heading::after {
-  background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0.5) 100%);
+  background: linear-gradient(90deg, var(--hw-cream) 0%, rgba(255, 255, 255, 0.5) 100%);
 }
 
 .travel-slider {
@@ -853,7 +853,7 @@
 }
 
 .slider-dot.active {
-  background: #ffffff;
+  background: var(--hw-cream);
   border-color: #ffffff;
   width: 32px;
   border-radius: 6px;
@@ -862,13 +862,13 @@
 /* Contact Form Section */
 .section-contact-form {
   padding: 6rem 0;
-  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  background: linear-gradient(135deg, var(--hw-cream) 0%, var(--hw-cream) 100%);
 }
 
 .contact-form {
   max-width: 800px;
   margin: 3rem auto 0;
-  background: #ffffff;
+  background: var(--hw-cream);
   padding: 3rem;
   border-radius: 20px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
@@ -909,14 +909,14 @@
   font-size: 1rem;
   font-family: inherit;
   transition: all 0.3s ease;
-  background: #fafafa;
+  background: var(--hw-cream);
   color: #1a1a2e;
 }
 
 .form-input:focus {
   outline: none;
   border-color: #C41230;
-  background: #ffffff;
+  background: var(--hw-cream);
   box-shadow: 0 0 0 4px rgba(196, 18, 48, 0.1);
   transform: translateY(-1px);
 }

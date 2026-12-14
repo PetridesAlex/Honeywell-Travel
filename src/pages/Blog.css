@@ -1,6 +1,6 @@
 .blog-page {
   min-height: 100vh;
-  background: #f8f9fa;
+  background: var(--hw-cream);
 }
 
 /* Blog Hero Section */
@@ -67,7 +67,7 @@
   border-radius: 50px;
   font-size: 0.95rem;
   font-weight: 600;
-  background: white;
+  background: var(--hw-cream);
   color: #374151;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -75,7 +75,7 @@
 }
 
 .category-btn:hover:not(.active) {
-  background: #f9fafb;
+  background: var(--hw-cream);
   border-color: #C41230;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(196, 18, 48, 0.15);
@@ -98,7 +98,7 @@
 
 /* Blog Card */
 .blog-card {
-  background: white;
+  background: var(--hw-cream);
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);

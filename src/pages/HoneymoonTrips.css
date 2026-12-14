@@ -117,7 +117,7 @@
   max-width: 760px;
   max-height: min(92vh, 720px);
   overflow-y: auto;
-  background: #ffffff;
+  background: var(--hw-cream);
   border-radius: 20px;
   padding: 2rem;
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
@@ -197,7 +197,7 @@
   padding: 0.85rem 2rem 0.85rem 0.75rem;
   font-size: 0.88rem;
   outline: none;
-  background-color: #ffffff;
+  background-color: var(--hw-cream);
   cursor: pointer;
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23374151' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
@@ -522,7 +522,7 @@
   padding: 1rem 1.25rem;
   font-size: 1rem;
   outline: none;
-  background: #ffffff;
+  background: var(--hw-cream);
   transition: all 0.3s ease;
   font-family: inherit;
   color: #111827;
@@ -544,7 +544,7 @@
 .honeymoon-request-form textarea:hover,
 .honeymoon-request-form select:hover {
   border-color: #d1d5db;
-  background: #f9fafb;
+  background: var(--hw-cream);
 }
 
 .honeymoon-request-form input:focus,
@@ -552,7 +552,7 @@
 .honeymoon-request-form select:focus {
   border-color: #D52B2B;
   box-shadow: 0 0 0 4px rgba(213, 43, 43, 0.08);
-  background: #ffffff;
+  background: var(--hw-cream);
   transform: translateY(-1px);
 }
 
@@ -574,7 +574,7 @@
   left: 0;
   right: 0;
   margin-top: 0.5rem;
-  background: #ffffff;
+  background: var(--hw-cream);
   border: 2px solid #e5e7eb;
   border-radius: 12px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
@@ -602,7 +602,7 @@
 }
 
 .destination-option:hover {
-  background-color: #f9fafb;
+  background-color: var(--hw-cream);
   color: #D52B2B;
   padding-left: 1.5rem;
 }
@@ -618,7 +618,7 @@
   text-align: center;
   font-style: italic;
   border-top: 1px solid #f3f4f6;
-  background: #f9fafb;
+  background: var(--hw-cream);
 }
 
 .phone-input-wrapper {
@@ -639,7 +639,7 @@
   padding: 0.85rem 1rem;
   font-size: 0.9rem;
   outline: none;
-  background: #ffffff;
+  background: var(--hw-cream);
   transition: all 0.3s ease;
   cursor: pointer;
   appearance: none;
@@ -652,13 +652,13 @@
 
 .country-code-select:hover {
   border-color: #d1d5db;
-  background: #f9fafb;
+  background: var(--hw-cream);
 }
 
 .country-code-select:focus {
   border-color: #D52B2B;
   box-shadow: 0 0 0 3px rgba(213, 43, 43, 0.1);
-  background-color: #ffffff;
+  background-color: var(--hw-cream);
   transform: translateY(-1px);
 }
 

@@ -174,7 +174,7 @@
   font-size: 0.95rem;
   font-family: inherit;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  background: #ffffff;
+  background: var(--hw-cream);
   color: #111827;
   cursor: pointer;
   appearance: none;
@@ -190,13 +190,13 @@
   background-image: none;
   padding-right: 1rem;
   cursor: text;
-  background-color: #ffffff;
+  background-color: var(--hw-cream);
 }
 
 .booking-form .filter-group select:hover,
 .booking-form .filter-group input:hover {
   border-color: #C41230;
-  background-color: #ffffff;
+  background-color: var(--hw-cream);
   box-shadow: 0 6px 14px rgba(196, 18, 48, 0.14);
 }
 
@@ -205,12 +205,12 @@
   outline: none;
   border-color: #C41230;
   box-shadow: 0 0 0 3px rgba(196, 18, 48, 0.16), 0 6px 18px rgba(196, 18, 48, 0.2);
-  background-color: #ffffff;
+  background-color: var(--hw-cream);
 }
 
 .booking-form .filter-group select option {
   padding: 0.5rem 1rem;
-  background: #ffffff;
+  background: var(--hw-cream);
   color: #1f2937;
 }
 
@@ -263,7 +263,7 @@
 .booking-form .clear-btn {
   width: auto;
   padding: 1rem 2.25rem;
-  background: #ffffff;
+  background: var(--hw-cream);
   color: #C41230;
   border: 2px solid #C41230;
   border-radius: 999px;
@@ -398,7 +398,7 @@
 }
 
 .package-card {
-  background: #ffffff;
+  background: var(--hw-cream);
   border: 1px solid #e2e8f0;
   border-radius: 16px;
   padding: 1.4rem;

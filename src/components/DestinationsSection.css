@@ -1,6 +1,6 @@
 .destinations-section {
   padding: 4rem 0;
-  background: #f8f9fa;
+  background: var(--hw-cream);
 }
 
 .destinations-container {
@@ -23,7 +23,7 @@
 }
 
 .destination-card {
-  background: white;
+  background: var(--hw-cream);
   padding: 2rem;
   border-radius: 15px;
   text-align: center;
