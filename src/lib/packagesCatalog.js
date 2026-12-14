@@ -1,11 +1,12 @@
 import { isPackageVisible, travelPackages } from '../data/packages'
 import { packageBelongsToCategory } from '../utils/categoryI18n'
-import {
-  fetchPublishedCmsPackages,
-  fetchSuppressedCmsLegacyIds,
-  isPackagesCmsSchemaMissing
-} from './packagesCms'
+import { hasUpcomingPackageDepartures } from '../utils/packageDepartureDates'
 import { isSupabaseConfigured } from './supabase'
+import {
+  fetchPublishedSupplierPackages,
+  fetchSuppressedSupplierLegacyIds,
+  isSupplierSchemaMissing
+} from './supplierPackages'
 import { sortPackagesByLeadPriceAsc } from '../utils/packageLeadPrice'
 
 let cache = null
@@ -56,6 +57,60 @@ export function applyStaticScheduleOverlay(mergedPkg, staticPkg) {
     _cmsId: mergedPkg._cmsId,
     _cmsUpdatedAt: mergedPkg._cmsUpdatedAt,
   }
+}
+
+/** Supplier rows skip the frozen Top Kinisis id allowlist. Past departures still drop off. */
+export function isLiveSupplierPackageVisible(pkg) {
+  return (
+    Boolean(pkg) &&
+    !pkg.hidden &&
+    pkg.details?.packageStatus !== 'completed' &&
+    hasUpcomingPackageDepartures(pkg)
+  )
+}
+
+/**
+ * Static packages stay until a supplier row replaces or suppresses them.
+ * New Top Kinisis ids are not required to be in the hardcoded allowlist.
+ */
+export function mergeStaticWithSupplier(staticList, supplierPackages, suppressedLegacyIds = []) {
+  const suppressed = new Set((suppressedLegacyIds || []).map((id) => Number(id)))
+  const supplierLegacy = new Set()
+  const supplierTk = new Set()
+
+  for (const pkg of supplierPackages || []) {
+    if (pkg?.id != null) supplierLegacy.add(Number(pkg.id))
+    const tkId = Number(pkg?.details?.topKinisisPackageId)
+    if (tkId) supplierTk.add(tkId)
+  }
+
+  const kept = []
+  for (const pkg of staticList || []) {
+    const id = Number(pkg.id)
+    const tkId = Number(pkg?.details?.topKinisisPackageId)
+    if (suppressed.has(id)) continue
+    if (supplierLegacy.has(id) || (tkId && supplierTk.has(tkId))) continue
+    kept.push(pkg)
+  }
+
+  const live = []
+  for (const pkg of supplierPackages || []) {
+    if (suppressed.has(Number(pkg.id))) continue
+    if (!isLiveSupplierPackageVisible(pkg)) continue
+    live.push(pkg)
+  }
+
+  const byKey = new Map()
+  for (const pkg of [...kept, ...live]) {
+    const tkId = Number(pkg?.details?.topKinisisPackageId)
+    const key = tkId
+      ? `tk:${tkId}`
+      : `${String(pkg.destination || '').trim().toLowerCase()}|${String(pkg.title || '').trim().toLowerCase()}`
+    const existing = byKey.get(key)
+    if (!existing || Number(pkg.id) > Number(existing.id)) byKey.set(key, pkg)
+  }
+
+  return sortPackagesByLeadPriceAsc([...byKey.values()])
 }
 
 export function mergeStaticWithCms(staticList, cmsList, suppressedIds = []) {
@@ -138,29 +193,23 @@ export async function loadMergedPackages({ force = false } = {}) {
   const thisPromise = (async () => {
     const staticList = staticVisiblePackages()
 
-    // CMS sync paused — static catalogue only (faster iteration). Re-enable merge later.
-    cache = staticList
-    cacheAt = Date.now()
-    return cache
-
-    /* Original CMS merge logic — re-enable when ready to synchronise
+    // Staff CMS stays paused. Supplier snapshots are the live Top Kinisis feed.
     if (!isSupabaseConfigured) {
       cache = staticList
       cacheAt = Date.now()
       return cache
     }
-    */
 
     try {
       const [publishedResult, suppressedResult] = await Promise.all([
-        fetchPublishedCmsPackages(),
-        fetchSuppressedCmsLegacyIds()
+        fetchPublishedSupplierPackages(),
+        fetchSuppressedSupplierLegacyIds()
       ])
 
       if (publishedResult.error) {
-        if (!isPackagesCmsSchemaMissing(publishedResult.error)) {
+        if (!isSupplierSchemaMissing(publishedResult.error)) {
           console.warn(
-            'Package CMS load failed, using static catalog:',
+            'Supplier package load failed, using static catalog:',
             publishedResult.error.message
           )
         }
@@ -169,7 +218,9 @@ export async function loadMergedPackages({ force = false } = {}) {
         return cache
       }
 
-      const suppressedIds = suppressedResult.error ? [] : suppressedResult.data || []
+      const suppressedIds = suppressedResult.error || isSupplierSchemaMissing(suppressedResult.error)
+        ? []
+        : suppressedResult.data || []
       const data = publishedResult.data || []
 
       if (!data.length && !suppressedIds.length) {
@@ -178,11 +229,11 @@ export async function loadMergedPackages({ force = false } = {}) {
         return cache
       }
 
-      cache = mergeStaticWithCms(staticList, data, suppressedIds)
+      cache = mergeStaticWithSupplier(staticList, data, suppressedIds)
       cacheAt = Date.now()
       return cache
     } catch (err) {
-      console.warn('Package CMS load failed, using static catalog:', err)
+      console.warn('Supplier package load failed, using static catalog:', err)
       cache = staticList
       cacheAt = Date.now()
       return cache

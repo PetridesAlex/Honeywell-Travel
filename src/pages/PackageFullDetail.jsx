@@ -1076,6 +1076,7 @@ function PackageFullDetail() {
   const navigate = useNavigate()
   const { t, i18n } = useTranslation()
   const [pkg, setPkg] = useState(() => getPackageById(id))
+  const [lookupSettled, setLookupSettled] = useState(() => Boolean(getPackageById(id)))
   const [activeTab, setActiveTab] = useState('price')
   const [tabIndicator, setTabIndicator] = useState({ left: 0, width: 0, ready: false })
   const [hotelSelections, setHotelSelections] = useState({})
@@ -1179,13 +1180,19 @@ function PackageFullDetail() {
     let cancelled = false
     const fallback = getPackageById(id)
     setPkg(fallback)
+    setLookupSettled(Boolean(fallback))
 
     const refresh = (force = true) => {
       getMergedPackageById(id, { force }).then((merged) => {
         if (!cancelled) {
+          const live = merged || fallback
           const staticPkg = getPackageById(id)
-          setPkg(applyStaticScheduleOverlay(merged || fallback, staticPkg) || fallback)
+          const supplierOwned = live?.details?.source === 'topkinisis' || live?._supplierId
+          setPkg(supplierOwned ? live : applyStaticScheduleOverlay(live, staticPkg) || fallback)
+          setLookupSettled(true)
         }
+      }).catch(() => {
+        if (!cancelled) setLookupSettled(true)
       })
 
       loadMergedPackages({ force }).then((all) => {
@@ -1270,6 +1277,10 @@ function PackageFullDetail() {
       window.removeEventListener('keydown', onKeyDown)
     }
   }, [showGalleryViewer, heroGalleryImages.length])
+
+  if (!pkg && !lookupSettled) {
+    return null
+  }
 
   if (!pkg) {
     return (

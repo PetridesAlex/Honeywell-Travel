@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { getPackagesByCategory } from '../data/packages'
-import { categoryToSlug, getCategoryLabel } from '../utils/categoryI18n'
+import { getPackagesByCategory, getVisiblePackages } from '../data/packages'
+import { loadMergedPackages } from '../lib/packagesCatalog'
+import { categoryToSlug, getCategoryLabel, packageBelongsToCategory } from '../utils/categoryI18n'
 import { getPackageLeadPrice } from '../utils/packageLeadPrice'
 import { mapPackagesToModalCards } from '../utils/modalCardFromPackage'
 import { packageCardImageUrl } from '../utils/packageCardImage'
@@ -62,10 +63,27 @@ if (defaultPopularCategory) {
 function PopularPackagesSection() {
   const { t, i18n } = useTranslation()
   const trackRef = useRef(null)
-  const popularCategories = useMemo(() => getAvailablePopularCategories(), [])
+  const [catalog, setCatalog] = useState(() => getVisiblePackages())
+  const popularCategories = useMemo(
+    () =>
+      PREFERRED_POPULAR_CATEGORIES.filter((category) =>
+        catalog.some((pkg) => packageBelongsToCategory(pkg, category))
+      ),
+    [catalog]
+  )
   const [selectedCategory, setSelectedCategory] = useState(
     () => popularCategories[0] || defaultPopularCategory
   )
+
+  useEffect(() => {
+    let cancelled = false
+    loadMergedPackages().then((list) => {
+      if (!cancelled) setCatalog(list)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   useEffect(() => {
     if (!popularCategories.includes(selectedCategory) && popularCategories[0]) {
@@ -74,8 +92,12 @@ function PopularPackagesSection() {
   }, [popularCategories, selectedCategory])
 
   const packagesForCategory = useMemo(
-    () => getSortedCategoryPackages(selectedCategory),
-    [selectedCategory]
+    () =>
+      catalog
+        .filter((pkg) => packageBelongsToCategory(pkg, selectedCategory))
+        .slice()
+        .sort((a, b) => getLeadPrice(a) - getLeadPrice(b)),
+    [catalog, selectedCategory]
   )
 
   const modalCards = useMemo(

@@ -1,25 +1,39 @@
-import { useCallback, useMemo, useRef } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { getPackagesByCategory } from '../data/packages'
+import { loadMergedPackages } from '../lib/packagesCatalog'
+import { packageBelongsToCategory } from '../utils/categoryI18n'
 import { getPackageLeadPrice, mapPackagesToModalCards } from '../utils/modalCardFromPackage'
 import ModalCards from './ModalCards'
+
+function sortCategoryPackages(list) {
+  return list.slice().sort((a, b) => {
+    const oa = Number.isFinite(Number(a.sortOrder)) ? Number(a.sortOrder) : null
+    const ob = Number.isFinite(Number(b.sortOrder)) ? Number(b.sortOrder) : null
+    if (oa != null && ob != null && oa !== ob) return oa - ob
+    if (oa != null && ob == null) return -1
+    if (oa == null && ob != null) return 1
+    return getPackageLeadPrice(a) - getPackageLeadPrice(b)
+  })
+}
 
 function TourCategoryPackageRow({ slug, category, title, description }) {
   const { t, i18n } = useTranslation()
   const trackRef = useRef(null)
 
-  const packages = useMemo(() => {
-    return getPackagesByCategory(category)
-      .slice()
-      .sort((a, b) => {
-        const oa = Number.isFinite(Number(a.sortOrder)) ? Number(a.sortOrder) : null
-        const ob = Number.isFinite(Number(b.sortOrder)) ? Number(b.sortOrder) : null
-        if (oa != null && ob != null && oa !== ob) return oa - ob
-        if (oa != null && ob == null) return -1
-        if (oa == null && ob != null) return 1
-        return getPackageLeadPrice(a) - getPackageLeadPrice(b)
-      })
+  const [packages, setPackages] = useState(() => sortCategoryPackages(getPackagesByCategory(category)))
+
+  useEffect(() => {
+    let cancelled = false
+    setPackages(sortCategoryPackages(getPackagesByCategory(category)))
+    loadMergedPackages().then((list) => {
+      if (cancelled) return
+      setPackages(sortCategoryPackages(list.filter((pkg) => packageBelongsToCategory(pkg, category))))
+    })
+    return () => {
+      cancelled = true
+    }
   }, [category])
 
   const cards = useMemo(() => mapPackagesToModalCards(packages, i18n), [packages, i18n.language])

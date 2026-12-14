@@ -23,6 +23,9 @@ export const CATEGORY_KEYS = {
   'Topique Experience': 'topique-experience',
   'Sporting Events': 'sporting-events',
   'Formula 1': 'formula-1',
+  'Wine & Taste Trips': 'wine-and-taste-trips',
+  'Family Packages': 'family-packages',
+  'Theme Parks': 'theme-parks',
 
   // Legacy / Honeywell-only categories still used by existing packages
   'Autumn Packages': 'autumn-packages',
@@ -140,6 +143,9 @@ export const TOP_KINISIS_CATEGORIES = [
   'Topique Experience',
   'Sporting Events',
   'Formula 1',
+  'Wine & Taste Trips',
+  'Family Packages',
+  'Theme Parks',
 ]
 
 /** Extra Honeywell categories that still have catalogue packages. */

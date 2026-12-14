@@ -7,6 +7,20 @@ import './PackageDetail.css'
 function PackageDetail() {
   const { id } = useParams()
   const { t } = useTranslation()
+  const numericId = Number.parseInt(id, 10)
+  if (Number.isFinite(numericId) && String(numericId) === String(id)) {
+    return (
+      <>
+        <SEO
+          title="Redirecting to Package Details | Honeywell Travel"
+          description="Redirecting to the full package details page."
+          noindex
+        />
+        <Navigate to={`/packages/${numericId}/details`} replace />
+      </>
+    )
+  }
+
   const pkg = getPackageById(id)
 
   if (!pkg) {

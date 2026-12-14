@@ -2,7 +2,14 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
+  "crons": [
+    {
+      "path": "/api/sync/top-kinisis",
+      "schedule": "*/30 * * * *"
+    }
+  ],
   "functions": {
+    "api/sync/top-kinisis.js": { "maxDuration": 60 },
     "api/crm-lead.js": { "maxDuration": 15 },
     "api/submit-form.js": { "maxDuration": 15 },
     "api/xs2event/test.js": { "maxDuration": 15 },
