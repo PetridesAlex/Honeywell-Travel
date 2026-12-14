@@ -1053,7 +1053,9 @@ const PackageContactCard = ({ className = '' }) => {
         </span>
         <span className="contact-link-copy">
           <span className="contact-link-label">{t('package.emailUs')}</span>
-          <span className="contact-link-value">{PACKAGE_CONTACT_EMAIL}</span>
+          <span className="contact-link-value">
+            info@<wbr />honeywelltravel.com
+          </span>
         </span>
         <ArrowRight className="contact-link-arrow" size={15} strokeWidth={2} aria-hidden="true" />
       </a>
@@ -2569,17 +2571,16 @@ function PackageFullDetail() {
                           setTimeout(() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' }), 0)
                         }}
                       >
-                        <div className="related-card-image-wrap">
-                          <div
-                            className="related-card-image"
-                            style={{ backgroundImage: `url(${thumbSrc})` }}
-                          />
-                          <span className="related-card-badge">
-                            {tour.priceOnRequest || tour.details?.priceOnRequest || !(tour.cheapestPrice > 0)
-                              ? t('package.priceOnRequest')
-                              : `${t('package.from')} €${tour.cheapestPrice.toLocaleString()}`}
-                          </span>
-                        </div>
+                        <div
+                          className="related-card-image"
+                          style={{ backgroundImage: `url(${thumbSrc})` }}
+                        />
+                        <div className="related-card-shade" aria-hidden="true" />
+                        <span className="related-card-badge">
+                          {tour.priceOnRequest || tour.details?.priceOnRequest || !(tour.cheapestPrice > 0)
+                            ? t('package.priceOnRequest')
+                            : `${t('package.from')} €${tour.cheapestPrice.toLocaleString()}`}
+                        </span>
                         <div className="related-card-body">
                           <span className="related-destination">{tour.destination}</span>
                           <h3 className="related-card-title">{tour.title}</h3>
