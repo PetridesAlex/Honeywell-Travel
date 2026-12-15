@@ -10,6 +10,11 @@ import './Header.css'
 const ESIM_AFFILIATE_URL =
   'https://globaladvancedcomm.myshopify.com?sca_ref=11515440.g6jdihq0ttYGdlkB'
 
+// Temporary until the sports events integration is live; /sports-tickets routes stay registered.
+const SPORTS_TICKETS_NAV_PATH = `/travel-packages?categories=${encodeURIComponent(
+  ['Football Matches', 'Sporting Events', 'Formula 1'].join(','),
+)}`
+
 function HeaderUtilityControls() {
   const { t } = useTranslation()
 
@@ -333,7 +338,7 @@ function Header() {
 
             {sportsTicketsEnabled ? (
               <Link
-                to="/sports-tickets"
+                to={SPORTS_TICKETS_NAV_PATH}
                 className="header-flight-tickets"
                 onClick={() => {
                   window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
@@ -556,7 +561,7 @@ function Header() {
                   <span className="mobile-build-trip-icon">→</span>
                 </Link>
                 {sportsTicketsEnabled ? (
-                  <Link to="/sports-tickets" className="mobile-link mobile-flight-tickets" onClick={handleMobileNavClick('/sports-tickets')}>
+                  <Link to={SPORTS_TICKETS_NAV_PATH} className="mobile-link mobile-flight-tickets" onClick={handleMobileNavClick(SPORTS_TICKETS_NAV_PATH)}>
                     <span className="mobile-flight-tickets-icon" aria-hidden>🎟</span>
                     <span>{t('header.sportsTickets')}</span>
                     <span className="mobile-flight-tickets-arrow">→</span>

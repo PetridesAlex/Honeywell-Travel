@@ -234,6 +234,16 @@ function Footer() {
             <Link to="/cookies">{t('common.cookiePolicy')}</Link>
           </div>
         </div>
+        <p className="footer-credit">
+          <span>{t('footer.developedBy')}</span>
+          <a
+            href="https://www.webrunneragency.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WebRunner Agency
+          </a>
+        </p>
       </div>
     </footer>
   )

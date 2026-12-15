@@ -1517,13 +1517,14 @@ function PackageFullDetail() {
                   </span>
                 ) : null}
               </h1>
-              {heroDestination ? (
-                <p className="hero-location">
-                  <MapPin size={15} strokeWidth={2} aria-hidden="true" />
-                  <span>{heroDestination}</span>
-                </p>
-              ) : null}
-              <div className="hero-meta" role="list">
+              <div className="hero-facts">
+                {heroDestination ? (
+                  <p className="hero-location">
+                    <MapPin size={14} strokeWidth={1.75} aria-hidden="true" />
+                    <span>{heroDestination}</span>
+                  </p>
+                ) : null}
+                <div className="hero-meta" role="list">
                 <span
                   className={`hero-package-type ${(pkg.packageType || 'individual').toLowerCase()}`}
                   role="listitem"
@@ -1559,6 +1560,7 @@ function PackageFullDetail() {
                     )
                   })()}
                 </span>
+                </div>
               </div>
             </div>
             <button
@@ -1877,10 +1879,25 @@ function PackageFullDetail() {
                                   {t('package.priceTableOptionsStat', { count: tableRows.length })}
                                 </span>
                               </div>
-                              <p className="package-price-table-toolbar__hint">
-                                {t('package.priceTableHint', {
+                              <p
+                                className="package-price-table-toolbar__hint"
+                                aria-label={t('package.priceTableHint', {
                                   defaultValue: 'Compare hotels, departure dates and room rates in one view.',
                                 })}
+                              >
+                                <span className="package-price-table-toolbar__hint-kicker">
+                                  {t('package.priceTableHintKicker', { defaultValue: 'Compare' })}
+                                </span>
+                                <span className="package-price-table-toolbar__hint-points">
+                                  <span>{t('package.priceTableHintHotels', { defaultValue: 'Hotels' })}</span>
+                                  <span className="package-price-table-toolbar__hint-dot" aria-hidden="true" />
+                                  <span>{t('package.priceTableHintDates', { defaultValue: 'Departure dates' })}</span>
+                                  <span className="package-price-table-toolbar__hint-dot" aria-hidden="true" />
+                                  <span>{t('package.priceTableHintRates', { defaultValue: 'Room rates' })}</span>
+                                </span>
+                                <span className="package-price-table-toolbar__hint-tail">
+                                  {t('package.priceTableHintTail', { defaultValue: 'in one view' })}
+                                </span>
                               </p>
                             </div>
                           </div>
@@ -2557,13 +2574,15 @@ function PackageFullDetail() {
                 <h2 className="related-section-title">{t('package.relatedTours')}</h2>
                 <p className="related-section-subtitle">{t('package.moreInCategory')}</p>
                 <div className="related-grid">
-                  {localizedRelatedTours.map((tour) => {
+                  {localizedRelatedTours.map((tour, index) => {
                     const thumbSrc = tour.details?.thumbnailImage || tour.details?.coverImage || tour.details?.gallery?.[0] || '/images/destinations/riviera-hero.webp'
+                    const tourOnRequest = tour.priceOnRequest || tour.details?.priceOnRequest || !(tour.cheapestPrice > 0)
                     return (
                       <Link
                         key={tour.id}
                         to={`/packages/${tour.id}`}
                         className="related-card"
+                        style={{ '--related-index': index }}
                         onClick={() => {
                           window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
                           if (document.documentElement) document.documentElement.scrollTop = 0
@@ -2571,22 +2590,40 @@ function PackageFullDetail() {
                           setTimeout(() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' }), 0)
                         }}
                       >
-                        <div
-                          className="related-card-image"
-                          style={{ backgroundImage: `url(${thumbSrc})` }}
-                        />
-                        <div className="related-card-shade" aria-hidden="true" />
-                        <span className="related-card-badge">
-                          {tour.priceOnRequest || tour.details?.priceOnRequest || !(tour.cheapestPrice > 0)
-                            ? t('package.priceOnRequest')
-                            : `${t('package.from')} €${tour.cheapestPrice.toLocaleString()}`}
-                        </span>
+                        <div className="related-card-media">
+                          <div
+                            className="related-card-image"
+                            style={{ backgroundImage: `url(${thumbSrc})` }}
+                          />
+                          <div className="related-card-shade" aria-hidden="true" />
+                          {tour.destination ? (
+                            <span className="related-destination">
+                              <MapPin size={12} strokeWidth={2} aria-hidden="true" />
+                              {tour.destination}
+                            </span>
+                          ) : null}
+                        </div>
                         <div className="related-card-body">
-                          <span className="related-destination">{tour.destination}</span>
                           <h3 className="related-card-title">{tour.title}</h3>
                           <p className="related-card-duration">
+                            <Clock size={13} strokeWidth={2} aria-hidden="true" />
                             {translatePackageDuration(tour.duration, i18n.language)}
                           </p>
+                          <div className="related-card-footer">
+                            <span className="related-card-price">
+                              {tourOnRequest ? (
+                                <span className="related-card-price__request">{t('package.priceOnRequest')}</span>
+                              ) : (
+                                <>
+                                  <span className="related-card-price__label">{t('package.from')}</span>
+                                  <span className="related-card-price__value">€{tour.cheapestPrice.toLocaleString()}</span>
+                                </>
+                              )}
+                            </span>
+                            <span className="related-card-arrow" aria-hidden="true">
+                              <ArrowRight size={16} strokeWidth={2} />
+                            </span>
+                          </div>
                         </div>
                       </Link>
                     )

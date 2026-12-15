@@ -811,6 +811,172 @@
   width: 100%;
 }
 
+.footer-bottom .footer-credit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.7rem;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.footer-bottom .footer-credit::before,
+.footer-bottom .footer-credit::after {
+  content: '';
+  width: 2.25rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(196, 18, 48, 0.9));
+  flex-shrink: 0;
+  transform-origin: right center;
+  animation: footer-credit-line 3.2s ease-in-out infinite;
+}
+
+.footer-bottom .footer-credit::after {
+  background: linear-gradient(90deg, rgba(196, 18, 48, 0.9), transparent);
+  transform-origin: left center;
+}
+
+@keyframes footer-credit-line {
+  0%,
+  100% {
+    transform: scaleX(0.45);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.footer-bottom .footer-credit > span {
+  animation: footer-credit-fade 4.8s ease-in-out infinite;
+}
+
+@keyframes footer-credit-fade {
+  0%,
+  100% {
+    color: rgba(255, 255, 255, 0.45);
+  }
+  50% {
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+.footer-bottom .footer-credit a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-bottom: 0.2rem;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #fafaf9;
+  background: linear-gradient(
+    100deg,
+    #fafaf9 0%,
+    #fafaf9 40%,
+    #ff6b81 50%,
+    #fafaf9 60%,
+    #fafaf9 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: footer-credit-shimmer 4s linear infinite;
+  transition: letter-spacing 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes footer-credit-shimmer {
+  0% {
+    background-position: 125% 0;
+  }
+  100% {
+    background-position: -125% 0;
+  }
+}
+
+.footer-bottom .footer-credit a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 1.1em;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #c41230, #ff6b81, #c41230);
+  background-size: 200% 100%;
+  transform: scaleX(0.35);
+  transform-origin: left center;
+  animation: footer-credit-underline 3s linear infinite;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes footer-credit-underline {
+  0% {
+    background-position: 0% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.footer-bottom .footer-credit a::after {
+  content: '↗';
+  font-size: 0.85em;
+  letter-spacing: 0;
+  -webkit-text-fill-color: #ff6b81;
+  opacity: 0.7;
+  transform: translate(-2px, 2px);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.footer-bottom .footer-credit a:hover,
+.footer-bottom .footer-credit a:focus-visible {
+  letter-spacing: 0.18em;
+}
+
+.footer-bottom .footer-credit a:hover::before,
+.footer-bottom .footer-credit a:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.footer-bottom .footer-credit a:hover::after,
+.footer-bottom .footer-credit a:focus-visible::after {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+.footer-bottom .footer-credit a:focus-visible {
+  outline: 1px solid rgba(255, 107, 129, 0.7);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-bottom .footer-credit::before,
+  .footer-bottom .footer-credit::after,
+  .footer-bottom .footer-credit > span,
+  .footer-bottom .footer-credit a,
+  .footer-bottom .footer-credit a::before {
+    animation: none;
+  }
+
+  .footer-bottom .footer-credit a {
+    -webkit-text-fill-color: #fafaf9;
+  }
+}
+
 /* Responsive */
 @media (max-width: 968px) {
   .footer {
@@ -870,6 +1036,15 @@
     flex-direction: row;
     justify-content: center;
     gap: 1rem;
+  }
+
+  .footer-bottom .footer-credit {
+    letter-spacing: 0.1em;
+  }
+
+  .footer-bottom .footer-credit::before,
+  .footer-bottom .footer-credit::after {
+    width: 1.35rem;
   }
 
   .contact-items-wrapper {
