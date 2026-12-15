@@ -1,5 +1,14 @@
 .footer {
-  background: linear-gradient(180deg, #0f0f0f 0%, #1a1a1a 100%);
+  background-color: #0b0d14;
+  background-image:
+    radial-gradient(38% 46% at 12% 8%, rgba(196, 18, 48, 0.32) 0%, transparent 70%),
+    radial-gradient(34% 42% at 88% 18%, rgba(79, 70, 229, 0.2) 0%, transparent 70%),
+    radial-gradient(46% 52% at 70% 96%, rgba(159, 18, 57, 0.26) 0%, transparent 72%),
+    radial-gradient(30% 36% at 20% 88%, rgba(253, 230, 138, 0.07) 0%, transparent 70%),
+    linear-gradient(165deg, #140a12 0%, #0d0f1a 42%, #0a0c14 72%, #120a10 100%);
+  background-size: 160% 160%, 160% 160%, 160% 160%, 160% 160%, 100% 100%;
+  background-repeat: no-repeat;
+  animation: footer-aurora 24s ease-in-out infinite alternate;
   color: #ffffff;
   padding: 6rem 0 0;
   margin-top: 0;
@@ -10,6 +19,18 @@
   box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
 }
 
+@keyframes footer-aurora {
+  0% {
+    background-position: 0% 0%, 100% 0%, 80% 100%, 0% 100%, 0 0;
+  }
+  50% {
+    background-position: 30% 20%, 70% 30%, 50% 70%, 25% 70%, 0 0;
+  }
+  100% {
+    background-position: 10% 40%, 90% 10%, 100% 80%, 10% 80%, 0 0;
+  }
+}
+
 .footer::before {
   content: '';
   position: absolute;
@@ -17,7 +38,39 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(196, 18, 48, 0.5), transparent);
+  background: linear-gradient(90deg, transparent, rgba(244, 63, 94, 0.9), rgba(253, 230, 138, 0.7), rgba(244, 63, 94, 0.9), transparent);
+  background-size: 200% 100%;
+  animation: footer-top-line 8s linear infinite;
+}
+
+@keyframes footer-top-line {
+  0% {
+    background-position: 0% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.footer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 0%, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 0%, transparent 80%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer,
+  .footer::before {
+    animation: none;
+  }
 }
 
 .footer-container {
@@ -621,21 +674,78 @@
 .newsletter-checkbox {
   display: flex;
   align-items: flex-start;
-  gap: 0.625rem;
+  gap: 0.7rem;
   font-size: 0.8125rem;
-  color: #e0e0e0;
+  color: rgba(255, 255, 255, 0.72);
   cursor: pointer;
-  line-height: 1.6;
+  line-height: 1.55;
   font-family: var(--font-sans);
+  transition: color 0.25s ease;
+}
+
+.newsletter-checkbox:hover {
+  color: #fff;
 }
 
 .newsletter-checkbox input {
-  cursor: pointer;
-  margin-top: 0.125rem;
-  accent-color: #1d1d1f;
-  width: 16px;
-  height: 16px;
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
   flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0.05rem 0 0;
+  border-radius: 6px;
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s ease;
+}
+
+.newsletter-checkbox input::after {
+  content: '';
+  width: 5px;
+  height: 10px;
+  margin-top: -2px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.newsletter-checkbox:hover input {
+  border-color: rgba(244, 63, 94, 0.75);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.35),
+    0 0 0 4px rgba(196, 18, 48, 0.15);
+}
+
+.newsletter-checkbox input:checked {
+  border-color: transparent;
+  background: linear-gradient(135deg, #e11d48 0%, #c41230 55%, #9f1239 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 4px 12px rgba(196, 18, 48, 0.45);
+}
+
+.newsletter-checkbox input:checked::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.newsletter-checkbox input:active {
+  transform: scale(0.9);
+}
+
+.newsletter-checkbox input:focus-visible {
+  outline: 2px solid rgba(253, 230, 138, 0.8);
+  outline-offset: 2px;
 }
 
 .newsletter-button {
